@@ -3,409 +3,2841 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>اختبار المراجعة الداخلية</title>
-<meta name="claude:search" content="اختبار تفاعلي في مقرر المراجعة الداخلية بالعربية بشكلين: اختيار من متعدد (أ وب وج ود) وصح أو خطأ، ويمكن اختيار أحدهما أو مزيج منهما. يغطي الوحدات الثماني والنشاطين والواجبين. تُخلط الأسئلة وأماكن الاختيارات في كل محاولة، ثم تظهر الدرجة ونتيجة كل قسم وتصحيح كل سؤال مع التوضيح، مع زر إعادة الاختبار. يُعرف أيضًا باسم بنك أسئلة أو اختبار تدريبي.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<title>اختبار تخطيط موارد المنشأة ERP</title>
 <style>
-:root{
-  /* Layout: one-column exam paper. Question text leads, the two true/false choices are large buttons.
-     Teal is the only accent; green/red are reserved for right/wrong. */
-  --paper:#F1F4F5; --card:#FFFFFF; --ink:#13232B; --muted:#57676F; --line:#D3DCE0; --accent:#0D5B6C;
-  --on-accent:#FFFFFF; --accent-soft:#DDEDF1;
-  --good:#17704A; --good-soft:#DCF0E5; --bad:#B0302B; --bad-soft:#F7E0DE; --none:#6B5A1E; --none-soft:#F4ECD3;
-  --display:"Readex Pro","IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
-  --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
-  color-scheme:light;
+:root {
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --ink: #14213a;
+  --muted: #566277;
+  --line: #d6deea;
+  --accent: #0b5f73;
+  --accent-soft: #e0f1f5;
+  --accent-ink: #ffffff;
+  --good: #14693d;
+  --good-soft: #e1f3e8;
+  --bad: #a8261d;
+  --bad-soft: #fbe8e5;
+  --warn: #7c5200;
+  --warn-soft: #fff3d1;
+  --font-display: "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+  --font-body: "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+  color-scheme: light;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#0C1418; --card:#141F26; --ink:#E7EFF2; --muted:#9BAAB2; --line:#26353E; --accent:#5CC0D6;
-    --on-accent:#06222A; --accent-soft:#12303A;
-    --good:#5FD39A; --good-soft:#12301F; --bad:#FF8E87; --bad-soft:#38201F; --none:#E3C566; --none-soft:#33291B;
-    color-scheme:dark;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1520;
+    --surface: #152131;
+    --ink: #e8eef8;
+    --muted: #9eadc2;
+    --line: #27374c;
+    --accent: #52c4da;
+    --accent-soft: #123340;
+    --accent-ink: #052028;
+    --good: #66d493;
+    --good-soft: #12331f;
+    --bad: #ff9088;
+    --bad-soft: #3a1a18;
+    --warn: #f0c46c;
+    --warn-soft: #3a2e0f;
+    color-scheme: dark;
   }
 }
-:root[data-theme="dark"]{
-  --paper:#0C1418; --card:#141F26; --ink:#E7EFF2; --muted:#9BAAB2; --line:#26353E; --accent:#5CC0D6;
-  --on-accent:#06222A; --accent-soft:#12303A;
-  --good:#5FD39A; --good-soft:#12301F; --bad:#FF8E87; --bad-soft:#38201F; --none:#E3C566; --none-soft:#33291B;
-  color-scheme:dark;
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
 }
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--paper);color:var(--ink);font:400 17px/1.8 var(--body);font-variant-numeric:tabular-nums}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.35}
-p{margin:0}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.wrap{max-width:780px;margin:0 auto;padding:20px 16px 72px;display:flex;flex-direction:column;gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.btn{min-height:46px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:16px}
-.btn:hover:not(:disabled){border-color:var(--accent)}
-.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.btn.small{min-height:36px;padding:0 14px;font-size:15px}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.muted{color:var(--muted)}
+.wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 56px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; line-height: 1.4; }
+h1 { font-size: 28px; font-weight: 700; }
+h2 { font-size: 20px; font-weight: 600; }
+h3 { font-size: 17px; font-weight: 600; }
+p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
 
-/* setup */
-.hero{display:flex;flex-direction:column;gap:10px;padding:8px 0 4px}
-.hero h1{font-size:32px;font-weight:700}
-.lede{color:var(--muted);max-width:62ch}
-.card h2{font-size:20px;font-weight:600}
-.card-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
-.grp{border:0;padding:0;margin:0 0 14px}
-.grp legend{font-weight:600;color:var(--muted);font-size:15px;padding:0;margin-bottom:6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer}
-.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.chip-l{font-weight:500}
-.chip-n{font-size:14px;color:var(--muted);background:var(--paper);border-radius:6px;padding:0 8px;line-height:24px}
-.chip:has(input:checked){background:var(--accent-soft);border-color:var(--accent)}
-.chip:has(input:checked) .chip-l::before{content:"✓ ";color:var(--accent);font-weight:700}
-.chip:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
-.sum{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);margin-top:6px;padding-top:16px}
-.sum-line{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
-.sum-line b{font-family:var(--display);font-size:26px}
-.foot{font-size:14px;color:var(--muted)}
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
-/* exam */
-.bar{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line)}
-.bar-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
-.bar-top strong{font-family:var(--display);font-size:18px}
-.prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
-.prog i{display:block;height:100%;background:var(--accent)}
-.q{display:flex;flex-direction:column;gap:16px}
-.qnum{font-family:var(--display);color:var(--accent);font-weight:600;font-size:15px}
-.qt{font-size:21px;line-height:2;font-weight:500;text-wrap:pretty}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:13px;line-height:22px;padding:0 9px;border-radius:6px;background:var(--paper);border:1px solid var(--line);color:var(--muted)}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.opt{display:flex;align-items:center;gap:12px;min-height:68px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:21px;font-weight:600;text-align:start}
-.opt:hover{border-color:var(--accent)}
-.dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--muted);background:var(--card)}
-.opt.on{background:var(--accent-soft);border-color:var(--accent)}
-.opt.on .dot{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 4px var(--accent-soft)}
-.pager{display:flex;justify-content:space-between;gap:10px}
-.nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
-.nv{height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
-.nv.done{background:var(--accent-soft);border-color:var(--accent)}
-.nv.cur{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.scrim{position:fixed;inset:0;background:rgba(8,16,20,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
-.dlg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:14px}
-.dlg h2{font-size:20px}
-
-/* multiple choice */
-.opts.mc{grid-template-columns:1fr}
-.opt.mc-o{min-height:64px;padding:12px 16px;font-size:18px;font-weight:500;line-height:1.9;align-items:flex-start}
-.mc-o .lt{flex:none;font-family:var(--display);font-weight:700;color:var(--accent);min-width:1.4em}
-.mc-o .dot{margin-top:6px}
-.mc-o .ot{flex:1}
-.mos{display:flex;flex-direction:column;gap:8px}
-.mo{display:flex;gap:12px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);line-height:1.9;font-size:16.5px}
-.mo.right{background:var(--good-soft);border-color:var(--good)}
-.mo.wrong{background:var(--bad-soft);border-color:var(--bad)}
-.mo .lt{flex:none;font-family:var(--display);font-weight:700;color:var(--accent)}
-.mo .mt{flex:1;display:flex;flex-direction:column;gap:6px}
-.mo .fix{background:var(--card)}
-
-/* result */
-.score{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;align-items:center}
-.score .big{font-family:var(--display);font-size:56px;font-weight:700;line-height:1.1}
-.score .big small{font-size:24px;color:var(--muted);font-weight:500}
-.grade{font-family:var(--display);font-size:22px;font-weight:600}
-.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.pill{display:inline-block;font-size:14px;font-weight:600;line-height:26px;padding:0 10px;border-radius:999px}
-.pill.ok{background:var(--good-soft);color:var(--good)}
-.pill.bad{background:var(--bad-soft);color:var(--bad)}
-.pill.none{background:var(--none-soft);color:var(--none)}
-.brk{display:flex;flex-direction:column;gap:10px;margin-top:12px}
-.brk-r{display:grid;grid-template-columns:120px 1fr 64px;gap:12px;align-items:center}
-.brk-r .nm{font-weight:500}
-.brk-r .bar2{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
-.brk-r .bar2 i{display:block;height:100%;background:var(--good)}
-.brk-r .fr{text-align:end;font-weight:600}
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.fl{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}
-.fl.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.rv{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
-.rv.ok{border-inline-start-color:var(--good)}
-.rv.bad{border-inline-start-color:var(--bad)}
-.rv.none{border-inline-start-color:var(--none)}
-.rv-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.rv-h .n{font-family:var(--display);font-weight:700;color:var(--accent)}
-.rv .qt{font-size:18px;line-height:1.95}
-.ans{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:16px}
-.ans b{font-weight:700}
-.fix{background:var(--good-soft);border-radius:10px;padding:10px 14px;font-size:16.5px;line-height:1.9}
-.fix b{color:var(--good)}
-.note{font-size:15px;color:var(--muted)}
-.empty{padding:24px;text-align:center;color:var(--muted)}
-@media (max-width:520px){
-  .hero h1{font-size:27px}
-  .qt{font-size:19px}
-  .opt{font-size:19px;min-height:64px;padding:0 14px}
-  .score{grid-template-columns:1fr}
-  .brk-r{grid-template-columns:92px 1fr 54px;gap:8px}
+.btn {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 10px; padding: 11px 18px; font-weight: 600; min-height: 46px;
+  transition: background .15s, border-color .15s;
 }
-@media (prefers-reduced-motion:no-preference){
-  .btn,.opt,.chip,.nv{transition:border-color .15s,background-color .15s}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn.block { width: 100%; }
+
+.hero { padding: 6px 2px 4px; display: flex; flex-direction: column; gap: 8px; }
+.hero .meta { color: var(--muted); font-size: 15px; }
+.label { font-weight: 600; font-size: 15px; color: var(--muted); margin-bottom: 8px; display: block; }
+.chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.chip {
+  text-align: right; border: 1.5px solid var(--line); background: var(--surface); border-radius: 12px;
+  padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0;
 }
-.tag.kd{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:600}
+.chip b { font-weight: 600; font-size: 15px; }
+.chip small { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.chip[aria-pressed="true"] b::before { content: "✓ "; color: var(--accent); }
+.seg { display: flex; gap: 8px; flex-wrap: wrap; }
+.seg button { border: 1.5px solid var(--line); background: var(--surface); border-radius: 10px; padding: 8px 16px; min-height: 42px; font-weight: 600; }
+.seg button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.check { display: flex; gap: 10px; align-items: center; font-weight: 500; }
+.check input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+.link { background: none; border: 0; color: var(--accent); font-weight: 600; padding: 4px 2px; text-decoration: underline; }
+.sechead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.sechead p { color: var(--muted); font-size: 15px; }
+
+.prog .big { font-family: var(--font-display); font-size: 34px; font-weight: 700; line-height: 1.3; }
+.prog .big small { font-size: 17px; color: var(--muted); font-weight: 500; }
+.stackbar { display: flex; height: 12px; border-radius: 99px; overflow: hidden; background: var(--line); margin: 10px 0 12px; }
+.stackbar i { display: block; height: 100%; }
+.s-good { background: var(--good); } .s-mid { background: var(--warn); } .s-bad { background: var(--bad); }
+.pl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; font-size: 15px; }
+.pl span { display: flex; align-items: center; gap: 8px; }
+.pl i { width: 12px; height: 12px; border-radius: 3px; flex: none; background: var(--line); }
+.pl i.s-good { background: var(--good); } .pl i.s-mid { background: var(--warn); } .pl i.s-bad { background: var(--bad); }
+.pl b { font-family: var(--font-display); }
+.syncnote { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+.topbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 12px; }
+.topbar .row { justify-content: space-between; margin-bottom: 8px; font-size: 15px; color: var(--muted); }
+.topbar .row strong { color: var(--ink); font-family: var(--font-display); font-size: 17px; }
+.bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .25s; }
+.qcard { padding: 20px 18px; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.tag { display: inline-block; font-size: 13px; color: var(--accent); background: var(--accent-soft); border-radius: 99px; padding: 2px 12px; font-weight: 600; }
+.tag.retry, .tag.star { color: var(--warn); background: var(--warn-soft); }
+.stem { font-family: var(--font-display); font-weight: 600; font-size: 20px; line-height: 1.75; margin-bottom: 16px; text-wrap: pretty; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt {
+  display: flex; gap: 12px; align-items: flex-start; text-align: right; width: 100%;
+  border: 1.5px solid var(--line); background: var(--surface); border-radius: 12px; padding: 12px 14px; min-height: 54px;
+  transition: border-color .12s, background .12s;
+}
+.opt:hover { border-color: var(--accent); }
+.opt .let {
+  flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid var(--line); font-weight: 700; font-size: 15px; color: var(--muted); margin-top: 1px;
+}
+.opt .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.opt .mark { flex: none; font-size: 13px; font-weight: 700; white-space: nowrap; align-self: center; }
+.opt[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.opt[aria-checked="true"] .let { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.opt[aria-disabled="true"] { cursor: default; }
+.opt[aria-disabled="true"]:hover { border-color: var(--line); }
+.opt.is-right, .opt.is-right:hover { border-color: var(--good); background: var(--good-soft); }
+.opt.is-right .mark { color: var(--good); }
+.opt.is-wrong, .opt.is-wrong:hover { border-color: var(--bad); background: var(--bad-soft); }
+.opt.is-wrong .mark { color: var(--bad); }
+.fb { margin-top: 14px; border-radius: 12px; padding: 12px 14px; border: 1.5px solid var(--line); }
+.fb.ok { border-color: var(--good); background: var(--good-soft); }
+.fb.no { border-color: var(--bad); background: var(--bad-soft); }
+.fb strong { font-family: var(--font-display); font-size: 18px; }
+.fb.ok strong { color: var(--good); } .fb.no strong { color: var(--bad); }
+.fb p { margin-top: 4px; font-size: 15px; }
+.fb .src { color: var(--muted); font-size: 14px; }
+.nav { display: flex; gap: 10px; margin-top: 14px; }
+.nav .btn { flex: 1; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; }
+.dot { border: 1.5px solid var(--line); background: var(--surface); border-radius: 8px; min-height: 40px; font-weight: 600; font-size: 14px; }
+.dot.done { background: var(--accent-soft); border-color: var(--accent); }
+.dot.cur { outline: 3px solid var(--accent); outline-offset: 1px; }
+.legend { display: flex; gap: 14px; font-size: 13px; color: var(--muted); margin-top: 10px; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid var(--line); vertical-align: -1px; margin-inline-end: 5px; background: var(--surface); }
+.legend i.d { background: var(--accent-soft); border-color: var(--accent); }
+.warnbox { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); border-radius: 12px; padding: 14px; }
+.warnbox p { margin-bottom: 10px; font-weight: 600; }
+
+.score { text-align: center; padding: 22px 16px; }
+.score .big { font-family: var(--font-display); font-size: 56px; font-weight: 700; line-height: 1.2; }
+.score .big small { font-size: 24px; color: var(--muted); font-weight: 500; }
+.score .pct { font-size: 20px; font-weight: 600; margin-top: 2px; }
+.score .msg { color: var(--muted); margin-top: 6px; }
+.score.pass { border-color: var(--good); }
+.score.mid { border-color: var(--warn); }
+.score.low { border-color: var(--bad); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.stats div { background: var(--bg); border-radius: 10px; padding: 8px 4px; }
+.stats b { display: block; font-family: var(--font-display); font-size: 22px; }
+.stats span { font-size: 13px; color: var(--muted); }
+.stats .g b { color: var(--good); } .stats .r b { color: var(--bad); } .stats .w b { color: var(--warn); }
+.units { display: flex; flex-direction: column; gap: 12px; }
+.urow .top { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; margin-bottom: 4px; }
+.urow .top span:last-child { font-weight: 700; white-space: nowrap; }
+.urow .meter { height: 8px; background: var(--bad-soft); border-radius: 99px; overflow: hidden; }
+.urow .meter i { display: block; height: 100%; background: var(--good); }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tabs button { border: 1.5px solid var(--line); background: var(--surface); border-radius: 99px; padding: 6px 14px; font-weight: 600; font-size: 15px; min-height: 40px; }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.rv { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 16px; border-inline-start: 6px solid var(--line); }
+.rv.ok { border-inline-start-color: var(--good); }
+.rv.no { border-inline-start-color: var(--bad); }
+.rv.skip { border-inline-start-color: var(--warn); }
+.rv .head { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+.rv .status { font-weight: 700; font-size: 14px; }
+.rv.ok .status { color: var(--good); } .rv.no .status { color: var(--bad); } .rv.skip .status { color: var(--warn); }
+.rv .src { font-size: 13px; color: var(--muted); }
+.rv .stem { font-size: 18px; margin-bottom: 10px; }
+.ro { display: flex; gap: 10px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 12px; margin-bottom: 6px; }
+.ro .let { flex: none; font-weight: 700; color: var(--muted); width: 22px; }
+.ro .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ro .mark { flex: none; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.ro.right { border-color: var(--good); background: var(--good-soft); }
+.ro.right .mark { color: var(--good); }
+.ro.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.ro.wrong .mark { color: var(--bad); }
+.note { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.empty { text-align: center; color: var(--muted); padding: 24px 8px; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 20px; }
+
+.sr { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.sr .stem { font-size: 17px; margin: 0; }
+.sr .qn { color: var(--muted); font-size: 13px; }
+.reveal { width: 100%; text-align: right; border: 1.5px solid var(--good); background: var(--good-soft); border-radius: 10px; padding: 10px 12px; }
+.reveal b { color: var(--good); margin-inline-end: 6px; }
+.cover { width: 100%; text-align: center; border: 1.5px dashed var(--muted); background: transparent; border-radius: 10px; padding: 10px 12px; color: var(--muted); font-weight: 600; }
+.cover:hover { border-color: var(--accent); color: var(--accent); }
+.unithead { margin-top: 6px; }
+
+@media (min-width: 640px) {
+  body { font-size: 18px; }
+  .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .qcard { padding: 26px 26px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<main class="wrap" id="app"></main>
+<div class="wrap" id="app"></div>
+
 <script>
-(function(){
-"use strict";
-
-var SEC=[["u1","الوحدة 1"],["u2","الوحدة 2"],["u3","الوحدة 3"],["u4","الوحدة 4"],["u5","الوحدة 5"],["u6","الوحدة 6"],["u7","الوحدة 7"],["u8","الوحدة 8"],["a1","النشاط الأول"],["a2","النشاط الثاني"],["h1","الواجب الأول"],["h2","الواجب الثاني"]];
-var GROUPS=[["الوحدات",["u1","u2","u3","u4","u5","u6","u7","u8"]],["الأنشطة",["a1","a2"]],["الواجبات",["h1","h2"]]];
-var LABEL={};SEC.forEach(function(s){LABEL[s[0]]=s[1];});
-var LET=["أ","ب","ج","د"];
-var KINDS=[["mcq","اختيارات فقط"],["tf","صح وخطأ فقط"],["mix","مزيج من الاثنين"]];
-
-/* اختيار من متعدد: s الأقسام التي ورد فيها السؤال، q نصه، o أربعة اختيارات، a رقم الصحيح، e التوضيح إن وُجد */
-var M=[{"id":"q1","s":["u1"],"q":"المراجعة الداخلية (Internal Auditing) هي:","o":["نشاط خارجي تقوم به جهة مستقلة عن المنشأة لإبداء رأي فني محايد في قوائمها المالية","وظيفة تقويم تابعة للإدارة المالية لغرض إعداد القوائم المالية الختامية للمنشأة","وظيفة تنفيذية تتولى إعداد السياسات والخطط العامة للمنشأة واعتمادها","وظيفة تقويم مستقلة داخل المنشأة لغرض التدقيق عن طريق فحص وتقويم أنشطتها المختلفة"],"a":3,"e":""},{"id":"q2","s":["u1"],"q":"من أهداف المراجعة الداخلية:","o":["اعتماد الميزانية العامة للمنشأة وتحديد سياساتها الاستثمارية","مراجعة وتقييم نظم الرقابة الداخلية من أجل تحسين فاعلية أعمال الرقابة","إبداء رأي فني محايد في عدالة القوائم المالية أمام الجهات الخارجية","إعداد القوائم المالية للمنشأة وعرضها على المساهمين في الجمعية العمومية"],"a":1,"e":""},{"id":"q3","s":["u1"],"q":"ميثاق المراجعة الداخلية هو:","o":["وثيقة رسمية توضح حقوق المساهمين وواجبات أعضاء مجلس الإدارة","وثيقة رسمية توضح أهداف وصلاحيات ومسؤوليات إدارة المراجعة الداخلية","وثيقة رسمية توضح أهداف وصلاحيات ومسؤوليات الإدارة المالية","تقرير سنوي يلخص نتائج مراجعة الحسابات الخارجية للمنشأة"],"a":1,"e":"العبارة الأصلية كانت خطأ: الميثاق يخص إدارة المراجعة الداخلية وليس «الإدارة المالية»."},{"id":"q4","s":["u1"],"q":"رسالة إدارة المراجعة الداخلية هي:","o":["تنفيذ العمليات التشغيلية اليومية للمنشأة نيابة عن الإدارة التنفيذية","إعداد السجلات والدفاتر المحاسبية وتسجيل العمليات المالية للمنشأة","تقديم خدمات تأكيد وخدمات استشارية مستقلة وموضوعية لإدارة المنشأة","إصدار تقرير خارجي يعتمد عليه المساهمون وحدهم في اتخاذ قراراتهم"],"a":2,"e":""},{"id":"q5","s":["u1"],"q":"يشتمل نطاق المراجعة الداخلية على أربعة أقسام رئيسية، هي:","o":["نطاق الاستقلال، ونطاق الأداء، ونطاق الوظيفة، والنطاق الزمني","نطاق المسئولية، ونطاق الأداء، ونطاق الوظيفة، والنطاق المكاني","نطاق المسئولية، ونطاق الأداء، ونطاق الوظيفة، والنطاق الزمني","نطاق المسئولية، ونطاق الأداء، ونطاق الموضوعية، والنطاق الزمني"],"a":2,"e":""},{"id":"q6","s":["u1"],"q":"في بيئة الأعمال الحديثة ومع ازدياد حدة المنافسة، أصبحت إدارة المراجعة الداخلية تركز على:","o":["المراجعة المالية وغير المالية","مراجعة الالتزام بالأنظمة فقط","المراجعة التشغيلية فقط","المراجعة المالية فقط"],"a":0,"e":"العبارة الأصلية كانت خطأ بسبب كلمة «فقط»؛ فالتركيز يشمل المراجعة المالية وغير المالية (المحاسبية وغيرها)."},{"id":"q7","s":["u1"],"q":"من مهام ومسئوليات إدارة المراجعة الداخلية تحديد مجالات أعمال الشركة التي تحتاج للمراجعة، وذلك:","o":["بناءً على تقييم المخاطر والمدخلات المطلوبة من لجنة المراجعة لتحديد التوجه المطلوب والمناسب","بناءً على ما تحدده الجهة الخاضعة للمراجعة بنفسها دون مدخلات من لجنة المراجعة","بناءً على رغبة الإدارة التنفيذية فقط دون الرجوع إلى تقييم المخاطر","بشكل عشوائي وفق جدول زمني ثابت لا يتأثر بتقييم المخاطر"],"a":0,"e":""},{"id":"q8","s":["u1"],"q":"من مهام ومسئوليات إدارة المراجعة الداخلية تطوير خطة المراجعة الداخلية السنوية:","o":["دون الاستناد إلى تقييم المخاطرة، وتقديمها إلى المراجع الخارجي لاعتمادها","باستخدام المنهجية السليمة المبنية على تقييم المخاطرة، وتقديم الخطة إلى لجنة المراجعة لمراجعتها واعتمادها","باستخدام منهجية تحددها الجهة الخاضعة للمراجعة، وتقديمها إلى الإدارة المالية لاعتمادها","باستخدام منهجية مبنية على رغبات الأقسام الخاضعة للمراجعة، وتنفيذها دون عرضها على لجنة المراجعة"],"a":1,"e":""},{"id":"q9","s":["u1"],"q":"يتكون الإطار العام لمعايير المراجعة الداخلية التي وضعها معهد المراجعين الداخليين بالولايات المتحدة الأمريكية، من:","o":["معايير صدرت عام 1978م وتم تعديلها عام 1999م من خمسة معايير عامة، بوبت في خمس مجموعات تتضمن 35 معياراً فرعياً","معايير صدرت عام 1978م وتم تعديلها عام 1993م من خمسة معايير عامة، بوبت في خمس مجموعات تتضمن 25 معياراً فرعياً","معايير صدرت عام 1987م وتم تعديلها عام 1999م من سبعة معايير عامة، بوبت في سبع مجموعات تتضمن 35 معياراً فرعياً","معايير صدرت عام 1987م وتم تعديلها عام 1993م من سبعة معايير عامة، بوبت في خمس مجموعات تتضمن 25 معياراً فرعياً"],"a":1,"e":"العبارة الأصلية كانت خطأ في الأرقام؛ الصحيح: 1978م ثم تعديل 1993م، خمسة معايير عامة، خمس مجموعات، 25 معياراً فرعياً."},{"id":"q10","s":["u1"],"q":"من المعايير الفرعية لمعيار الاستقلال:","o":["معيار التعليم المستمر، ومعيار الموضوعية","معيار المركز التنظيمي، ومعيار العناية المهنية اللازمة","معيار المركز التنظيمي، ومعيار الموضوعية","معيار الإشراف على المراجعة، ومعيار التعليم المستمر"],"a":2,"e":""},{"id":"q11","s":["u2"],"q":"عرفت لجنة (COSO 2013) الرقابة الداخلية بأنها:","o":["نشاط تأكيدي واستشاري مستقل وموضوعي يضيف قيمة ويحسن عمليات المنشأة","عملية مصممة لتقديم تأكيد مطلق بتحقيق جميع أهداف المنشأة، ويتولى تنفيذها المراجع الخارجي وحده","النظام الذي يتم من خلاله إدارة الشركات والرقابة على أعمالها","عملية مصممة ومتأثرة بالإدارة وبكل المعنيين بإدارة المنشأة، يمكن من خلالها الحصول على تأكيد معقول بتحقيق مصداقية البيانات المالية، وكفاءة وفعالية العمليات التشغيلية، والالتزام بالسياسات والقوانين والأنظمة"],"a":3,"e":""},{"id":"q12","s":["u2","a1"],"q":"عرفت الهيئة السعودية للمحاسبين القانونيين (2009م) مصطلح نظام الرقابة الداخلية بأنه:","o":["الوسائل التي تتبناها إدارة المنشأة لتحقيق هدف واحد فقط هو تعظيم أرباح المساهمين","الخطة التنظيمية وجميع الوسائل التي تتبناها إدارة المنشأة لتوفير تأكيد مطلق بمنع وقوع أي خطأ أو غش في المنشأة","مجموعة المعايير التي يلتزم بها المراجع الخارجي عند إبداء رأيه الفني في القوائم المالية","الخطة التنظيمية وجميع الوسائل التي تتبناها إدارة المنشأة لتوفير تأكيد معقول بتحقيق: حماية الأصول، ودقة واكتمال السجلات والتقارير المحاسبية، وانتظام وكفاءة إنجاز الأعمال، والالتزام بالأنظمة والتعليمات والسياسات"],"a":3,"e":""},{"id":"q13","s":["u2"],"q":"الرقابة الداخلية هي السياسات والخطط والإجراءات التي تنفذها المنشأة لتحقيق ثلاثة أهداف (COSO 1992)، هي:","o":["ضمان كفاءة وفعالية العمليات، وحماية أصول المنشأة، والامتثال للقوانين واللوائح السارية","زيادة الأرباح، وخفض الضرائب، والامتثال للقوانين واللوائح السارية","ضمان كفاءة وفعالية العمليات، وتعيين المراجعين، وإعداد الموازنات التخطيطية","حماية أصول المنشأة، وتوزيع الأرباح على المساهمين، وتحديد أتعاب المراجع الخارجي"],"a":0,"e":""},{"id":"q14","s":["u2","a1"],"q":"من مقومات نظام الرقابة الداخلية:","o":["الخطة التنظيمية، والمراجعة الخارجية، والكوادر البشرية المؤهلة","نظام الضبط والمراقبة، والكوادر البشرية المؤهلة، وعقود التأمين على الأصول","الخطة التنظيمية، ونظام الضبط والمراقبة، والكوادر البشرية المؤهلة","الخطة التنظيمية، ونظام الضبط والمراقبة، والمعدات التقنية الحديثة"],"a":2,"e":""},{"id":"q15","s":["u2"],"q":"الخطة التنظيمية إحدى مقومات نظام الرقابة الداخلية، ويجب أن تكون الخطة:","o":["معقدة وغير مرنة","بسيطة ومرنة","بسيطة وغير مرنة","معقدة ومرنة"],"a":1,"e":"العبارة الأصلية كانت خطأ: الخطة التنظيمية يجب أن تكون بسيطة ومرنة وليست معقدة وغير مرنة."},{"id":"q16","s":["u2"],"q":"يمكن أن يصبح نظام الرقابة الداخلية قوياً:","o":["بدون دعم إدارة المنشأة","بدعم المراجع الخارجي وحده دون إدارة المنشأة","بدعم إدارة المنشأة","بزيادة عدد الموظفين فقط دون أي دعم من الإدارة"],"a":2,"e":"العبارة الأصلية كانت خطأ: قوة نظام الرقابة الداخلية تتطلب دعم إدارة المنشأة."},{"id":"q17","s":["u2"],"q":"طرق الرقابة المتعلقة بالإشراف والمتابعة تتطلب فحص:","o":["نظام اختيار أعضاء مجلس الإدارة، ونظام محاسبة المسئولية","الإجراءات المتبعة في حفظ أوراق العمل، وأتعاب المراجع الخارجي","الإجراءات المتبعة في توزيع الأرباح على المساهمين، ونظام محاسبة المسئولية","الإجراءات المتبعة في إعداد الموازنات التخطيطية، ونظام محاسبة المسئولية"],"a":3,"e":""},{"id":"q18","s":["u2"],"q":"الهيكل التنظيمي:","o":["يعتبر دعامة أساسية من دعامات الرقابة الداخلية","يخص المراجع الخارجي وحده ولا علاقة له بالرقابة الداخلية","يعتبر دعامة ثانوية يمكن الاستغناء عنها في الرقابة الداخلية","لا يعتبر دعامة أساسية من دعامات الرقابة الداخلية"],"a":0,"e":"العبارة الأصلية كانت خطأ: الهيكل التنظيمي يعتبر دعامة أساسية من دعامات الرقابة الداخلية."},{"id":"q19","s":["u2"],"q":"تشمل البيئة الرقابية طبقاً للـ COSO:","o":["تصميم إجراءات تقلل المخاطر مثل الموافقات والتفويضات","فحص العمليات ومتابعة الأداء بصفة دورية","نزاهة الإدارة والقيم الأخلاقية","تقدير احتمالية وقوع الأحداث وأثرها على الأهداف"],"a":2,"e":""},{"id":"q20","s":["u2"],"q":"تمثل مقومات الرقابة الداخلية طبقاً للجنة COSO ما يلي:","o":["خطة تنظيمية، وضبط داخلي، وعناصر بشرية مؤهلة","خطة استراتيجية، وضبط داخلي، وعناصر بشرية مؤهلة","خطة تنظيمية، وضبط داخلي، ومراجعة خارجية","خطة تنظيمية، وحوكمة شركات، وعناصر بشرية مؤهلة"],"a":0,"e":""},{"id":"q21","s":["u3","h1"],"q":"الخطر هو:","o":["ربط بين العائد المتوقع والتكلفة المدفوعة للحصول عليه فقط","حدث مؤكد الوقوع يحقق أهداف المنشأة ويزيد من أرباحها","موقف يفرض مستوى تهديد على الحياة أو الصحة أو العقار أو بيئة الموظف في مكان العمل، وهو حدث أو أحداث محتملة تحول دون تحقيق أهداف المنشأة، أو هو ربط بين احتمال وقوع حدث والآثار المترتبة على حدوثه","إجراء رقابي تضعه الإدارة لمنع وقوع الأخطاء والتحريفات"],"a":2,"e":""},{"id":"q22","s":["u3","a1"],"q":"تتمثل أضلاع المخاطر في:","o":["الأثر، والاحتمالية، والعائد","الأثر، والتكلفة، والمسبب","الأثر، والاحتمالية، والمسبب","الاحتمالية، والعائد، والرقابة"],"a":2,"e":""},{"id":"q23","s":["u3","a1"],"q":"إدارة المخاطر هي:","o":["مجموعة الإجراءات التي توضع لمنع حدوث الأخطاء والغش واكتشافها بعد حدوثها","الهيكل الذي يوضح توزيع السلطات والمسؤوليات بين الإدارات والأقسام في المنشأة","النظام الذي يتم من خلاله إدارة الشركات والرقابة على أعمالها","التعرف على وتقييم نتائج المخاطر الناتجة عن مزاولة الأنشطة، واستكشاف الوسائل المناسبة للتعامل معها، والتنفيذ والمراجعة الدورية لما تم اختياره من خطط عمل بشأن ذلك"],"a":3,"e":""},{"id":"q24","s":["u3","a1"],"q":"بالنسبة لإدارة المخاطر في الشركة:","o":["لا علاقة للمراجع الداخلي بإدارة المخاطر وتتولاها لجنة الحوكمة وحدها","يتولى المراجع الخارجي الإشراف على إدارة المخاطر ويكون المراجع الداخلي مراقباً فقط","يشغل المراجع الداخلي منصب مدير إدارة المخاطر وليس مجرد عضو فيها","تشرف إدارة الشركة على إدارة المخاطر، ويكون المراجع الداخلي عضواً في فريق عمل إدارة المخاطر"],"a":3,"e":"العبارة الأصلية كانت خطأ: المراجع الداخلي عضو في فريق عمل إدارة المخاطر وليس مديراً لها (الإشراف على إدارة المخاطر لإدارة الشركة)."},{"id":"q25","s":["u3"],"q":"من أهم مقومات إدارة المخاطر:","o":["المقومات المعلوماتية والاتصالية فقط، دون المادية والبشرية","المقومات المادية، والبشرية، والمعلوماتية، والاتصالية، ونظام كفء للرقابة الداخلية","المقومات المادية والبشرية فقط، دون المعلوماتية والاتصالية","المقومات المالية والتسويقية والإنتاجية والقانونية"],"a":1,"e":""},{"id":"q26","s":["u3"],"q":"يقصد بالمقومات المادية لإدارة المخاطر توفر الموارد:","o":["المالية وغير المالية","البشرية فقط","المالية فقط","المعلوماتية فقط"],"a":0,"e":"العبارة الأصلية كانت خطأ بسبب كلمة «فقط»؛ فالمقومات المادية تشمل الموارد المالية وغير المالية."},{"id":"q27","s":["u3"],"q":"من طرق إدارة المخاطر:","o":["تجنب المخاطر، وتحمل المخاطر، وتحويل المخاطر، وتوزيع المخاطر، وترفيع المخاطر","تجنب المخاطر، وتحمل المخاطر، وتحويل المخاطر، وتوزيع المخاطر، وإخفاء المخاطر","تجنب المخاطر، وتحمل المخاطر، وتحويل المخاطر، وتوزيع المخاطر، وتخفيض المخاطر","تجنب المخاطر، وتحمل المخاطر، وتحويل المخاطر، وتوزيع المخاطر، وتجاهل المخاطر"],"a":2,"e":""},{"id":"q28","s":["u3"],"q":"من أهم معايير إدارة المخاطر توافر المناخ الملائم لإدارة المخاطر، شاملاً فلسفة الإدارة نحو المخاطرة ومستوى الربحية المرغوب، حيث توجد بين المخاطرة والعائد علاقة:","o":["معدومة (لا توجد علاقة بينهما)","عكسية","طردية","ثابتة لا تتغير بتغير المخاطرة"],"a":2,"e":""},{"id":"q29","s":["u3"],"q":"عرفت لجنة COSO إدارة المخاطر بأنها:","o":["عملية تنفذ بواسطة مجلس إدارة المنشأة والإدارة وكل الأفراد العاملين، وتشمل الرقابة الداخلية وتطبيق الاستراتيجية عبر المنشأة، وتصمم لتوفير تأكيد معقول بإنجاز أهداف: كفاءة وفعالية العمليات، والاعتماد على التقارير المالية، والالتزام بالأنظمة والتشريعات المطبقة","عملية ينفذها مجلس الإدارة فقط، وتصمم لتحقيق هدف واحد هو الاعتماد على التقارير المالية","نشاط تأكيدي واستشاري مستقل وموضوعي يضيف قيمة ويحسن عمليات المنشأة","عملية ينفذها المراجع الخارجي وحده، وتصمم لتوفير تأكيد مطلق بإنجاز أهداف المنشأة"],"a":0,"e":""},{"id":"q30","s":["u3"],"q":"حدد معهد المراجعين الداخليين الأنشطة والمسئوليات التي تقع على عاتق إدارة المراجعة الداخلية بشأن إدارة المخاطر بالنسبة لأنشطة التأكيد، وهي:","o":["توفير خدمات التأكيد عن عمليات إدارة المخاطر، وتقديم تأكيد عن سلامة تقدير المخاطر القائمة، وتقييم عمليات إدارة المخاطر، وتقييم التقرير عن المخاطر الرئيسية","تحديد مستوى تحمل المخاطر لدى المنشأة وإقرار الاستجابة لها بدلاً من الإدارة","إعداد القوائم المالية وإصدار تقرير عن المخاطر المالية فقط","تنفيذ إجراءات الاستجابة للمخاطر وامتلاك المسؤولية الكاملة عنها"],"a":0,"e":""},{"id":"q31","s":["u4","h1"],"q":"تعرف مؤسسة التمويل الدولية حوكمة الشركات بأنها:","o":["النظام الذي يتم من خلاله إدارة الشركات الحكومية","الجهة التي تتولى مراجعة القوائم المالية للشركات المساهمة","مجموعة الإجراءات التي تمنع وقوع الأخطاء والغش داخل المنشأة","النظام الذي يتم من خلاله إدارة الشركات والرقابة على أعمالها"],"a":3,"e":""},{"id":"q32","s":["u4","h1"],"q":"يقصد بالمحددات الداخلية لحوكمة الشركات:","o":["القواعد والقوانين واللوائح التي تشير إلى المناخ العام للاستثمار في الدولة","القوانين المنظمة للنشاط الاقتصادي مثل قوانين سوق المال وقوانين الشركات","القواعد والأسس التي تحدد كيفية اتخاذ القرارات وتوزيع السلطات داخل المؤسسة","الأنظمة التي تصدرها الجهات الحكومية لمنع الممارسات الاحتكارية والإفلاس"],"a":2,"e":""},{"id":"q33","s":["u4","a1"],"q":"يتم تطبيق الحوكمة وفق عدة معايير توصلت إليها:","o":["منظمة التعاون الاقتصادي والتنمية في عام 1999م، علماً بأنها أصدرت تعديلاً لها عام 2004م","منظمة التعاون الاقتصادي والتنمية في عام 2007م، علماً بأنها أصدرت تعديلاً لها عام 2012م","منظمة الحوكمة الدولية في عام 2007م","منظمة الشفافية الدولية في عام 2009م، علماً بأنها أصدرت تعديلاً لها عام 2012م"],"a":0,"e":"العبارة الأصلية كانت خطأ: الجهة هي منظمة التعاون الاقتصادي والتنمية، عام 1999م، وتعديلها عام 2004م."},{"id":"q34","s":["u4"],"q":"من معايير حوكمة الشركات:","o":["حجب المعلومات الجوهرية عن أصحاب المصالح","حفظ حقوق جميع المساهمين","إعطاء مجلس الإدارة صلاحيات مطلقة دون مساءلة","حفظ حقوق كبار المساهمين فقط"],"a":1,"e":""},{"id":"q35","s":["u4"],"q":"تعتبر من القيم الأساسية لحوكمة الشركات:","o":["السرية التامة","الشفافية","المركزية في اتخاذ القرار","تعظيم الربح بأي وسيلة"],"a":1,"e":""},{"id":"q36","s":["u4","a1"],"q":"فيما يتعلق بالنزاهة وحوكمة الشركات:","o":["لا تعتبر النزاهة من القيم الأساسية لحوكمة الشركات","النزاهة من مسؤولية الموظفين فقط ولا تخص حوكمة الشركات","تعتبر النزاهة قيمة ثانوية لا ترتبط بحوكمة الشركات","تعتبر النزاهة من القيم الأساسية لحوكمة الشركات"],"a":3,"e":"العبارة الأصلية كانت خطأ: النزاهة تعتبر من القيم الأساسية لحوكمة الشركات."},{"id":"q37","s":["u4"],"q":"حدد معهد المراجعين الداخليين أربعة أركان أساسية لعملية حوكمة الشركات، هي:","o":["المراجعة الداخلية، والمراجعة الخارجية، ولجنة المراجعة، والمساهمون","المراجعة الداخلية، والمراجعة الخارجية، والموارد البشرية، والإدارة","المراجعة الداخلية، ولجنة المراجعة، والإدارة، والجهات الحكومية","المراجعة الداخلية، والمراجعة الخارجية، ولجنة المراجعة، والإدارة"],"a":3,"e":""},{"id":"q38","s":["u4"],"q":"من أهم ملامح اهتمام المملكة العربية السعودية بالمراجعة الداخلية:","o":["قيام الهيئة السعودية للمحاسبين القانونيين بإصدار مشروع معايير المراجعة الداخلية وقواعد السلوك المهني في المملكة في جمادى الآخرة 1425هـ، ليشكل الأساس المرجعي لتنظيم مهنة المراجعة الداخلية","قيام الهيئة السعودية للمحاسبين القانونيين بإصدار مشروع معايير المراجعة الداخلية وقواعد السلوك المهني في المملكة في جمادى الآخرة 1415هـ","قيام وزارة التجارة بإصدار مشروع معايير المراجعة الداخلية وقواعد السلوك المهني في المملكة في جمادى الآخرة 1425هـ","قيام هيئة السوق المالية بإصدار مشروع معايير المراجعة الداخلية وقواعد السلوك المهني في المملكة في رجب 1420هـ"],"a":0,"e":""},{"id":"q39","s":["u4"],"q":"أصدر مجلس هيئة السوق المالية السعودي لائحة حوكمة الشركات استناداً إلى نظام السوق المالية الصادر بالمرسوم الملكي رقم م/30 وتاريخ 1424/6/2هـ. أي العبارات التالية صحيحة بشأن صدور اللائحة وتعديلها؟","o":["صدرت بالقرار رقم (1-212-2008) وتاريخ 1427/10/21هـ (الموافق 2006/11/12م)، وعدلت بالقرار رقم (1-20-2006) وتاريخ 1429/5/14هـ (الموافق 2008/5/19م)","صدرت بالقرار رقم (1-212-2006) وتاريخ 1427/10/21هـ (الموافق 2006/11/12م)، وعدلت بالقرار رقم (1-20-2008) وتاريخ 1429/5/14هـ (الموافق 2008/5/19م)","صدرت بالقرار رقم (1-212-2006) وتاريخ 1429/5/14هـ (الموافق 2008/5/19م)، وعدلت بالقرار رقم (1-20-2008) وتاريخ 1427/10/21هـ (الموافق 2006/11/12م)","صدرت بالقرار رقم (1-20-2008) وتاريخ 1429/5/14هـ (الموافق 2008/5/19م)، وعدلت بالقرار رقم (1-212-2006) وتاريخ 1427/10/21هـ (الموافق 2006/11/12م)"],"a":1,"e":""},{"id":"q40","s":["u5","a2"],"q":"يقوم مدير عام إدارة المراجعة الداخلية بإعداد خطة المراجعة الداخلية السنوية (خطة قصيرة الأجل) و/ أو خطة لمدة ثلاث أو خمس سنوات (خطة طويلة الأجل)، وذلك:","o":["بالتزامن مع تعيين المراجع الخارجي للمنشأة","قبل البدء في عملية تقييم المخاطر","بعد اعتماد القوائم المالية الختامية للمنشأة فقط","بعد الانتهاء من عملية تقييم المخاطر، خاصة فيما يتعلق بمراجعة إدارة المخاطر"],"a":3,"e":""},{"id":"q41","s":["u5"],"q":"تهدف إدارة المراجعة الداخلية من خلال خطة المراجعة السنوية إلى استعراض تفاصيل أنشطة المراجعة:","o":["للإدارات ذات المخاطر المنخفضة فقط خلال مدة الخطة","للإدارة المالية فقط خلال مدة الخطة","للفروع الخارجية فقط دون الإدارات الرئيسية خلال مدة الخطة","كحد أدنى لجميع الإدارات والوظائف والفروع خلال مدة الخطة"],"a":3,"e":"العبارة الأصلية كانت خطأ: الاستعراض يشمل جميع الإدارات والوظائف والفروع كحد أدنى، وليس الإدارة المالية فقط."},{"id":"q42","s":["u5"],"q":"تتحدد خطة عمل فريق المراجعة الداخلية وفقاً للعديد من المحاور، منها:","o":["تحديد أتعاب المراجع الخارجي ومدة تعاقده","المساعدة في وضع البنية التحتية لإدارة المراجعة الداخلية للمنشأة","وضع السياسات التسويقية للمنشأة","إعداد القوائم المالية الختامية للمنشأة"],"a":1,"e":""},{"id":"q43","s":["u5"],"q":"يتم إعداد خطة عمل المراجعة من خلال المحاور التالية:","o":["إعداد خطة المراجعة، والتحقق من جميع العمليات بنسبة 100% دون عينات، وإعداد التقارير للإدارة المالية","إعداد خطة المراجعة والجدول الزمني لتنفيذها، ثم إعداد التقارير للعرض على المساهمين مباشرة دون لجنة المراجعة","إعداد برنامج مراجعة للتحقق من فعالية الضوابط الرقابية الحالية فقط دون الاعتماد على العينات","إعداد خطة المراجعة والجدول الزمني لتنفيذها، وبرنامج مراجعة للتحقق من فعالية الضوابط الرقابية الحالية، والتحقق من العمليات على أساس العينات، وإعداد التقارير للعرض على لجنة المراجعة"],"a":3,"e":""},{"id":"q44","s":["u5"],"q":"يتطلب تنفيذ خطة المراجعة الداخلية إعادة تقييم شامل للخطة، حيث تتم عملية التقييم لخطة المراجعة الداخلية:","o":["بعد انتهاء السنة المالية فقط دون ارتباط بتقييم المخاطر","بالتوازي مع إعداد الميزانية العمومية للمنشأة","بالتوازي مع تقييم للمخاطر وفقاً لمتطلبات منهجية تقييم المخاطر","بمعزل تام عن عملية تقييم المخاطر"],"a":2,"e":""},{"id":"q45","s":["u5","a2"],"q":"يتم تشكيل فرق العمل لتنفيذ خطة المراجعة الداخلية:","o":["قبل اعتماد الخطة السنوية للمراجعة الداخلية","قبل الانتهاء من تقييم المخاطر","بعد اعتماد الخطة السنوية للمراجعة الداخلية","دون الحاجة إلى اعتماد الخطة السنوية"],"a":2,"e":"العبارة الأصلية كانت خطأ: تشكل فرق العمل بعد اعتماد الخطة السنوية للمراجعة الداخلية وليس قبلها."},{"id":"q46","s":["u5"],"q":"من مهام مدير إدارة المراجعة الداخلية:","o":["تعيين أعضاء مجلس إدارة المنشأة","إعداد القوائم المالية السنوية للمنشأة","اعتماد الميزانية التقديرية للمنشأة","إعداد الخطة السنوية للمراجعة الداخلية"],"a":3,"e":""},{"id":"q47","s":["u5","h2"],"q":"أصبحت المراجعة الداخلية تقدم بجانب خدمات التأكيد المرتبطة بمجالات المراجعة التقليدية (الالتزام، والمالية، والتشغيلية):","o":["خدمات أخرى جديدة مرتبطة بمجالات جديدة من التأكيد تتعلق بقضايا إدارة المخاطر والرقابة","خدمة وحيدة هي إعداد القوائم المالية للمنشأة","خدمات تقتصر على المراجعة المالية دون غيرها","خدمات التأكيد وحدها دون أي خدمات أخرى"],"a":0,"e":""},{"id":"q48","s":["u5","a2"],"q":"تهدف المراجعة الداخلية المالية إلى:","o":["التحقق من الالتزام بالمتطلبات القانونية والنظامية","تقييم كفاءة استخدام الموارد المتاحة وتحقيق الأهداف التشغيلية","تقييم كفاءة النظام والضوابط المالية الداخلية الخاصة به","تقييم فعالية إدارة المخاطر الاستراتيجية للمنشأة"],"a":2,"e":""},{"id":"q49","s":["u5"],"q":"يقوم المراجعون الداخليون بتقديم الدعم والنصح والإرشاد والاستشارة:","o":["لجميع إدارات الشركة بما فيها مجلس الإدارة ومدير عام الشركة، مع الأخذ في الحسبان المساعدة في تفعيل الحوكمة وإدارة المخاطر","لمجلس الإدارة فقط دون الإدارات التنفيذية","للمراجع الخارجي فقط دون مجلس الإدارة","للإدارة المالية فقط دون بقية إدارات الشركة"],"a":0,"e":""},{"id":"q50","s":["u6","h2"],"q":"تتضمن إجراءات عمل المراجعة الداخلية كلاً من:","o":["إعداد القوائم المالية، وفحص المستندات، وتوزيع الأرباح","التخطيط لعملية المراجعة، وتنفيذ القرارات الإدارية، وتعيين الموظفين","التخطيط لعملية المراجعة، وفحص وتقييم المعلومات، والتقارير عن النتائج","فحص وتقييم المعلومات فقط دون تخطيط أو تقارير عن النتائج"],"a":2,"e":""},{"id":"q51","s":["u6"],"q":"لتحديد أن برنامج المراجعة الداخلية لوظيفة معينة يوفر تغطية كافية، يجب مراجعة العملية قيد المراجعة، وما إذا كان برنامج المراجعة الداخلية للنشاط يتضمن:","o":["إجراءات لاختبار السياسات الهامة دون النظر إلى أي تغييرات حدثت منذ المراجعة السابقة","إجراءات لاختبار كافة السياسات الهامة بالمنشأة، ومعرفة ما إذا كانت السياسة أو التغييرات الإجرائية قد حدثت منذ عملية المراجعة السابقة","إجراءات لاختبار السياسات الخاصة بالإدارة المالية فقط","إجراءات لاختبار السياسات غير الهامة فقط"],"a":1,"e":""},{"id":"q52","s":["u6","h2"],"q":"يقوم موظفو إدارة المراجعة الداخلية بتنفيذ اختبار الضوابط وفقاً لبرنامج الاختبارات، ويكون الهدف من كل اختبار:","o":["تصميم ضوابط رقابية جديدة بدلاً من ضوابط الإدارة","إبداء رأي في عدالة القوائم المالية الختامية للمنشأة","التأكد من أن الرقابة تعمل كما هو مصمم لها بناءً على فهم المراجع الداخلي","تقييم أداء الموظفين لأغراض الترقية والحوافز"],"a":2,"e":""},{"id":"q53","s":["u6","a2"],"q":"يتم ترك عملية تحديد التغطية وحجم العينة -من الناحية المثالية- إلى حكم:","o":["الجهة الخاضعة للمراجعة","المراجع أو المراجعين الداخليين","المدير المالي","مدير عام المنشأة"],"a":1,"e":"العبارة الأصلية كانت خطأ: تحديد التغطية وحجم العينة يترك لحكم المراجع أو المراجعين الداخليين وليس لمدير عام المنشأة أو المدير المالي."},{"id":"q54","s":["u6"],"q":"عند ملاحظة وجود استثناءات في اختبار أحد عناصر الرقابة، يجب على أعضاء فريق المراجعة الداخلية:","o":["فهم طبيعة استثناء الرقابة، ومراعاة أي ضوابط تعويضية لمعالجة المخاطر","إعداد التقرير النهائي فوراً دون فهم سبب الاستثناء","إلغاء اختبار عنصر الرقابة نهائياً وإعفاء الإدارة منه","تجاهل الاستثناءات إذا كانت قيمتها صغيرة دون توثيقها"],"a":0,"e":""},{"id":"q55","s":["u6"],"q":"من طرق مراجعة سير العمل والضوابط الداخلية أن يقوم المراجع الداخلي بدراسة لسير العملية والضوابط المتعلقة بأهداف المراجعة، وذلك لتحديد:","o":["عدد الموظفين اللازم تعيينهم في الإدارة محل المراجعة","مقدار الأرباح التي حققتها العملية خلال السنة المالية","ما إذا كانت العمليات والضوابط كافية لضمان تنفيذ الأنشطة وتحقيق الأهداف","ما إذا كانت القوائم المالية معدة وفق معايير المحاسبة الدولية فقط"],"a":2,"e":""},{"id":"q56","s":["u6"],"q":"من الطرق التي يمكن استخدامها لمراجعة هيكل الرقابة الداخلية:","o":["قائمة التدفقات النقدية","ميزان المراجعة","جدول التحكم في المخاطر","جدول الاستهلاك"],"a":2,"e":""},{"id":"q57","s":["u6","a2"],"q":"الغرض من جدول التحكم في المخاطر هو تحديد:","o":["عدد العاملين في كل نشاط يتم مراجعته","نقاط الضعف التي توجد في كل نشاط يتم مراجعته","نقاط القوة التي توجد في كل نشاط يتم مراجعته","حجم الأرباح المتوقعة من كل نشاط يتم مراجعته"],"a":1,"e":"العبارة الأصلية كانت خطأ: الغرض من جدول التحكم في المخاطر تحديد نقاط الضعف وليس نقاط القوة."},{"id":"q58","s":["u6"],"q":"يكون مدير عام المراجعة الداخلية مسؤولاً عن:","o":["إجراء المراجعة النهائية لتقرير المراجعة والموافقة عليه (بما في ذلك المسودات) قبل توزيعه على الجهة الخاضعة للمراجعة أو مجلس الإدارة أو لجنة المراجعة","تفويض الجهة الخاضعة للمراجعة بالموافقة النهائية على تقرير المراجعة","الموافقة على التقرير النهائي دون الاطلاع على مسودته","توزيع تقرير المراجعة على الجهة الخاضعة للمراجعة قبل مراجعته والموافقة عليه"],"a":0,"e":""},{"id":"q59","s":["u6"],"q":"ضمن تقارير المراجعة، يكون الاهتمام:","o":["بالتقارير المكتوبة أكثر من التقارير الشفهية","بالتقارير الشفهية أكثر من التقارير المكتوبة","بالتقارير غير الرسمية أكثر من المكتوبة","بالتقارير الشفهية فقط دون المكتوبة"],"a":0,"e":"العبارة الأصلية كانت خطأ: الاهتمام بالتقارير المكتوبة أكثر من التقارير الشفهية."},{"id":"q60","s":["u7","a2","h2"],"q":"أوراق عمل المراجعة الداخلية هي:","o":["وثائق وأوراق عمل ذات صلة بإدارة المبيعات والتسويق","وثائق وأوراق عمل ذات صلة بقسم أو إدارة الشؤون المالية","وثائق وأوراق عمل ذات صلة بقسم أو إدارة الموارد البشرية","وثائق وأوراق عمل ذات صلة بإدارة المراجعة الداخلية"],"a":3,"e":"العبارة الأصلية كانت خطأ: أوراق العمل ذات صلة بإدارة المراجعة الداخلية وليس بقسم الموارد البشرية أو الشؤون المالية."},{"id":"q61","s":["u7"],"q":"تستخدم أوراق العمل كوسيلة:","o":["لإعداد القوائم المالية للمنشأة","لتوثيق قرارات مجلس الإدارة فقط","لتوثيق العمل الذي قامت إدارة المراجعة الداخلية بإنجازه","لتسجيل ساعات الدوام الرسمي للموظفين"],"a":2,"e":""},{"id":"q62","s":["u7"],"q":"تستخدم أوراق العمل كوسيلة:","o":["لتدوين المعلومات والبيانات والأدلة التي تم تجميعها","لتدوين آراء الإدارة التنفيذية في أداء المراجعين دون أدلة","لتسجيل رواتب أعضاء فريق المراجعة","لتوزيع أرباح المنشأة على المساهمين"],"a":0,"e":""},{"id":"q63","s":["u7"],"q":"تستخدم أوراق العمل كوسيلة:","o":["لتوثيق الاختبارات التي أجرتها الجهة الخاضعة للمراجعة على أعمال المراجع","لتوثيق الميزانية التقديرية للسنة القادمة","لحفظ العقود المبرمة بين المنشأة وعملائها","لتوثيق الاختبارات والتحاليل التي تم تنفيذها على عينات المراجعة"],"a":3,"e":""},{"id":"q64","s":["u7","a2"],"q":"يستخدم ملف عمل المراجعة:","o":["لحفظ القوائم المالية السنوية للمنشأة فقط","لحفظ ملفات الموظفين وسجلات الحضور والانصراف","لحفظ كافة أوراق العمل الحالية لكل نشاط/وحدة/إدارة قيد المراجعة","لحفظ أوراق العمل المنتهية للأنشطة التي لم تعد قيد المراجعة فقط"],"a":2,"e":""},{"id":"q65","s":["u7"],"q":"عنوان ورقة العمل:","o":["يكتفى فيه برقم المرجع فقط دون أي بيانات أخرى","ليس من الضروري أن يحتوي على اسم العملية أو المنطقة قيد المراجعة","يجب ألا يتضمن اسم العملية قيد المراجعة حفاظاً على السرية","من الضروري أن يحتوي على اسم العملية أو المنطقة قيد المراجعة"],"a":3,"e":"العبارة الأصلية كانت خطأ: من الضروري أن يحتوي عنوان ورقة العمل على اسم العملية أو المنطقة قيد المراجعة."},{"id":"q66","s":["u7"],"q":"بالنسبة لملكية أوراق عمل المراجعة والوصول إليها:","o":["هي ملك للشركة موضوع المراجعة، ويسمح بالوصول إلى الملفات التي تخضع لسيطرة مدير عام المراجعة الداخلية فقط للأفراد المصرح لهم","هي ملك للشركة موضوع المراجعة، ويسمح بالوصول إلى الملفات التي تخضع لسيطرة مدير عام المراجعة الداخلية لجميع الأفراد","هي ملك للمراجع الداخلي شخصياً، ويسمح بالوصول إلى الملفات للأفراد المصرح لهم فقط","هي ملك للمراجع الخارجي، ويسمح بالوصول إلى الملفات لجميع الأفراد"],"a":0,"e":"العبارة الأصلية كانت خطأ: الوصول للملفات يكون للأفراد المصرح لهم فقط وليس لجميع الأفراد."},{"id":"q67","s":["u7","h2"],"q":"يشمل برنامج أو برامج المراجعة الداخلية تحقيق أهداف عديدة، من أهمها:","o":["منع الإدارة من الاطلاع على نتائج المراجعة","تقديم أسس ثابتة لعملية توزيع العمل على فريق المراجعة الداخلية","تحديد رواتب وحوافز فريق المراجعة الداخلية","إعداد القوائم المالية للجهة الخاضعة للمراجعة"],"a":1,"e":""},{"id":"q68","s":["u7"],"q":"من أهم ما يتضمنه شكل ومضمون برنامج المراجعة:","o":["إعداد البرنامج كوحدة واحدة غير مجزأة لا ترتبط بأهداف مهمة المراجعة","تجزئة البرنامج إلى مقاطع يخدم كل منها هدفاً أو أكثر من أهداف مهمة المراجعة، ثم تبدأ عملية تنفيذ الإجراءات اللازمة لتحقيق هذا الهدف","تنفيذ الإجراءات أولاً ثم تحديد أهداف مهمة المراجعة لاحقاً","تجزئة البرنامج حسب عدد أعضاء فريق المراجعة دون ربطه بالأهداف"],"a":1,"e":""},{"id":"q69","s":["u7"],"q":"من أجل وضع برنامج لاختبار المراجعة يتم:","o":["تحديد الضوابط المراد اختبارها، وتحديد حجم وطبيعة الاختبارات","ترك تحديد الضوابط المراد اختبارها للجهة الخاضعة للمراجعة","تحديد الضوابط المراد اختبارها فقط دون تحديد حجم الاختبارات وطبيعتها","اختبار جميع الضوابط دون تحديد أي حجم أو طبيعة للاختبارات"],"a":0,"e":""},{"id":"q70","s":["u8"],"q":"يقوم باختيار وتعيين المراجعين الداخليين:","o":["مدير عام المراجعة الداخلية","مجلس إدارة المنشأة أو مدير عام المنشأة","المراجع الخارجي للمنشأة","الجهة الخاضعة للمراجعة"],"a":1,"e":"العبارة الأصلية كانت خطأ: اختيار وتعيين المراجعين الداخليين يتم بواسطة مجلس إدارة المنشأة أو مدير عام المنشأة وليس مدير عام المراجعة الداخلية."},{"id":"q71","s":["u8"],"q":"لابد أن يوفر مجلس الإدارة أو مدير عام المنشأة:","o":["الدعم الكافي للمراجعين الداخليين لمساعدتهم على أداء مسئولياتهم على أكمل وجه، مقابل أن توفر إدارة المراجعة الداخلية التقارير الضرورية في الوقت المناسب وبالجودة المناسبة","التقارير الضرورية للمراجعين الداخليين فقط دون أي دعم لهم","الدعم للمراجعين الخارجيين فقط دون المراجعين الداخليين","الدعم للمراجعين الداخليين دون الحاجة إلى تقارير منهم"],"a":0,"e":""},{"id":"q72","s":["u8"],"q":"عمل المراجع الداخلي:","o":["لا يقتصر على المراجعة المالية فقط، بل يتعداها إلى المراجعة التشغيلية ومراجعة الالتزام ومراجعة إدارة المخاطر","يقتصر على المراجعة المالية فقط","يقتصر على المراجعة التشغيلية فقط","يقتصر على مراجعة الالتزام ومراجعة المخاطر دون المراجعة المالية"],"a":0,"e":""},{"id":"q73","s":["u8","h2"],"q":"الهدف من وظيفة مدير عام المراجعة الداخلية هو:","o":["الإشراف على حسابات المساهمين","تنفيذ العمليات التشغيلية اليومية للمنشأة","مراجعة ورقابة أعمال إدارة المراجعة الداخلية","إعداد القوائم المالية للمنشأة"],"a":2,"e":""},{"id":"q74","s":["u8"],"q":"من مهام ومسؤوليات مدير عام المراجعة الداخلية:","o":["التأكد من تطبيق السياسات المالية والإدارية والتشغيلية","وضع السياسات المالية والإدارية والتشغيلية للمنشأة بدلاً من الإدارة العليا","إعداد الموازنة التقديرية للمنشأة","تعيين أعضاء مجلس الإدارة"],"a":0,"e":""},{"id":"q75","s":["u8","h2"],"q":"من المهارات المطلوبة لوظيفة المراجع الداخلي:","o":["الإلمام بالقوانين الجنائية فقط","الإلمام بالمعايير المحاسبية فقط دون معايير المراجعة أو اللغة الإنجليزية","إتقان فنون التسويق والمبيعات","الإلمام بالمعايير المحاسبية ومعايير المراجعة، وإتقان اللغة الإنجليزية"],"a":3,"e":""},{"id":"q76","s":["u8","h2"],"q":"ضمان الجودة لإدارة المراجعة الداخلية هو:","o":["الأنشطة غير المخطط لها التي تنفذ عند وقوع الأخطاء","جميع الأنشطة المخطط لها ومنهجية تنفيذها في إطار منظومة الجودة التي يمكن البرهنة على أنها توفر الثقة بأن الخدمة المقدمة من فريق المراجعة الداخلية تفي بمتطلبات الجودة","إجراء المراجعة الخارجية على أعمال المراجعة الداخلية مرة واحدة سنوياً فقط","عدد التقارير التي تصدرها إدارة المراجعة الداخلية خلال السنة"],"a":1,"e":""},{"id":"q77","s":["u8"],"q":"لضمان الجودة لإدارة المراجعة الداخلية في ظل التطور التقني، يجب على المراجع الداخلي:","o":["أن يعتمد على المراجعة اليدوية فقط ويتجنب النظم المحاسبية الآلية","أن يترك فحص النظم الآلية بالكامل لإدارة تقنية المعلومات دون معرفة بأسلوب عملها","أن يكتفي بالمعرفة بالنظم الآلية لإعداد القوائم المالية دون فحص الأعمال المنفذة بالحاسب","أن يتمتع بالمعرفة الكافية بأسلوب عمل النظم المحاسبية المعتمدة على الحاسب الآلي، ليتمكن من تخطيط ومتابعة وفحص الأعمال التي يتم أداؤها عن طريق الحاسب الآلي وتحديد الأسلوب الأفضل للمراجعة"],"a":3,"e":""},{"id":"q78","s":["u8","a2"],"q":"تعتبر أنظمة التقنية لإدارة المراجعة الداخلية:","o":["من الأمور الهامة لمساعدتها في توفير المعلومات المفيدة","من الأمور الثانوية التي لا تؤثر في نجاح المراجعة","من الأمور غير الهامة لعجزها في توفير المعلومات المفيدة","خاصة بالمراجعة الخارجية ولا علاقة لها بالمراجعة الداخلية"],"a":0,"e":"العبارة الأصلية كانت خطأ: أنظمة التقنية من الأمور الهامة لأنها تساعد في توفير المعلومات المفيدة."},{"id":"q79","s":["u8","a2"],"q":"تتأثر المراجعة الداخلية ببيئة الحاسب الآلي وبعض المتغيرات المتعلقة بظهور واستخدام الحاسب الآلي، ومن هذه المتغيرات:","o":["المخازن، والآلات الصناعية، ووسائل النقل","الشبكات، والإنترنت، وقواعد البيانات، والحاسبات الصغيرة","الشبكات والإنترنت فقط","الطابعات، والماسحات الضوئية، والأوراق المحاسبية فقط"],"a":1,"e":""},{"id":"q80","s":["a1"],"q":"تهدف المراجعة الداخلية إلى تحقيق العديد من الأهداف، أهمها:","o":["تحصيل ديون المنشأة لدى العملاء","إبداء رأي فني محايد في عدالة القوائم المالية أمام المساهمين","تحديد أتعاب المراجع الخارجي ومدة تعاقده","تحديد مدى التزام المشروع بالمتطلبات الحكومية والاجتماعية وبالقوانين واللوائح"],"a":3,"e":""},{"id":"q81","s":["a1"],"q":"ميثاق المراجعة الداخلية:","o":["لا يخول المراجعين الداخليين الاطلاع على السجلات والاتصال بجميع الموظفين","يخول المراجعين الداخليين الاطلاع على سجلات الإدارة المالية فقط","يخول المراجعين الداخليين الاطلاع على السجلات والاتصال بجميع الموظفين","يخول المراجعين الداخليين الاتصال بكبار الموظفين فقط دون الاطلاع على السجلات"],"a":2,"e":"العبارة الأصلية كانت خطأ: الميثاق يخول المراجعين الداخليين الاطلاع على السجلات والاتصال بجميع الموظفين."},{"id":"q82","s":["a1"],"q":"نطاق أداء المراجع الداخلي في بيئة الأعمال الحديثة:","o":["لا يختلف كلياً عن نطاق أدائه قديماً","يختلف كلياً عن نطاق أدائه قديماً","أضيق من نطاق أدائه قديماً","ثابت لم يتغير منذ نشأة المهنة"],"a":1,"e":"العبارة الأصلية كانت خطأ: يختلف نطاق أداء المراجع الداخلي في بيئة الأعمال الحديثة كلياً عن نطاق أدائه قديماً."},{"id":"q97","s":["a2"],"q":"من الأمور التي يجب أن تتوافر في برنامج المراجعة:","o":["ترك طبيعة ومدى الاختبار لتقدير الجهة الخاضعة للمراجعة","تحديد الجوانب الفنية والمخاطر والإجراءات والعمليات التي يجب اختبارها، وتحديد طبيعة ومدى الاختبار المطلوب","تحديد أتعاب أعضاء فريق المراجعة وحوافزهم","تحديد الجوانب الفنية فقط دون تحديد المخاطر"],"a":1,"e":""},{"id":"q100","s":["h1"],"q":"تطور مفهوم المراجعة الداخلية بتطور وظيفتها من المراجعة المالية فقط، إلى:","o":["المراجعة المالية داخل وخارج المنشأة","المراجعة المالية والمراجعة التشغيلية ومراجعة الالتزام ومراجعة إدارة مخاطر الأعمال","مراجعة الالتزام فقط","المراجعة المالية والمراجعة الخارجية فقط"],"a":1,"e":"العبارة الأصلية كانت خطأ: التطور كان إلى المراجعة المالية والتشغيلية ومراجعة الالتزام ومراجعة إدارة مخاطر الأعمال، وليس «المالية داخل وخارج المنشأة»."},{"id":"q101","s":["h1"],"q":"الدور الجديد للمراجعة الداخلية هو:","o":["الحلول محل المراجعة الخارجية","إعداد القوائم المالية للمنشأة","الاقتصار على اكتشاف الأخطاء الحسابية","المساعدة في إدارة مخاطر الأعمال"],"a":3,"e":""},{"id":"q102","s":["h1"],"q":"تصنف المراجعة حسب القائم بها إلى:","o":["مراجعة التزام ومراجعة أداء","مراجعة دورية ومراجعة مفاجئة","مراجعة مالية ومراجعة تشغيلية","مراجعة داخلية ومراجعة خارجية"],"a":3,"e":""},{"id":"q103","s":["h1"],"q":"الضبط الداخلي هو:","o":["مجموعة من الإجراءات والترتيبات التي توضع لمنع حدوث الأخطاء والغش والتحريفات واكتشافها بعد حدوثها وتصحيحها، مع التطوير المستمر في أداء العمل لمنع تكرارها مستقبلاً","الهيكل الذي يوضح توزيع السلطات والمسؤوليات بين الإدارات والأقسام في المنشأة","التعرف على وتقييم نتائج المخاطر الناتجة عن مزاولة الأنشطة واستكشاف الوسائل المناسبة للتعامل معها","فحص مستقل تجريه جهة خارجية لإبداء الرأي في عدالة القوائم المالية"],"a":0,"e":""},{"id":"q104","s":["h1"],"q":"تمثل مكونات الرقابة الداخلية الخمسة طبقاً للجنة COSO ما يلي:","o":["الخطة التنظيمية، والضبط الداخلي، والعناصر البشرية المؤهلة، والمعلومات والاتصال، والمراقبة","البيئة الرقابية، وتقدير المخاطرة، والأنشطة الرقابية، والمراجعة الخارجية، والمراقبة والمتابعة","البيئة الرقابية، وتقدير المخاطرة، والحوكمة، والمعلومات والاتصال، والمراقبة والمتابعة","البيئة الرقابية، وتقدير المخاطرة، والأنشطة الرقابية، والمعلومات والاتصال، والمراقبة والمتابعة"],"a":3,"e":"ملاحظة: الملف الأصلي ذكر أربعة مكونات فقط تحت عنوان «الخمسة»، وسقط منها «المعلومات والاتصال»؛ والمكونات الخمسة الكاملة وفق COSO مبينة في الخيار المظلل."},{"id":"q106","s":["h1"],"q":"العلاقة بين المخاطرة والعائد هي:","o":["لا توجد علاقة بين المخاطرة والعائد","علاقة عكسية؛ فكلما زادت المخاطرة قل العائد، وكلما قلت المخاطرة زاد العائد","علاقة ثابتة لا تتأثر بمستوى المخاطرة","علاقة طردية؛ فكلما زادت المخاطرة زاد العائد، وكلما قلت المخاطرة قل العائد"],"a":3,"e":"العبارة الأصلية كانت خطأ: العلاقة بين المخاطرة والعائد طردية وليست عكسية."},{"id":"q109","s":["h1"],"q":"من القيم الأساسية لحوكمة الشركات:","o":["المحاباة والاحتكار","التعقيد والغموض","السرية والمركزية","المساءلة والعدالة"],"a":3,"e":""},{"id":"q110","s":["h2"],"q":"النشاط الذي يقوم به المراجع الداخلي للتحقق من الالتزام بالمتطلبات القانونية والنظامية، وأيضاً ضمان الالتزام بالسياسات واللوائح والإجراءات التي يضعها مجلس الإدارة، هو:","o":["مراجعة الالتزام","المراجعة المالية","المراجعة التشغيلية","المراجعة الخارجية"],"a":0,"e":"العبارة الأصلية كانت خطأ: هذا هو تعريف «مراجعة الالتزام» وليس «المراجعة التشغيلية»."},{"id":"q111","s":["h2"],"q":"الدراسة المستقلة للتحكم الإداري على عملية ما، بما في ذلك تقييم المعلومات التي يتم تقديمها لتسهيل هذا التحكم، هي:","o":["مراجعة المخاطر","المراجعة التشغيلية","المراجعة المالية","مراجعة الالتزام"],"a":1,"e":"العبارة الأصلية كانت خطأ: هذا هو تعريف «المراجعة التشغيلية» وليس «مراجعة الالتزام»."}];
-/* صح وخطأ: a صحيحة؟، t العبارة، f الصيغة الصحيحة إن كانت خاطئة، n ملاحظة، m السؤال المقابل في الاختيارات */
-var T=[{"id":"u1-1","s":["u1"],"a":true,"t":"المراجعة الداخلية (Internal Auditing) هي وظيفة تقويم مستقلة داخل المنشأة لغرض التدقيق عن طريق فحص وتقويم أنشطتها المختلفة.","f":"","n":"","m":"q1"},{"id":"u1-2","s":["u1"],"a":true,"t":"من أهداف المراجعة الداخلية «مراجعة وتقييم نظم الرقابة الداخلية من أجل تحسين فاعلية أعمال الرقابة».","f":"","n":"","m":"q2"},{"id":"u1-3","s":["u1"],"a":false,"t":"ميثاق المراجعة الداخلية هو وثيقة رسمية توضح أهداف وصلاحيات ومسؤوليات الإدارة المالية.","f":"ميثاق المراجعة الداخلية هو وثيقة رسمية توضح أهداف وصلاحيات ومسؤوليات إدارة المراجعة الداخلية.","n":"","m":"q3"},{"id":"u1-4","s":["u1"],"a":true,"t":"رسالة إدارة المراجعة الداخلية هي تقديم خدمات تأكيد وخدمات استشارية مستقلة وموضوعية لإدارة المنشأة.","f":"","n":"","m":"q4"},{"id":"u1-5","s":["u1"],"a":true,"t":"يشتمل نطاق المراجعة الداخلية على أربعة أقسام رئيسية، هي: نطاق المسؤولية، ونطاق الأداء، ونطاق الوظيفة، والنطاق الزمني.","f":"","n":"","m":"q5"},{"id":"u1-6","s":["u1"],"a":false,"t":"في بيئة الأعمال الحديثة ومع ازدياد حدة المنافسة، أصبحت إدارة المراجعة الداخلية تركز على المراجعة المالية فقط.","f":"في بيئة الأعمال الحديثة ومع ازدياد حدة المنافسة، أصبحت إدارة المراجعة الداخلية تركز على المراجعة المالية وغير المالية.","n":"","m":"q6"},{"id":"u1-7","s":["u1"],"a":true,"t":"من مهام ومسؤوليات إدارة المراجعة الداخلية «تحديد مجالات أعمال الشركة التي تحتاج للمراجعة عن طريق وظيفة المراجعة الداخلية بناءً على تقييم المخاطر والمدخلات المطلوبة التي يجب الحصول عليها من لجنة المراجعة لكي يتم تحديد التوجه المطلوب والمناسب، والدفع بجهود المراجعة داخل الشركة».","f":"","n":"","m":"q7"},{"id":"u1-8","s":["u1"],"a":true,"t":"من مهام ومسؤوليات إدارة المراجعة الداخلية «تطوير خطة المراجعة الداخلية السنوية باستخدام المنهجية السليمة المبنية على تقييم المخاطرة، بما في ذلك المخاطر أو المسائل الرقابية التي تحددها الإدارة العليا ولجنة المراجعة، ويتم تقديم الخطة إلى لجنة المراجعة لمراجعتها واعتمادها».","f":"","n":"","m":"q8"},{"id":"u1-9","s":["u1"],"a":false,"t":"يتكون الإطار العام لمعايير المراجعة الداخلية التي وضعها معهد المراجعين الداخليين بالولايات المتحدة الأمريكية عام 1987م، والتي تم تعديلها عام 1999م، من سبعة معايير عامة، تم تبويبها في سبع مجموعات تتضمن 35 معياراً فرعياً.","f":"يتكون الإطار العام لمعايير المراجعة الداخلية التي وضعها معهد المراجعين الداخليين بالولايات المتحدة الأمريكية عام 1978م، والتي تم تعديلها عام 1993م، من خمسة معايير عامة، تم تبويبها في خمس مجموعات تتضمن 25 معياراً فرعياً.","n":"","m":"q9"},{"id":"u1-10","s":["u1"],"a":true,"t":"من المعايير الفرعية لمعيار الاستقلال معيار المركز التنظيمي، ومعيار الموضوعية.","f":"","n":"","m":"q10"},{"id":"u2-1","s":["u2"],"a":true,"t":"عرّفت لجنة (COSO 2013) الرقابة الداخلية بأنها «عملية مصممة ومتأثرة بالإدارة وبكل أولئك المعنيين بإدارة المنشأة، والتي من خلالها يمكن الحصول على تأكيد معقول بأن الأهداف المتمثلة بتحقيق مصداقية البيانات المالية، وتحقيق كفاءة وفعالية العمليات التشغيلية، وتحقيق الالتزام بالسياسات والقوانين والأنظمة قد تم تحقيقها».","f":"","n":"","m":"q11"},{"id":"u2-2","s":["u2","a1"],"a":true,"t":"عرّفت الهيئة السعودية للمحاسبين القانونيين (2009م) مصطلح نظام الرقابة الداخلية بأنه الخطة التنظيمية، وجميع الوسائل التي تتبناها إدارة المنشأة لتوفير تأكيد معقول بتحقيق الأهداف التالية: حماية الأصول، ودقة واكتمال السجلات والدفاتر والتقارير المحاسبية، وانتظام وكفاءة إنجاز الأعمال والاستخدام الأمثل للموارد المتاحة، والالتزام بالأنظمة والتعليمات والسياسات التي تتبناها الإدارة لتحقيق أهداف المنشأة.","f":"","n":"","m":"q12"},{"id":"u2-3","s":["u2"],"a":true,"t":"الرقابة الداخلية هي السياسات والخطط والإجراءات التي تنفذها المنشأة لتحقيق ثلاثة أهداف (COSO 1992): ضمان كفاءة وفعالية العمليات، وحماية أصول المنشأة، والامتثال للقوانين واللوائح السارية.","f":"","n":"","m":"q13"},{"id":"u2-4","s":["u2","a1"],"a":true,"t":"من مقومات نظام الرقابة الداخلية الخطة التنظيمية، ونظام الضبط والمراقبة، والكوادر البشرية المؤهلة.","f":"","n":"","m":"q14"},{"id":"u2-5","s":["u2"],"a":false,"t":"تُعتبر الخطة التنظيمية أحد مقومات نظام الرقابة الداخلية، ويجب أن تكون الخطة معقدة وغير مرنة.","f":"تُعتبر الخطة التنظيمية أحد مقومات نظام الرقابة الداخلية، ويجب أن تكون الخطة بسيطة ومرنة.","n":"","m":"q15"},{"id":"u2-6","s":["u2"],"a":false,"t":"يمكن أن يصبح نظام الرقابة الداخلية قوياً بدون دعم إدارة المنشأة.","f":"يمكن أن يصبح نظام الرقابة الداخلية قوياً بدعم إدارة المنشأة.","n":"","m":"q16"},{"id":"u2-7","s":["u2"],"a":true,"t":"طرق الرقابة المتعلقة بالإشراف والمتابعة تتطلب فحص الإجراءات المتبعة في إعداد الموازنات التخطيطية، ونظام محاسبة المسؤولية.","f":"","n":"","m":"q17"},{"id":"u2-8","s":["u2"],"a":false,"t":"لا يُعتبر الهيكل التنظيمي دعامة أساسية من دعامات الرقابة الداخلية.","f":"يُعتبر الهيكل التنظيمي دعامة أساسية من دعامات الرقابة الداخلية.","n":"","m":"q18"},{"id":"u2-9","s":["u2"],"a":true,"t":"تشمل البيئة الرقابية طبقاً للـ COSO نزاهة الإدارة والقيم الأخلاقية.","f":"","n":"","m":"q19"},{"id":"u2-10","s":["u2"],"a":true,"t":"تمثل مقومات الرقابة الداخلية طبقاً للجنة COSO ما يلي: خطة تنظيمية، وضبط داخلي، وعناصر بشرية مؤهلة.","f":"","n":"","m":"q20"},{"id":"u3-1","s":["u3","h1"],"a":true,"t":"الخطر هو «موقف يفرض مستوى تهديد على الحياة أو الصحة أو العقار أو بيئة الموظف في مكان العمل». وهو حدث أو أحداث محتملة تحول دون تحقيق أهداف المنشأة، أو هو عبارة عن ربط بين احتمال وقوع حدث والآثار المترتبة على حدوثه.","f":"","n":"","m":"q21"},{"id":"u3-2","s":["u3","a1"],"a":true,"t":"تتمثل أضلاع المخاطر في الأثر، والاحتمالية، والمسبب.","f":"","n":"","m":"q22"},{"id":"u3-3","s":["u3","a1"],"a":true,"t":"إدارة المخاطر هي «التعرف على وتقييم نتائج المخاطر الناتجة عن مزاولة الأنشطة، واستكشاف الوسائل المناسبة للتعامل مع هذه المخاطر، والتنفيذ والمراجعة الدورية لما تم اختياره من خطط عمل بشأن ذلك».","f":"","n":"","m":"q23"},{"id":"u3-4","s":["u3","a1"],"a":false,"t":"يشغل المراجع الداخلي منصب مدير إدارة المخاطر وليس مجرد عضو فيها.","f":"تشرف إدارة الشركة على إدارة المخاطر، ويكون المراجع الداخلي عضواً في فريق عمل إدارة المخاطر.","n":"","m":"q24"},{"id":"u3-5","s":["u3"],"a":true,"t":"من أهم مقومات إدارة المخاطر المقومات المادية، والمقومات البشرية، والمقومات المعلوماتية، ومقومات الاتصال، ونظام كفء للرقابة الداخلية.","f":"","n":"","m":"q25"},{"id":"u3-6","s":["u3"],"a":false,"t":"يقصد بالمقومات المادية لإدارة المخاطر توفر الموارد المالية فقط.","f":"يقصد بالمقومات المادية لإدارة المخاطر توفر الموارد المالية وغير المالية.","n":"","m":"q26"},{"id":"u3-7","s":["u3"],"a":true,"t":"من طرق إدارة المخاطر تجنب المخاطر، وتحمل المخاطر، وتحويل المخاطر، وتوزيع المخاطر، وتخفيض المخاطر.","f":"","n":"","m":"q27"},{"id":"u3-8","s":["u3"],"a":true,"t":"تتعدد معايير إدارة المخاطر، ومن أهم هذه المعايير توافر المناخ الملائم لإدارة المخاطر، شاملاً فلسفة الإدارة نحو المخاطرة، ومستوى الربحية المرغوب، حيث توجد علاقة طردية بين المخاطرة والعائد.","f":"","n":"","m":"q28"},{"id":"u3-9","s":["u3"],"a":true,"t":"عرّفت لجنة COSO إدارة المخاطر بأنها: عملية تُنفَّذ بواسطة مجلس إدارة المنشأة والإدارة وكل الأفراد العاملين، وتشمل الرقابة الداخلية وتطبيق الاستراتيجية عبر المنشأة، وتُصمَّم لتوفير تأكيد معقول بالنسبة لإنجاز الأهداف التالية: كفاءة وفعالية العمليات، والاعتماد على التقارير المالية، والالتزام بالأنظمة والتشريعات المطبقة.","f":"","n":"","m":"q29"},{"id":"u3-10","s":["u3"],"a":true,"t":"حدد معهد المراجعين الداخليين الأنشطة والمسؤوليات التي تقع على عاتق إدارة المراجعة الداخلية بشأن إدارة المخاطر بالنسبة لأنشطة التأكيد، وهي: توفير خدمات التأكيد عن عمليات إدارة المخاطر بالمنشأة، وتقديم تأكيد عن مدى سلامة تقدير المخاطر القائمة، وتقييم عمليات إدارة المخاطر، وتقييم التقرير عن المخاطر الرئيسية.","f":"","n":"","m":"q30"},{"id":"u4-1","s":["u4"],"a":true,"t":"تعرّف مؤسسة التمويل الدولية حوكمة الشركات بأنها: «النظام الذي يتم من خلاله إدارة الشركات والرقابة على أعمالها».","f":"","n":"","m":"q31"},{"id":"u4-2","s":["u4"],"a":true,"t":"يقصد بالمحددات الداخلية لحوكمة الشركات القواعد والأسس التي تحدد كيفية اتخاذ القرارات وتوزيع السلطات داخل المؤسسة.","f":"","n":"","m":"q32"},{"id":"u4-3","s":["u4","a1"],"a":false,"t":"يتم تطبيق الحوكمة وفق عدة معايير توصلت إليها منظمة الحوكمة الدولية في عام 2007م.","f":"يتم تطبيق الحوكمة وفق عدة معايير توصلت إليها منظمة التعاون الاقتصادي والتنمية في عام 1999م، علماً بأنها أصدرت تعديلاً لها عام 2004م.","n":"","m":"q33"},{"id":"u4-4","s":["u4"],"a":true,"t":"من معايير حوكمة الشركات حفظ حقوق جميع المساهمين.","f":"","n":"","m":"q34"},{"id":"u4-5","s":["u4"],"a":true,"t":"تُعتبر الشفافية من القيم الأساسية لحوكمة الشركات.","f":"","n":"","m":"q35"},{"id":"u4-6","s":["u4","a1"],"a":false,"t":"لا تُعتبر النزاهة من القيم الأساسية لحوكمة الشركات.","f":"تُعتبر النزاهة من القيم الأساسية لحوكمة الشركات.","n":"","m":"q36"},{"id":"u4-7","s":["u4"],"a":true,"t":"حدد معهد المراجعين الداخليين أربعة أركان أساسية لعملية حوكمة الشركات هي المراجعة الداخلية، والمراجعة الخارجية، ولجنة المراجعة، والإدارة.","f":"","n":"","m":"q37"},{"id":"u4-8","s":["u4"],"a":true,"t":"من أهم ملامح اهتمام المملكة العربية السعودية بالمراجعة الداخلية قيام الهيئة السعودية للمحاسبين القانونيين بإصدار مشروع معايير المراجعة الداخلية وقواعد السلوك المهني في المملكة، وذلك في جمادى الآخرة 1425هـ، ليشكل الأساس المرجعي لتنظيم مهنة المراجعة الداخلية في المملكة.","f":"","n":"","m":"q38"},{"id":"u4-9","s":["u4"],"a":true,"t":"أصدر مجلس هيئة السوق المالية السعودي لائحة حوكمة الشركات بموجب القرار رقم (1-212-2006) وتاريخ 1427/10/21هـ الموافق 2006/11/12م، بناءً على نظام السوق المالية الصادر بالمرسوم الملكي رقم م/30 وتاريخ 1424/6/2هـ، المعدلة بقرار مجلس هيئة السوق المالية رقم (1-20-2008) وتاريخ 1429/5/14هـ الموافق 2008/5/19م.","f":"","n":"","m":"q39"},{"id":"u5-1","s":["u5","a2"],"a":true,"t":"يقوم مدير عام إدارة المراجعة الداخلية بإعداد خطة المراجعة الداخلية السنوية (خطة قصيرة الأجل) و/أو أيضاً خطة لمدة ثلاث أو خمس سنوات (خطة طويلة الأجل) بعد الانتهاء من عملية تقييم المخاطر، خاصة فيما يتعلق بمراجعة إدارة المخاطر.","f":"","n":"","m":"q40"},{"id":"u5-2","s":["u5"],"a":false,"t":"تهدف إدارة المراجعة الداخلية من خلال خطة المراجعة السنوية إلى استعراض تفاصيل أنشطة المراجعة للإدارة المالية خلال مدة الخطة.","f":"تهدف إدارة المراجعة الداخلية من خلال خطة المراجعة السنوية إلى استعراض تفاصيل أنشطة المراجعة كحد أدنى لجميع الإدارات والوظائف والفروع خلال مدة الخطة.","n":"","m":"q41"},{"id":"u5-3","s":["u5"],"a":true,"t":"تتحدد خطة عمل فريق المراجعة الداخلية وفقاً للعديد من المحاور، منها المساعدة في وضع البنية التحتية لإدارة المراجعة الداخلية للمنشأة.","f":"","n":"","m":"q42"},{"id":"u5-4","s":["u5"],"a":true,"t":"يتم إعداد خطة عمل المراجعة الداخلية من خلال المحاور التالية: إعداد خطة المراجعة الداخلية والجدول الزمني لتنفيذها، وإعداد برنامج مراجعة للتحقق من فعالية الضوابط الرقابية الحالية، والتحقق من العمليات على أساس العينات، وإعداد التقارير للعرض على لجنة المراجعة.","f":"","n":"","m":"q43"},{"id":"u5-5","s":["u5"],"a":true,"t":"يتطلب تنفيذ خطة المراجعة الداخلية إعادة تقييم شامل للخطة، حيث تتم عملية التقييم لخطة المراجعة الداخلية بالتوازي مع تقييم للمخاطر وفقاً لمتطلبات منهجية تقييم المخاطر.","f":"","n":"","m":"q44"},{"id":"u5-6","s":["u5","a2"],"a":false,"t":"يتم تشكيل فرق العمل لتنفيذ خطة المراجعة الداخلية قبل اعتماد الخطة السنوية للمراجعة الداخلية.","f":"يتم تشكيل فرق العمل لتنفيذ خطة المراجعة الداخلية بعد اعتماد الخطة السنوية للمراجعة الداخلية.","n":"","m":"q45"},{"id":"u5-7","s":["u5"],"a":true,"t":"من مهام مدير إدارة المراجعة الداخلية إعداد الخطة السنوية للمراجعة الداخلية.","f":"","n":"","m":"q46"},{"id":"u5-8","s":["u5","h2"],"a":true,"t":"أصبحت المراجعة الداخلية تقدم بجانب خدمات التأكيد المرتبطة بمجالات المراجعة التقليدية خدمات أخرى جديدة مرتبطة بمجالات جديدة من التأكيد تتعلق بقضايا إدارة المخاطر.","f":"","n":"","m":"q47"},{"id":"u5-9","s":["u5","a2"],"a":true,"t":"تهدف المراجعة الداخلية المالية إلى تقييم كفاءة النظام والضوابط المالية الداخلية الخاصة به.","f":"","n":"","m":"q48"},{"id":"u5-10","s":["u5"],"a":true,"t":"يقوم المراجعون الداخليون بتقديم الدعم والنصح والإرشاد والاستشارة لجميع إدارات الشركة بما فيها مجلس الإدارة ومدير عام الشركة، مع الأخذ في الحسبان المساعدة في تفعيل الحوكمة وإدارة المخاطر.","f":"","n":"","m":"q49"},{"id":"u6-1","s":["u6","h2"],"a":true,"t":"تتضمن إجراءات عمل المراجعة الداخلية كلاً من التخطيط لعملية المراجعة، وفحص وتقييم المعلومات، والتقارير عن النتائج.","f":"","n":"","m":"q50"},{"id":"u6-2","s":["u6"],"a":true,"t":"لتحديد أن برنامج المراجعة الداخلية لوظيفة معينة يوفر تغطية كافية، يجب مراجعة العملية قيد المراجعة، وما إذا كان برنامج المراجعة الداخلية للنشاط يتضمن إجراءات لاختبار كافة السياسات الهامة بالمنشأة، وما إذا كانت السياسة أو التغييرات الإجرائية قد حدثت منذ عملية المراجعة السابقة.","f":"","n":"","m":"q51"},{"id":"u6-3","s":["u6","h2"],"a":true,"t":"يقوم موظفو إدارة المراجعة الداخلية بتنفيذ اختبار الضوابط وفقاً لبرنامج الاختبارات، ويكون الهدف من كل اختبار هو التأكد من أن الرقابة تعمل كما هو مصمم لها بناءً على فهم المراجع الداخلي.","f":"","n":"","m":"q52"},{"id":"u6-4","s":["u6","a2"],"a":false,"t":"يتم ترك عملية تحديد التغطية وحجم العينة، من الناحية المثالية، إلى حكم مدير عام المنشأة.","f":"يتم ترك عملية تحديد التغطية وحجم العينة، من الناحية المثالية، إلى حكم المراجع أو المراجعين الداخليين.","n":"","m":"q53"},{"id":"u6-5","s":["u6"],"a":true,"t":"يجب على أعضاء فريق المراجعة الداخلية، في حال ملاحظة وجود استثناءات في اختبار أحد عناصر الرقابة، العمل على فهم طبيعة استثناء الرقابة، ومراعاة أي ضوابط تعويضية لمعالجة المخاطر.","f":"","n":"","m":"q54"},{"id":"u6-6","s":["u6"],"a":true,"t":"من طرق مراجعة سير العمل والضوابط الداخلية أن يقوم المراجع أو المراجعون الداخليون بإجراء دراسة لسير العملية والضوابط الداخلية المتعلقة بأهداف المراجعة، وذلك لتحديد ما إذا كانت العمليات والضوابط كافية لضمان تنفيذ الأنشطة وتحقيق الأهداف.","f":"","n":"","m":"q55"},{"id":"u6-7","s":["u6"],"a":true,"t":"من الطرق التي يمكن استخدامها لمراجعة هيكل الرقابة الداخلية: جدول التحكم في المخاطر.","f":"","n":"","m":"q56"},{"id":"u6-8","s":["u6","a2"],"a":false,"t":"الغرض من جدول التحكم في المخاطر هو تحديد نقاط القوة التي توجد في كل نشاط يتم مراجعته.","f":"الغرض من جدول التحكم في المخاطر هو تحديد نقاط الضعف التي توجد في كل نشاط يتم مراجعته.","n":"","m":"q57"},{"id":"u6-9","s":["u6"],"a":true,"t":"يكون مدير عام المراجعة الداخلية مسؤولاً عن إجراء المراجعة النهائية لتقرير المراجعة، والموافقة على التقرير (بما في ذلك المسودات) قبل توزيع هذا التقرير على الجهة الخاضعة للمراجعة أو مجلس الإدارة أو لجنة المراجعة.","f":"","n":"","m":"q58"},{"id":"u6-10","s":["u6"],"a":false,"t":"ضمن تقارير المراجعة يكون الاهتمام بالتقارير الشفهية أكثر من التقارير المكتوبة.","f":"ضمن تقارير المراجعة يكون الاهتمام بالتقارير المكتوبة أكثر من التقارير الشفهية.","n":"","m":"q59"},{"id":"u7-1","s":["u7","a2","h2"],"a":false,"t":"أوراق عمل المراجعة الداخلية هي وثائق وأوراق العمل ذات الصلة بقسم أو إدارة الموارد البشرية.","f":"أوراق عمل المراجعة الداخلية هي وثائق وأوراق عمل ذات صلة بإدارة المراجعة الداخلية.","n":"","m":"q60"},{"id":"u7-2","s":["u7"],"a":true,"t":"تُستخدم أوراق العمل كوسيلة لتوثيق العمل الذي قامت إدارة المراجعة الداخلية بإنجازه.","f":"","n":"","m":"q61"},{"id":"u7-3","s":["u7"],"a":true,"t":"تُستخدم أوراق العمل كوسيلة لتدوين المعلومات والبيانات والأدلة التي تم تجميعها.","f":"","n":"","m":"q62"},{"id":"u7-4","s":["u7"],"a":true,"t":"تُستخدم أوراق العمل كوسيلة لتوثيق الاختبارات والتحاليل التي تم تنفيذها على عينات المراجعة.","f":"","n":"","m":"q63"},{"id":"u7-5","s":["u7","a2"],"a":true,"t":"يُستخدم ملف عمل المراجعة لحفظ كافة أوراق العمل الحالية لكل نشاط/وحدة/إدارة قيد المراجعة.","f":"","n":"","m":"q64"},{"id":"u7-6","s":["u7"],"a":false,"t":"ليس من الضروري أن يحتوي عنوان ورقة العمل على اسم العملية أو المنطقة قيد المراجعة.","f":"من الضروري أن يحتوي عنوان ورقة العمل على اسم العملية أو المنطقة قيد المراجعة.","n":"","m":"q65"},{"id":"u7-7","s":["u7"],"a":false,"t":"أوراق عمل المراجعة هي ملك للشركة موضوع المراجعة، ويُسمح بالوصول للملفات التي تخضع لسيطرة مدير عام المراجعة الداخلية لجميع الأفراد.","f":"أوراق عمل المراجعة هي ملك للشركة موضوع المراجعة، ويُسمح بالوصول للملفات التي تخضع لسيطرة مدير عام المراجعة الداخلية فقط للأفراد المصرّح لهم.","n":"","m":"q66"},{"id":"u7-8","s":["u7","h2"],"a":true,"t":"يشمل برنامج أو برامج المراجعة الداخلية تحقيق أهداف عديدة، من أهمها: تقديم أسس ثابتة لعملية توزيع العمل على فريق المراجعة الداخلية.","f":"","n":"","m":"q67"},{"id":"u7-9","s":["u7"],"a":true,"t":"يأخذ شكل ومضمون برنامج المراجعة أموراً عديدة من أهمها: يجب تجزئة البرنامج إلى مجموعة مقاطع تقوم كل منها بخدمة هدف أو أكثر من أهداف مهمة المراجعة، ومن ثم تبدأ عملية تنفيذ الإجراءات اللازمة لتحقيق هذا الهدف.","f":"","n":"","m":"q68"},{"id":"u7-10","s":["u7"],"a":true,"t":"من أجل وضع برنامج لاختبار المراجعة يتم تحديد الضوابط المراد اختبارها، وتحديد حجم وطبيعة الاختبارات.","f":"","n":"","m":"q69"},{"id":"u8-1","s":["u8"],"a":false,"t":"يقوم باختيار وتعيين المراجعين الداخليين مدير عام المراجعة الداخلية.","f":"يقوم باختيار وتعيين المراجعين الداخليين مجلس إدارة المنشأة أو مدير عام المنشأة.","n":"","m":"q70"},{"id":"u8-2","s":["u8"],"a":true,"t":"لا بد أن يوفر مجلس الإدارة أو مدير عام المنشأة الدعم الكافي للمراجعين الداخليين لمساعدتهم على أداء مسؤولياتهم على أكمل وجه. كما يجب على إدارة المراجعة الداخلية أن توفر لمجلس الإدارة أو مدير عام المنشأة التقارير الضرورية، وفي الوقت المناسب وبالجودة المناسبة، وذلك لمساعدتهم في أداء مسؤولياتهم على أكمل وجه.","f":"","n":"","m":"q71"},{"id":"u8-3","s":["u8"],"a":true,"t":"إن عمل المراجع الداخلي لا يقتصر على المراجعة المالية فقط، بل يتعداها إلى المراجعة التشغيلية ومراجعة الالتزام ومراجعة إدارة المخاطر، لذا يتطلب إلى جانب ضرورة معرفته بالأمور المالية معرفته بأمور أخرى مثل: كيفية فحص الأصول وتقدير حالتها، وكيفية تقييم المخاطر وإدارتها.","f":"","n":"","m":"q72"},{"id":"u8-4","s":["u8","h2"],"a":true,"t":"الهدف من وظيفة مدير عام المراجعة الداخلية هو مراجعة ورقابة أعمال إدارة المراجعة الداخلية.","f":"","n":"","m":"q73"},{"id":"u8-5","s":["u8"],"a":true,"t":"من مهام ومسؤوليات مدير عام المراجعة الداخلية التأكد من تطبيق السياسات المالية والإدارية والتشغيلية.","f":"","n":"","m":"q74"},{"id":"u8-6","s":["u8","h2"],"a":true,"t":"من المهارات المطلوبة لوظيفة المراجع الداخلي الإلمام بالمعايير المحاسبية ومعايير المراجعة، وإتقان اللغة الإنجليزية.","f":"","n":"","m":"q75"},{"id":"u8-7","s":["u8","h2"],"a":true,"t":"ضمان الجودة لإدارة المراجعة الداخلية هو جميع الأنشطة المخطط لها، ومنهجية تنفيذها في إطار منظومة الجودة التي يمكن البرهنة على أنها توفر الثقة بأن الخدمة المقدمة من فريق المراجعة الداخلية تفي بمتطلبات الجودة.","f":"","n":"","m":"q76"},{"id":"u8-8","s":["u8"],"a":true,"t":"لضمان الجودة لإدارة المراجعة الداخلية في ظل التطور التقني، يجب على المراجع الداخلي أن يتمتع بالمعرفة الكافية بأسلوب عمل النظم المحاسبية المعتمدة على الحاسب الآلي، وذلك بالحصول على معلومات كافية عن بيئة الحاسب الآلي، والطرق المتبعة في التشغيل الإلكتروني للبيانات ومكونات النظم، ليتمكن من تخطيط ومتابعة وفحص الأعمال التي يتم أداؤها عن طريق الحاسب الآلي، وتحديد الأسلوب الأفضل للمراجعة.","f":"","n":"","m":"q77"},{"id":"u8-9","s":["u8","a2"],"a":false,"t":"تعتبر أنظمة التقنية لإدارة المراجعة الداخلية من الأمور غير الهامة لعجزها في توفير المعلومات المفيدة.","f":"تعتبر أنظمة التقنية لإدارة المراجعة الداخلية من الأمور الهامة لمساعدتها في توفير المعلومات المفيدة.","n":"","m":"q78"},{"id":"u8-10","s":["u8","a2"],"a":true,"t":"تتأثر المراجعة الداخلية ببيئة الحاسب الآلي، وببعض المتغيرات المتعلقة بظهور واستخدام الحاسب الآلي، ومن هذه المتغيرات: الشبكات، والإنترنت، وقواعد البيانات، والحاسبات الصغيرة.","f":"","n":"","m":"q79"},{"id":"a1-1","s":["a1"],"a":true,"t":"تهدف المراجعة الداخلية إلى تحقيق العديد من الأهداف، أهمها تحديد مدى التزام المشروع بالمتطلبات الحكومية والاجتماعية وبالقوانين واللوائح.","f":"","n":"","m":"q80"},{"id":"a1-2","s":["a1"],"a":false,"t":"لا يخوّل ميثاق المراجعة الداخلية للمراجعين الداخليين الاطلاع على السجلات، والاتصال بجميع الموظفين.","f":"يخوّل ميثاق المراجعة الداخلية للمراجعين الداخليين الاطلاع على السجلات، والاتصال بجميع الموظفين.","n":"","m":"q81"},{"id":"a1-3","s":["a1"],"a":false,"t":"لا يختلف نطاق أداء المراجع الداخلي في بيئة الأعمال الحديثة كلياً عن نطاق أدائه قديماً.","f":"يختلف نطاق أداء المراجع الداخلي في بيئة الأعمال الحديثة كلياً عن نطاق أدائه قديماً.","n":"","m":"q82"},{"id":"a2-8","s":["a2"],"a":true,"t":"يجب أن تتوافر في برنامج المراجعة أمور معينة، من أهمها تحديد الجوانب الفنية والمخاطر والإجراءات والعمليات التي يجب اختبارها، وتحديد طبيعة ومدى الاختبار المطلوب.","f":"","n":"","m":"q97"},{"id":"h1-1","s":["h1"],"a":false,"t":"لقد تطور مفهوم المراجعة الداخلية بتطور وظيفة المراجعة الداخلية من المراجعة المالية فقط، إلى المراجعة المالية داخل وخارج المنشأة.","f":"لقد تطور مفهوم المراجعة الداخلية بتطور وظيفة المراجعة الداخلية من المراجعة المالية فقط، إلى المراجعة المالية والمراجعة التشغيلية ومراجعة الالتزام ومراجعة إدارة مخاطر الأعمال.","n":"","m":"q100"},{"id":"h1-2","s":["h1"],"a":true,"t":"الدور الجديد للمراجعة الداخلية هو المساعدة في إدارة مخاطر الأعمال.","f":"","n":"","m":"q101"},{"id":"h1-3","s":["h1"],"a":true,"t":"تُصنَّف المراجعة إلى مراجعة داخلية ومراجعة خارجية.","f":"","n":"","m":"q102"},{"id":"h1-4","s":["h1"],"a":true,"t":"الضبط الداخلي هو مجموعة من الإجراءات والترتيبات الخاصة التي يتم وضعها بغرض منع حدوث الأخطاء والغش والتحريفات، واكتشاف الأخطاء والتحريفات والغش بعد حدوثه وتصحيحه من ناحية، والتطوير المستمر في أداء العمل لمنع تكرار هذه الأخطاء والتحريفات مستقبلاً من ناحية أخرى.","f":"","n":"","m":"q103"},{"id":"h1-5","s":["h1"],"a":true,"t":"تمثل مكونات الرقابة الداخلية الخمسة طبقاً للجنة COSO ما يلي: البيئة الرقابية، وتقدير المخاطرة، والأنشطة الرقابية، والمراقبة والمتابعة.","f":"","n":"تنبيه: العبارة كما وردت في الملف ذكرت أربعة مكونات فقط. المكونات الخمسة في COSO هي: البيئة الرقابية، وتقدير المخاطر، والأنشطة الرقابية، والمعلومات والاتصال، والمراقبة والمتابعة.","m":"q104"},{"id":"h1-7","s":["h1"],"a":false,"t":"توجد علاقة عكسية بين المخاطرة والعائد، أي كلما زادت المخاطرة قل العائد والعكس صحيح.","f":"توجد علاقة طردية بين المخاطرة والعائد، أي كلما زادت المخاطرة زاد العائد.","n":"","m":"q106"},{"id":"h1-8","s":["h1"],"a":false,"t":"الحوكمة هي «النظام الذي يتم من خلاله إدارة الشركات الحكومية».","f":"الحوكمة هي «النظام الذي يتم من خلاله إدارة الشركات والرقابة على أعمالها».","n":"","m":"q31"},{"id":"h1-9","s":["h1"],"a":false,"t":"يقصد بالمحددات الداخلية لحوكمة الشركات مجموعة القواعد والقوانين واللوائح والتعليمات المرتبطة بالشركة، والتي تشير إلى المناخ العام للاستثمار في الدولة، والذي يشمل على سبيل المثال: القوانين المنظمة للنشاط الاقتصادي (مثل قوانين سوق المال، وقوانين الشركات، وقوانين تنظيم المنافسة ومنع الممارسات الاحتكارية والإفلاس وغيرها).","f":"يقصد بالمحددات الداخلية لحوكمة الشركات القواعد والأسس التي تحدد كيفية اتخاذ القرارات وتوزيع السلطات داخل المؤسسة.","n":"","m":"q32"},{"id":"h1-10","s":["h1"],"a":true,"t":"من القيم الأساسية لحوكمة الشركات المساءلة والعدالة.","f":"","n":"","m":"q109"},{"id":"h2-1","s":["h2"],"a":false,"t":"المراجعة التشغيلية هي النشاط الذي يقوم به المراجع الداخلي للتحقق من الالتزام بالمتطلبات القانونية والنظامية، وأيضاً ضمان الالتزام بالسياسات واللوائح والإجراءات التي يضعها مجلس الإدارة.","f":"مراجعة الالتزام هي النشاط الذي يقوم به المراجع الداخلي للتحقق من الالتزام بالمتطلبات القانونية والنظامية، وأيضاً ضمان الالتزام بالسياسات واللوائح والإجراءات التي يضعها مجلس الإدارة.","n":"","m":"q110"},{"id":"h2-2","s":["h2"],"a":false,"t":"مراجعة الالتزام هي دراسة مستقلة للتحكم الإداري على عملية ما، بما في ذلك تقييم المعلومات التي يتم تقديمها لتسهيل هذا التحكم.","f":"المراجعة التشغيلية هي دراسة مستقلة للتحكم الإداري على عملية ما، بما في ذلك تقييم المعلومات التي يتم تقديمها لتسهيل هذا التحكم.","n":"","m":"q111"}];
-var MI={},TI={},TBY={};
-M.forEach(function(q){MI[q.id]=q;});
-T.forEach(function(t){TI[t.id]=t;(TBY[t.m]||(TBY[t.m]=[])).push(t);});
-
-var S={stage:"setup",sel:SEC.map(function(s){return s[0];}),limit:0,mode:"mcq",ids:[],sx:{},ord:{},flip:{},ans:{},cur:0,confirm:false,filter:"all"};
-var app=document.getElementById("app");
-
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function top(){try{window.scrollTo(0,0);}catch(e){}}
-function ansTxt(v){return v?"صح":"خطأ";}
-
-/* المفتاح: m:رقم سؤال الاختيارات، أو t:رقم عبارة صح/خطأ */
-function ent(key){return key.charAt(0)==="m"?MI[key.slice(2)]:TI[key.slice(2)];}
-function isMc(key){return key.charAt(0)==="m";}
-function secsOf(key){return S.sx[key]||ent(key).s;}
-function tagsHtml(key){
-  return '<span class="tag kd">'+(isMc(key)?"اختيار من متعدد":"صح أو خطأ")+'</span>'+secsOf(key).map(function(k){return '<span class="tag">'+LABEL[k]+'</span>';}).join("");
+const LBL = { 1: "المحاضرة 1", 2: "المحاضرة 2", 3: "المحاضرة 3", 4: "المحاضرة 4", 5: "المحاضرة 5", 6: "أسئلة النشاط", 7: "أسئلة الميد" };
+const UNITS = {
+  1: "مفهوم التخطيط كوظيفة إدارية",
+  2: "مفهوم تخطيط موارد المنشأة",
+  3: "خصائص نظم تخطيط الموارد",
+  4: "وظائف نظم تخطيط الموارد",
+  5: "إدارة مشروع تنفيذ ERP",
+  6: "من تمارين المحاضرات (إجابة الدكتورة)",
+  7: "من الاختبار النصفي، بدون المكرر"
+};
+const ALL_UNITS = [1, 2, 3, 4, 5, 6, 7];
+const uTitle = u => u <= 5 ? LBL[u] + ": " + UNITS[u] : LBL[u];
+const DATA = [
+{
+"id": "qedd14244",
+"unit": 1,
+"label": "س 1",
+"stem": "من الأسباب التي أدت إلى الحاجة الملحة للتخطيط:",
+"opts": [
+"زيادة التعقيد والتنوع في العمليات والمهام",
+"انخفاض حجم المنظمات",
+"قلة المنافسة",
+"تقليل الشفافية والمساءلة"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 7/37 (لقطة 26)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q401a5ffc",
+"unit": 1,
+"label": "س 2",
+"stem": "من الأسباب التي أدت إلى الحاجة الملحة للتخطيط:",
+"opts": [
+"التغيرات التكنولوجية",
+"زيادة حجم المنظمات",
+"التنافسية الشديدة",
+"كل الاجابات صحيحة"
+],
+"ans": 3,
+"show": "كل الاجابات صحيحة: التغيرات التكنولوجية · زيادة حجم المنظمات · التنافسية الشديدة",
+"src": "م1 · شريحة 7/37 (لقطة 26)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q19f38b12",
+"unit": 1,
+"label": "س 3",
+"stem": "علم الإدارة هو:",
+"opts": [
+"مجموعة القواعد والمبادئ العلمية التي تهتم بالاستخدام الأنسب للموارد لتحقيق هدف المؤسسة بأقل وقت وجهد وكلفة ممكنة",
+"القدرة الشخصية على تطبيق الأفكار والنظريات بطريقة ذكية ولبقة",
+"مهارات ومعرفة متخصصة وخبرة في مجال إدارة الأعمال",
+"تنفيذ الأعمال دون تحديد أهداف"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 8/37 (لقطة 27)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q155c460b",
+"unit": 1,
+"label": "س 4",
+"stem": "تعتبر الإدارة:",
+"opts": [
+"علماً وفناً ومهنة",
+"علماً فقط",
+"فناً فقط",
+"مهنة فقط"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 8/37 (لقطة 27)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qc51cb173",
+"unit": 1,
+"label": "س 5",
+"stem": "المستويات الإدارية المختلفة هي:",
+"opts": [
+"الإدارة العليا والإدارة الوسطى والإدارة التنفيذية",
+"الإدارة العليا والإدارة المالية والإدارة التنفيذية",
+"الإدارة الوسطى والإدارة الفرعية فقط",
+"الإدارة العليا والإدارة التشغيلية والإدارة المساندة"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة الهرم (لقطة 28)",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q72d1ae76",
+"unit": 1,
+"label": "س 6",
+"stem": "أي مما يلي يعد من مهام الإدارة العليا؟",
+"opts": [
+"اتخاذ القرارات الاستراتيجية الهامة التي تؤثر على المنظمة في المدى البعيد",
+"إدارة الفرق والموظفين وتوجيههم في أداء مهامهم اليومية",
+"تخطيط وتنظيم العمل في الأقسام والوحدات التابعة لهم",
+"حل المشكلات واتخاذ القرارات اليومية التي تتطلب إجراءات فورية"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 10/37 (لقطة 29)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "qba541d83",
+"unit": 1,
+"label": "س 7",
+"stem": "ليس من مهام الإدارة العليا:",
+"opts": [
+"حل المشكلات واتخاذ القرارات اليومية التي تتطلب إجراءات فورية",
+"وضع الرؤية والأهداف",
+"التخطيط للمستقبل",
+"التواصل مع الأطراف الخارجية"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 10/37 (لقطة 29)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q0c68234c",
+"unit": 1,
+"label": "س 8",
+"stem": "أي مما يلي من مهام الإدارة الوسطى؟",
+"opts": [
+"تجميع المعلومات وإعداد التقارير",
+"وضع الرؤية والأهداف",
+"حل المشكلات واتخاذ القرارات اليومية التي تتطلب إجراءات فورية",
+"التخطيط للمستقبل والتنبؤ بالتحديات المستقبلية"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 11/37 (لقطة 30)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q77a019e4",
+"unit": 1,
+"label": "س 9",
+"stem": "ليس من مهام الإدارة الوسطى:",
+"opts": [
+"اتخاذ القرارات الاستراتيجية الهامة التي تؤثر على المنظمة في المدى البعيد",
+"تقديم تقارير ومعلومات",
+"مراقبة أداء الفرق والوحدات التابعة",
+"التواصل الداخلي"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 11/37 (لقطة 30)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q446cf448",
+"unit": 1,
+"label": "س 10",
+"stem": "أي مما يلي من مهام الإدارة التنفيذية؟",
+"opts": [
+"حل المشكلات المستجدة واتخاذ القرارات اليومية التي تتطلب إجراءات فورية",
+"اتخاذ القرارات الاستراتيجية الهامة التي تؤثر على المنظمة في المدى البعيد",
+"تخطيط وتنظيم العمل في الأقسام والوحدات التابعة لهم",
+"توجيه وإشراف الإدارات الفرعية والمدراء العاملين"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 12/37 (لقطة 31)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5c89dd7c",
+"unit": 1,
+"label": "س 11",
+"stem": "ليس من مهام الإدارة التنفيذية:",
+"opts": [
+"وضع الرؤية والأهداف",
+"مراقبة أداء الفرق والموظفين",
+"التواصل الداخلي",
+"حل المشكلات واتخاذ القرارات اليومية"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 12/37 (لقطة 31)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q29b849b4",
+"unit": 1,
+"label": "س 12",
+"stem": "التخطيط هو عملية:",
+"opts": [
+"تحديد الأهداف وتحديد الإجراءات والاستراتيجيات التي يجب اتباعها لتحقيق تلك الأهداف",
+"مراقبة أداء الموظفين وتقييمهم فقط",
+"تنفيذ الأعمال دون تحديد أهداف",
+"توزيع المهام على الموظفين فقط"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 14/37 (لقطة 32)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q11a5a6a5",
+"unit": 1,
+"label": "س 13",
+"stem": "ما هي الخطوة الأولى من خطوات التخطيط؟",
+"opts": [
+"تحديد الأهداف والمهام المطلوبة",
+"إنشاء الخطة",
+"تنفيذ الخطة",
+"التقييم"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 15/37 (لقطة 33)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q86dc3557",
+"unit": 1,
+"label": "س 14",
+"stem": "عدد خطوات التخطيط:",
+"opts": [
+"6 خطوات",
+"3 خطوات",
+"4 خطوات",
+"7 خطوات"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 15/37 (لقطة 33)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "qe9c9cef1",
+"unit": 1,
+"label": "س 15",
+"stem": "ليس من خطوات التخطيط:",
+"opts": [
+"التنبؤ والاستعداد",
+"تحديد الموارد",
+"إنشاء الخطة",
+"التقييم"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 15/37 (لقطة 33)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "qca150aea",
+"unit": 1,
+"label": "س 16",
+"stem": "من أهمية التخطيط:",
+"opts": [
+"تركيز الانتباه على الأهداف والنتائج",
+"التنبؤ والاستعداد",
+"تعزيز التنسيق والتعاون",
+"كل الاجابات صحيحة"
+],
+"ans": 3,
+"show": "كل الاجابات صحيحة: تركيز الانتباه على الأهداف والنتائج · التنبؤ والاستعداد · تعزيز التنسيق والتعاون",
+"src": "م1 · شريحة 16/37 (لقطة 34)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q7c099065",
+"unit": 1,
+"label": "س 17",
+"stem": "ليس من أهمية التخطيط:",
+"opts": [
+"مقاومة التغيير",
+"توجيه القرارات",
+"تنظيم الموارد",
+"تقليل المخاطر والأخطاء"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 16/37 (لقطة 34)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q9d75dcf8",
+"unit": 1,
+"label": "س 18",
+"stem": "التخطيط الذي يركز على تحديد الأهداف وتحليل الوضع الحالي ووضع خطة محكمة لتحقيق الأهداف على المدى القصير هو:",
+"opts": [
+"التخطيط العملي",
+"التخطيط الاستراتيجي",
+"التخطيط التكتيكي",
+"التخطيط للطوارئ"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 17/37 (لقطة 35)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qac83ea5e",
+"unit": 1,
+"label": "س 19",
+"stem": "التخطيط الذي يركز على تنفيذ الخطط الاستراتيجية العامة المحددة للمنظمة على المدى المتوسط هو:",
+"opts": [
+"التخطيط التكتيكي",
+"التخطيط الاستراتيجي",
+"التخطيط العملي",
+"التخطيط للطوارئ"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 17/37 (لقطة 35)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qffe8be9b",
+"unit": 1,
+"label": "س 20",
+"stem": "التخطيط الذي يتعامل مع حالات الطوارئ والكوارث المحتملة هو:",
+"opts": [
+"التخطيط للطوارئ",
+"التخطيط الاستراتيجي",
+"التخطيط التكتيكي",
+"التخطيط العملي"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 17/37 (لقطة 35)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qf262ffbb",
+"unit": 1,
+"label": "س 21",
+"stem": "ليس من أنواع التخطيط:",
+"opts": [
+"التخطيط اليومي",
+"التخطيط العملي",
+"التخطيط التكتيكي",
+"التخطيط للطوارئ"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 17/37 (لقطة 35)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q2e3bd48b",
+"unit": 1,
+"label": "س 22",
+"stem": "أي مما يلي من خصائص التخطيط الفعال؟",
+"opts": [
+"وضوح الأهداف",
+"التعقيد",
+"الجمود وعدم المرونة",
+"غياب المتابعة والتقويم"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 18/37 (لقطة 37)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q02ac11cf",
+"unit": 1,
+"label": "س 23",
+"stem": "ليس من خصائص التخطيط الفعال:",
+"opts": [
+"نقص المعلومات الدقيقة",
+"البساطة",
+"الواقعية",
+"المرونة"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 18/37 (لقطة 37)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "qd5d7ebf4",
+"unit": 1,
+"label": "س 24",
+"stem": "في خطوات التخطيط العملي، تأتي خطوة جمع المعلومات بعد:",
+"opts": [
+"تحديد الأهداف",
+"وضع خطة",
+"رصد التقدم",
+"تنفيذ الخطة"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 23/37 (لقطة 38)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q03b6daf4",
+"unit": 1,
+"label": "س 25",
+"stem": "عدد خطوات التخطيط العملي:",
+"opts": [
+"7 خطوات",
+"5 خطوات",
+"6 خطوات",
+"8 خطوات"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 23/37 (لقطة 38)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q610df1bb",
+"unit": 1,
+"label": "س 26",
+"stem": "الاستراتيجية مصطلح:",
+"opts": [
+"عسكري بالأساس",
+"طبي",
+"قانوني",
+"محاسبي"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 28/37 (لقطة 39)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q275028b7",
+"unit": 1,
+"label": "س 27",
+"stem": "تهتم الاستراتيجية بشكل عام بـ:",
+"opts": [
+"السنوات الثلاث إلى الخمس القادمة من عمر الشركة",
+"السنة المالية الحالية فقط",
+"الشهر القادم فقط",
+"السنتين الماضيتين"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 28/37 (لقطة 39)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q11fcb55e",
+"unit": 1,
+"label": "س 28",
+"stem": "الاستراتيجية هي:",
+"opts": [
+"مجموعة السياسات والأساليب والخطط والمناهج المتبعة لتحقيق الأهداف المسطرة في أقل وقت ممكن وبأقل جهد مبذول",
+"تنفيذ الأعمال اليومية فقط",
+"خطط تحدد بعد تحقيق الهدف",
+"مراقبة أداء الموظفين فقط"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 28/37 (لقطة 39)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "qa953bf12",
+"unit": 1,
+"label": "س 29",
+"stem": "من معوقات التخطيط الفعال:",
+"opts": [
+"مقاومة التغيير",
+"وضوح الأهداف",
+"المشاركة في إعداد الخطة",
+"المتابعة والتقويم"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 19/37 (لقطة 40)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q2ecee553",
+"unit": 2,
+"label": "س 30",
+"stem": "ظهرت نظم تخطيط موارد المؤسسة ERP لأول مرة في:",
+"opts": [
+"عام 1990",
+"عام 1960",
+"عام 1970",
+"عام 1980"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 10/36 (لقطة 1)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5acdaaa2",
+"unit": 2,
+"label": "س 31",
+"stem": "ظهور نظم تخطيط موارد المؤسسة عبر السحابة (Cloud ERP) مع انتشار الإنترنت يسمى:",
+"opts": [
+"Extended ERP",
+"MRP II",
+"MRP",
+"ERP processes"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 10/36 (لقطة 1)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q29edf71d",
+"unit": 2,
+"label": "س 32",
+"stem": "الترتيب الزمني الصحيح لتطور نظم تخطيط الموارد هو:",
+"opts": [
+"حزمة مراقبة المخزون ثم MRP ثم MRP II ثم ERP ثم Extended ERP",
+"MRP ثم حزمة مراقبة المخزون ثم ERP ثم MRP II ثم Extended ERP",
+"MRP II ثم MRP ثم ERP ثم Extended ERP ثم حزمة مراقبة المخزون",
+"ERP ثم MRP ثم MRP II ثم حزمة مراقبة المخزون ثم Extended ERP"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 10/36 (لقطة 1)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q55cb95ff",
+"unit": 2,
+"label": "س 33",
+"stem": "تكامل البيانات يعني:",
+"opts": [
+"بيانات مخزنة ومحفوظة في مكان واحد",
+"إمكانية التواصل بالشبكة الموصلة بالحواسيب",
+"سهولة مشاركة المعلومات بين مختلف الأقسام",
+"وجود مرجع واحد لتسمية البيانات في مختلف الأقسام"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 15/36 (لقطة 2)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5cac464d",
+"unit": 2,
+"label": "س 34",
+"stem": "إمكانية التواصل بالشبكة الموصلة بالحواسيب تمثل تكامل:",
+"opts": [
+"الأجهزة والبرامج",
+"البيانات",
+"المعلومات",
+"مرجع التسميات"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 15/36 (لقطة 2)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q62007cb1",
+"unit": 2,
+"label": "س 35",
+"stem": "سهولة مشاركة المعلومات بين مختلف الأقسام تمثل تكامل:",
+"opts": [
+"المعلومات",
+"البيانات",
+"الأجهزة والبرامج",
+"مرجع التسميات"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 15/36 (لقطة 2)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q9ee0204d",
+"unit": 2,
+"label": "س 36",
+"stem": "ليس من أبعاد التكامل في نظم ERP:",
+"opts": [
+"تكامل الموظفين",
+"تكامل البيانات",
+"تكامل المعلومات",
+"تكامل مرجع التسميات"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 15/36 (لقطة 2)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qc3bf7d0f",
+"unit": 2,
+"label": "س 37",
+"stem": "من الدوافع التشغيلية لتطبيق نظم تخطيط موارد المؤسسة:",
+"opts": [
+"تخفيض تكاليف الاحتفاظ بالمخزون",
+"زيادة النفقات التشغيلية",
+"زيادة التأخير وأخطاء تنفيذ أوامر العمل",
+"تعقيد التواصل بين العاملين بالمؤسسة"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 16/36 (لقطة 3)",
+"mark": "star",
+"opt": false,
+"note": "الدوافع التشغيلية (6): تحسين كفاءة العمليات · تخفيض النفقات التشغيلية · تخفيض تكاليف الاحتفاظ بالمخزون · تحسين التواصل بين مختلف العاملين بالمؤسسة · التخلص من التأخير وأخطاء تنفيذ أوامر العمل · تمكين المؤسسة من التوسع وتحقيق نمو النشاط"
+},
+{
+"id": "qcabf52b4",
+"unit": 2,
+"label": "س 38",
+"stem": "من الدوافع الفنية لتطبيق نظم تخطيط موارد المؤسسة:",
+"opts": [
+"التخلص من الإدخال المتكرر للبيانات",
+"زيادة أخطاء البيانات",
+"رفع تكاليف صيانة النظم",
+"إبقاء النظم المتقادمة داخل الشركة"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 16/36 (لقطة 3)",
+"mark": "star",
+"opt": false,
+"note": "الدوافع الفنية (6): إحداث تكامل بين تطبيقات الوظائف المختلفة · التخلص من الإدخال المتكرر للبيانات · تخفيض أخطاء البيانات · تخفيض تكاليف صيانة النظم · إحلال نظام متكامل محل النظم المتقادمة · حل مشكل تعطل بعض الحواسيب"
+},
+{
+"id": "qe995709b",
+"unit": 2,
+"label": "س 39",
+"stem": "من الدوافع التشغيلية لتطبيق نظم تخطيط موارد المؤسسة:",
+"opts": [
+"تحسين كفاءة العمليات",
+"تخفيض النفقات التشغيلية",
+"تحسين التواصل بين مختلف العاملين بالمؤسسة",
+"كل الاجابات صحيحة"
+],
+"ans": 3,
+"show": "كل الاجابات صحيحة: تحسين كفاءة العمليات · تخفيض النفقات التشغيلية · تحسين التواصل بين مختلف العاملين بالمؤسسة",
+"src": "م2 · شريحة 16/36 (لقطة 3)",
+"mark": "star",
+"opt": false,
+"note": "الدوافع التشغيلية (6): تحسين كفاءة العمليات · تخفيض النفقات التشغيلية · تخفيض تكاليف الاحتفاظ بالمخزون · تحسين التواصل بين مختلف العاملين بالمؤسسة · التخلص من التأخير وأخطاء تنفيذ أوامر العمل · تمكين المؤسسة من التوسع وتحقيق نمو النشاط"
+},
+{
+"id": "q397e0451",
+"unit": 2,
+"label": "س 40",
+"stem": "تنقسم دوافع تطبيق نظم ERP إلى:",
+"opts": [
+"دوافع تشغيلية ودوافع فنية",
+"دوافع مالية ودوافع إدارية",
+"دوافع داخلية ودوافع خارجية",
+"دوافع قصيرة المدى ودوافع طويلة المدى"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 16/36 (لقطة 3)",
+"mark": "star",
+"opt": false,
+"note": "الدوافع التشغيلية (6): تحسين كفاءة العمليات · تخفيض النفقات التشغيلية · تخفيض تكاليف الاحتفاظ بالمخزون · تحسين التواصل بين مختلف العاملين بالمؤسسة · التخلص من التأخير وأخطاء تنفيذ أوامر العمل · تمكين المؤسسة من التوسع وتحقيق نمو النشاط ┃ الدوافع الفنية (6): إحداث تكامل بين تطبيقات الوظائف المختلفة · التخلص من الإدخال المتكرر للبيانات · تخفيض أخطاء البيانات · تخفيض تكاليف صيانة النظم · إحلال نظام متكامل محل النظم المتقادمة · حل مشكل تعطل بعض الحواسيب"
+},
+{
+"id": "qa83cf38a",
+"unit": 2,
+"label": "س 41",
+"stem": "من مزايا نظم تخطيط موارد المؤسسة:",
+"opts": [
+"زيادة الإنتاج",
+"تحسين مستوى المرونة",
+"تبسيط وتسهيل التقنية",
+"كل الاجابات صحيحة"
+],
+"ans": 3,
+"show": "كل الاجابات صحيحة: زيادة الإنتاج · تحسين مستوى المرونة · تبسيط وتسهيل التقنية",
+"src": "م2 · شريحة 17/36 (لقطة 4)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qad31d87a",
+"unit": 2,
+"label": "س 42",
+"stem": "ليس من مزايا نظم تخطيط المؤسسة:",
+"opts": [
+"زيادة المخاطر",
+"زيادة الإنتاج",
+"رؤية أعمق",
+"تحسين مستوى المرونة"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 17/36 (لقطة 4)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5ca12350",
+"unit": 2,
+"label": "س 43",
+"stem": "من أهمية نظم تخطيط موارد المؤسسة:",
+"opts": [
+"تحسين التفاعل مع العملاء",
+"تقليل دقة المعلومات المالية",
+"إبطاء العمليات",
+"الاعتماد على الأوراق وبرامج الإكسل"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 23/36 (لقطة 5)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q6fe8b152",
+"unit": 2,
+"label": "س 44",
+"stem": "يساهم نظام ERP في دقة المعلومات المالية ومعلومات سير العمل من خلال:",
+"opts": [
+"تقليل الأخطاء المحتملة مقارنة بالأدوات البسيطة مثل الأوراق وبرامج الإكسل",
+"الاعتماد على الأوراق وبرامج الإكسل",
+"زيادة الإدخال اليدوي للبيانات",
+"تقليل سرعة العمليات"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 23/36 (لقطة 5)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q3a13ce17",
+"unit": 3,
+"label": "س 45",
+"stem": "المشكلة في النظام العام لتخطيط موارد المؤسسة أنه:",
+"opts": [
+"لا يمكن تكييفه لجميع حالات العمل الخاصة للمؤسسة",
+"يقدم من الناشرين الصغار فقط",
+"لا يشمل الوظائف العامة كالمشتريات والمبيعات",
+"لا يسمح بتوحيد العمليات"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 6/34 (لقطة 6)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q763c8bdc",
+"unit": 3,
+"label": "س 46",
+"stem": "من حلول مشكلة النظام العام تنفيذ تطورات محددة، وتتميز هذه التطورات بأنها:",
+"opts": [
+"مكلفة ومحفوفة بالمخاطر من الناحية الفنية",
+"رخيصة وآمنة فنياً",
+"تبسط صيانة النظام",
+"تستخدم لكل احتياجات العمل"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 6/34 (لقطة 6)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qb67d7519",
+"unit": 3,
+"label": "س 47",
+"stem": "الحل الثاني لمشكلة النظام العام هو:",
+"opts": [
+"مراجعة قواعد الإدارة المحددة لتكييفها مع نظام ERP المستعمل",
+"تنفيذ تطورات محددة",
+"الاستغناء عن النظام",
+"إلغاء قواعد الإدارة"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 6/34 (لقطة 6)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qf364ed5c",
+"unit": 3,
+"label": "س 48",
+"stem": "يسمح نظام ERP العام بـ:",
+"opts": [
+"تطبيع وتوحيد العمليات",
+"إضفاء الابتكار على مستوى العمليات",
+"تخصيص واجهات وعمليات النظام وتكييفها",
+"تنفيذ النظام من قبل الناشرين الصغار فقط"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 7/34 (لقطة 7)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q98b50b14",
+"unit": 3,
+"label": "س 49",
+"stem": "نظام ERP الخاص:",
+"opts": [
+"يسمح بإضفاء الابتكار على مستوى العمليات",
+"يسمح بتطبيع وتوحيد العمليات",
+"مقدم من كبار الناشرين",
+"تحتاج المنشأة معه إلى التكيف مع عملياته"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 7/34 (لقطة 7)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5cf7fe3d",
+"unit": 3,
+"label": "س 50",
+"stem": "يقدم نظام ERP العام:",
+"opts": [
+"كبار الناشرين",
+"الناشرون الصغار",
+"المنشأة نفسها فقط",
+"كل الاجابات خاطئة"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 7/34 (لقطة 7)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q7d7f7772",
+"unit": 3,
+"label": "س 51",
+"stem": "تنقسم نظم تخطيط موارد المؤسسة (ERP) من حيث التخصيص والتكيّف مع المنشأة إلى نوعين هما:",
+"opts": [
+"النظام العام والنظام الخاص",
+"النظام المحلي والنظام الدولي",
+"النظام المركزي والنظام اللامركزي",
+"النظام اليدوي والنظام الآلي"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 7/34 (لقطة 7)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qf169f883",
+"unit": 3,
+"label": "س 52",
+"stem": "من مزايا ERP المملوك:",
+"opts": [
+"المساعدة والدعم",
+"التبعية للمحرر",
+"صعوبة التطبيق",
+"الكلفة"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 9/34 (لقطة 8)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q6aabee20",
+"unit": 3,
+"label": "س 53",
+"stem": "من عيوب ERP المملوك:",
+"opts": [
+"التبعية للمحرر",
+"المصداقية",
+"الاستدامة",
+"التوحيد القياسي"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 9/34 (لقطة 8)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q884881e6",
+"unit": 3,
+"label": "س 54",
+"stem": "من مزايا ERP مفتوحة المصدر:",
+"opts": [
+"الاستقلالية",
+"المساعدة والدعم غير متوفرة",
+"التبعية للمحرر",
+"صعوبة التطبيق"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 11/34 (لقطة 9)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q6d41dd77",
+"unit": 3,
+"label": "س 55",
+"stem": "تنفيذ ERP مفتوحة المصدر يكون بتكلفة:",
+"opts": [
+"أقل (بدون ترخيص)",
+"أعلى بسبب الترخيص",
+"مساوية لـ ERP المملوك",
+"كل الاجابات خاطئة"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 11/34 (لقطة 9)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q445389ca",
+"unit": 3,
+"label": "س 56",
+"stem": "من عيوب ERP مفتوحة المصدر:",
+"opts": [
+"المساعدة والدعم غير متوفرة",
+"الليونة والمرونة",
+"الاستقلالية",
+"النوعية"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 11/34 (لقطة 9)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qdff482ca",
+"unit": 3,
+"label": "س 57",
+"stem": "تنقسم تكاليف تطبيق نظم ERP إلى:",
+"opts": [
+"تكاليف مباشرة وتكاليف غير مباشرة",
+"تكاليف ثابتة وتكاليف متغيرة",
+"تكاليف تشغيلية وتكاليف تسويقية",
+"تكاليف مالية وتكاليف بشرية"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 19/34 (لقطة 10)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q71545ba9",
+"unit": 3,
+"label": "س 58",
+"stem": "تساهم الرخصة في التكاليف المباشرة لنظم ERP بنسبة:",
+"opts": [
+"15% فقط",
+"50%",
+"30%",
+"75%"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 19/34 (لقطة 10)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q7c59c382",
+"unit": 3,
+"label": "س 59",
+"stem": "من التكاليف المباشرة لنظم تخطيط الموارد:",
+"opts": [
+"الدمج والاختبار",
+"مكاتب الدراسة",
+"التوظيف",
+"عدم وجود نتائج"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 19/34 (لقطة 10)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q0ab008a1",
+"unit": 3,
+"label": "س 60",
+"stem": "ليس من التكاليف المباشرة لنظم ERP:",
+"opts": [
+"مكاتب الدراسة",
+"الرخصة",
+"الدمج والاختبار",
+"تحويل البيانات"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 19/34 (لقطة 10)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q00bb83e2",
+"unit": 3,
+"label": "س 61",
+"stem": "من التكاليف غير المباشرة لنظم تخطيط الموارد:",
+"opts": [
+"توظيف المهارات الفنية الداخلية لتنفيذ حزمة البرامج",
+"الرخصة",
+"التدريب",
+"تحويل البيانات"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 20/34 (لقطة 12)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qd31139a4",
+"unit": 3,
+"label": "س 62",
+"stem": "تساعد مكاتب الدراسة في:",
+"opts": [
+"اتخاذ القرار",
+"تدريب الموظفين",
+"تحويل البيانات",
+"دمج الأنظمة واختبارها"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 20/34 (لقطة 12)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q59262722",
+"unit": 3,
+"label": "س 63",
+"stem": "ليس من التكاليف غير المباشرة لنظم ERP:",
+"opts": [
+"الرخصة",
+"مكاتب الدراسة",
+"التوظيف",
+"عدم وجود نتائج"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 20/34 (لقطة 12)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qf50fe238",
+"unit": 3,
+"label": "س 64",
+"stem": "تنقسم نظم ERP حسب المصدر إلى نوعين هما:",
+"opts": [
+"ERP مملوكة وERP مفتوحة المصدر",
+"ERP عامة وERP خاصة",
+"ERP محلية وERP أجنبية",
+"ERP قديمة وERP حديثة"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · تصنيف",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q4f5a01ef",
+"unit": 4,
+"label": "س 65",
+"stem": "من الوظائف الرئيسية لنظام ERP:",
+"opts": [
+"إدارة الإنتاج",
+"المحاسبة والإدارة المالية",
+"إدارة الموارد البشرية",
+"كل الاجابات صحيحة"
+],
+"ans": 3,
+"show": "كل الاجابات صحيحة: إدارة الإنتاج · المحاسبة والإدارة المالية · إدارة الموارد البشرية",
+"src": "م4 · شريحة 6/34 (لقطة 13)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5511ef9e",
+"unit": 4,
+"label": "س 66",
+"stem": "تشمل إدارة سلسلة الإمدادات:",
+"opts": [
+"العرض والمخزون والمشتريات والمستودعات",
+"العرض والمبيعات والتسويق فقط",
+"المحاسبة والإدارة المالية",
+"إدارة الموظفين ومراقبة التدريب"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 6/34 (لقطة 13)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qf3cc625e",
+"unit": 4,
+"label": "س 67",
+"stem": "ليس من الوظائف الرئيسية لنظام ERP:",
+"opts": [
+"إدارة الحراسة والأمن",
+"إدارة الإنتاج",
+"الإدارة التجارية",
+"المحاسبة والإدارة المالية"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 6/34 (لقطة 13)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qa59fb96e",
+"unit": 4,
+"label": "س 68",
+"stem": "الوحدة الرئيسية CRM تعني:",
+"opts": [
+"إدارة علاقات العملاء",
+"إدارة الموارد البشرية",
+"إدارة الموردين",
+"إدارة الموارد المالية"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 8/34 (لقطة 14)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q84f3f25f",
+"unit": 4,
+"label": "س 69",
+"stem": "الوحدة MRP في نظام ERP تعني:",
+"opts": [
+"تخطيط موارد التصنيع",
+"إدارة الموارد المالية",
+"إدارة علاقات العملاء",
+"إدارة الموارد البشرية"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 8/34 (لقطة 14)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q3004a262",
+"unit": 4,
+"label": "س 70",
+"stem": "ليس من الوحدات الرئيسية لنظام ERP:",
+"opts": [
+"ERM",
+"MRP",
+"HRM",
+"CRM"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 8/34 (لقطة 14)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q3aa4d29d",
+"unit": 4,
+"label": "س 71",
+"stem": "البيانات الأساسية في نظام ERP هي:",
+"opts": [
+"البيانات المشتركة لجميع وظائف المنشأة",
+"بيانات خاصة بقسم المحاسبة فقط",
+"بيانات العملاء فقط",
+"بيانات مؤقتة لا تحفظ"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 9/34 (لقطة 15)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q7b59d043",
+"unit": 4,
+"label": "س 72",
+"stem": "تسمح قاعدة البيانات المشتركة بـ:",
+"opts": [
+"تجنب الإدخال والتعديل المزدوج للبيانات",
+"تكرار إدخال البيانات في كل قسم",
+"إخفاء المعلومات عن أصحاب المصلحة",
+"تأخير مشاركة المعلومات"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 9/34 (لقطة 15)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qb5ee1ead",
+"unit": 4,
+"label": "س 73",
+"stem": "من العمليات التي يسمح ERP بأتمتتها في إدارة المشتريات والتموين:",
+"opts": [
+"مراقبة فواتير الموردين",
+"إدارة علاقات العملاء",
+"عروض البيع للعملاء",
+"استقطاب الموظفين"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 14/34 (لقطة 16)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5dbe4cdb",
+"unit": 4,
+"label": "س 74",
+"stem": "يحتسب نظام ERP عروض الشراء بناء على:",
+"opts": [
+"طلبات العملاء واحتياجات تجديد المخزون",
+"رواتب الموظفين",
+"أسعار المنافسين فقط",
+"ميزانية الإعلانات"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 14/34 (لقطة 16)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q11ec12d3",
+"unit": 4,
+"label": "س 75",
+"stem": "يمر الطلب في الإدارة التجارية بعدة مراحل هي:",
+"opts": [
+"فرصة عمل (CRM) ثم التسعير ثم الطلب ثم الفاتورة",
+"الفاتورة ثم الطلب ثم التسعير ثم فرصة عمل",
+"التسعير ثم فرصة عمل ثم الفاتورة ثم الطلب",
+"الطلب ثم فرصة عمل ثم الفاتورة ثم التسعير"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 16/34 (لقطة 17)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qa1705051",
+"unit": 4,
+"label": "س 76",
+"stem": "المرحلة التي تأتي بعد التسعير في الإدارة التجارية هي:",
+"opts": [
+"الطلب",
+"فرصة عمل",
+"الفاتورة",
+"كل الاجابات خاطئة"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 16/34 (لقطة 17)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q3d100f6b",
+"unit": 4,
+"label": "س 77",
+"stem": "الأعمال التجارية للمستهلك B2C تحدد:",
+"opts": [
+"جميع البنى التقنية وبرامج الكمبيوتر التي تسمح للشركات بالاتصال مباشرة بالأفراد",
+"جميع أنشطة الشركة التي تستهدف عملاء الأعمال",
+"تبادل البيانات بين الأقسام الداخلية",
+"الاتصال بين الموردين فقط"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 25/34 (لقطة 18)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q458167ce",
+"unit": 4,
+"label": "س 78",
+"stem": "الأعمال التجارية B2B هي:",
+"opts": [
+"جميع أنشطة الشركة التي تستهدف عملاء الأعمال",
+"البنى التقنية التي تسمح للشركات بالاتصال مباشرة بالأفراد",
+"نظام لإدارة الموارد البشرية",
+"تبادل المعلومات بين أقسام الشركة فقط"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 25/34 (لقطة 18)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q65f0adc1",
+"unit": 4,
+"label": "س 79",
+"stem": "تنقسم وحدات نظم تخطيط موارد المؤسسة إلى نوعين هما:",
+"opts": [
+"وحدات أفقية ووحدات رأسية (قطاعية)",
+"وحدات محلية ووحدات دولية",
+"وحدات مركزية ووحدات لا مركزية",
+"وحدات مالية ووحدات إدارية"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · تصنيف",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "qd76a11e5",
+"unit": 5,
+"label": "س 80",
+"stem": "يسمح التحليل الاستراتيجي بـ:",
+"opts": [
+"فهم المخاطر والفرص",
+"تعداد نقاط القوة والضعف",
+"تحديد أهداف تحسين الأداء فيما يتعلق بتنفيذ نظام ERP",
+"كل الاجابات صحيحة"
+],
+"ans": 3,
+"show": "كل الاجابات صحيحة: فهم المخاطر والفرص · تعداد نقاط القوة والضعف · تحديد أهداف تحسين الأداء فيما يتعلق بتنفيذ نظام ERP",
+"src": "م5 · شريحة 17/54 (لقطة 20)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qc54f78cf",
+"unit": 5,
+"label": "س 81",
+"stem": "يحدد نطاق المشروع:",
+"opts": [
+"وظائف الشركة المعنية بتنفيذ نظام ERP ومستوى وأقسام الشركة التي ستتأثر بالنظام الجديد",
+"ميزانية الشركة السنوية فقط",
+"عدد الموظفين الجدد فقط",
+"اسم المورد فقط"
+],
+"ans": 0,
+"show": "",
+"src": "م5 · شريحة 25/54 (لقطة 21)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q074e2a4a",
+"unit": 5,
+"label": "س 82",
+"stem": "يسمح تحديد نطاق المشروع بـ:",
+"opts": [
+"بناء فريق المشروع وتأطير احتياجات المستخدمين وتحديد الميزانية المتوقعة",
+"إلغاء الحاجة إلى فريق المشروع",
+"زيادة تنوع الاحتياجات",
+"تأجيل تحديد الميزانية"
+],
+"ans": 0,
+"show": "",
+"src": "م5 · شريحة 25/54 (لقطة 21)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q4057c6e8",
+"unit": 5,
+"label": "س 83",
+"stem": "من القواعد الهامة التي يجب أن تحددها استراتيجية المشروع:",
+"opts": [
+"الأدوار والمهام (الشركة، الناشر، المستشارون)",
+"الحماية",
+"الميزانية",
+"كل الاجابات صحيحة"
+],
+"ans": 3,
+"show": "كل الاجابات صحيحة: الأدوار والمهام (الشركة، الناشر، المستشارون) · الحماية · الميزانية",
+"src": "م5 · شريحة 26/54 (لقطة 22)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5b3f7f35",
+"unit": 5,
+"label": "س 84",
+"stem": "تحدد استراتيجية المشروع:",
+"opts": [
+"المحاور التجريبية ومحاور الإدارة",
+"الراعي والمستشارين",
+"الهيكل التنظيمي للشركة",
+"المحاور التسويقية"
+],
+"ans": 0,
+"show": "",
+"src": "م5 · شريحة 26/54 (لقطة 22)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qf660de7e",
+"unit": 5,
+"label": "س 85",
+"stem": "الشخص الذي يوضح أهمية مشروع تخطيط موارد المؤسسة ومستوى التزام الشركة، وهو زعيم العمل الجماعي هو:",
+"opts": [
+"الراعي",
+"فريق المشروع",
+"اللجنة التوجيهية",
+"المستشار الخارجي"
+],
+"ans": 0,
+"show": "",
+"src": "م5 · شريحة 27/54 (لقطة 23)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q06f73401",
+"unit": 5,
+"label": "س 86",
+"stem": "الهيئة التمثيلية لأصحاب النظام والتنظيم وإدارة المشروع هي:",
+"opts": [
+"اللجنة التوجيهية",
+"الراعي",
+"فريق المشروع",
+"مكتب الدراسة"
+],
+"ans": 0,
+"show": "",
+"src": "م5 · شريحة 27/54 (لقطة 23)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q24cb5e21",
+"unit": 5,
+"label": "س 87",
+"stem": "من مهام اللجنة التوجيهية:",
+"opts": [
+"اتخاذ القرارات الاستراتيجية والتنظيمية والمالية والوظيفية المتعلقة بنظام المعلومات",
+"تنفيذ الأعمال اليومية للمشروع",
+"توضيح مستوى التزام الشركة فقط",
+"إدخال البيانات في النظام"
+],
+"ans": 0,
+"show": "",
+"src": "م5 · شريحة 27/54 (لقطة 23)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q62dc068d",
+"unit": 5,
+"label": "س 88",
+"stem": "السؤال الذي تقرره اللجنة التوجيهية هو:",
+"opts": [
+"ماذا ينفذ؟",
+"من ينفذ؟",
+"متى يتم التنفيذ؟",
+"كم تبلغ تكلفة التنفيذ؟"
+],
+"ans": 0,
+"show": "",
+"src": "م5 · شريحة 27/54 (لقطة 23)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qae579f75",
+"unit": 5,
+"label": "س 89",
+"stem": "عند دمج نظام ERP مع تطبيقات أخرى، من المهم اختبار:",
+"opts": [
+"قدرة الاتصال الخاصة بالنظام المنشأ مع تطبيقات الطرف الثالث",
+"سرعة الطابعات",
+"عدد المستخدمين فقط",
+"تصميم الواجهة"
+],
+"ans": 0,
+"show": "",
+"src": "م5 · شريحة 40/54 (لقطة 25)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q80e20789",
+"unit": 5,
+"label": "س 90",
+"stem": "تتحقق اختبارات الدمج مع الأنظمة الأخرى من:",
+"opts": [
+"جودة البيانات المتبادلة",
+"عدد التراخيص",
+"رضا العملاء فقط",
+"ميزانية المشروع"
+],
+"ans": 0,
+"show": "",
+"src": "م5 · شريحة 40/54 (لقطة 25)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qdb0be1e3",
+"unit": 6,
+"label": "نشاط 1",
+"stem": "الوحدات الرئيسية لنظام تخطيط موارد المؤسسة هي:",
+"opts": [
+"3 وحدات",
+"4 وحدات",
+"5 وحدات",
+"6 وحدات"
+],
+"ans": 2,
+"show": "",
+"src": "نشاط · لقطة 41",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q61179e3d",
+"unit": 6,
+"label": "نشاط 2",
+"stem": "نظام تخطيط موارد المؤسسة Odoo له:",
+"opts": [
+"إصدارين",
+"3 إصدارات",
+"4 إصدارات",
+"5 إصدارات"
+],
+"ans": 1,
+"show": "",
+"src": "نشاط · لقطة 42",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q0bd524ba",
+"unit": 6,
+"label": "نشاط 3",
+"stem": "وضع الرؤية والأهداف يعتبر من مهام:",
+"opts": [
+"الإدارة الوسطى",
+"الإدارة العليا",
+"الإدارة التنفيذية"
+],
+"ans": 1,
+"show": "",
+"src": "نشاط · لقطة 43",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "qa70d0b1f",
+"unit": 6,
+"label": "نشاط 4",
+"stem": "أنواع الوحدات في نظم تخطيط موارد المؤسسة تنقسم إلى:",
+"opts": [
+"نوعين",
+"3 أنواع",
+"4 أنواع",
+"5 أنواع"
+],
+"ans": 0,
+"show": "",
+"src": "نشاط · لقطة 44",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q61f3ab21",
+"unit": 6,
+"label": "نشاط 5",
+"stem": "نظم تخطيط موارد المؤسسة تنقسم إلى:",
+"opts": [
+"نوعين",
+"3 أنواع",
+"4 أنواع",
+"5 أنواع"
+],
+"ans": 1,
+"show": "",
+"src": "نشاط · لقطة 45",
+"mark": "",
+"opt": false,
+"note": "الجواب 3 حسب دائرة الدكتورة. السؤال ما يحدد المعيار: تقسيم ERP حسب النشر ثلاثة (داخل الموقع، سحابي، هجين)، وحسب حجم المؤسسة ثلاثة مستويات، وحسب التخصيص أو المصدر نوعين."
+},
+{
+"id": "qaf9ef863",
+"unit": 6,
+"label": "نشاط 6",
+"stem": "إحدى الاقتراحات التالية ليست من خصائص العملية:",
+"opts": [
+"لها بداية ونهاية",
+"لديها مدخلات ومخرجات غير قابلة للقياس",
+"تستخدم منتجات أو خدمات",
+"يمكن إعادة استخدامه"
+],
+"ans": 1,
+"show": "",
+"src": "نشاط · لقطة 46",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q03cb248b",
+"unit": 6,
+"label": "نشاط 7",
+"stem": "يعتبر تطوير المشروع المرحلة ... من دورة حياة مشروع تنفيذ نظام تخطيط موارد المؤسسة:",
+"opts": [
+"الأولى",
+"الثانية",
+"الثالثة",
+"الرابعة"
+],
+"ans": 2,
+"show": "",
+"src": "نشاط · لقطة 47",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q6b83cf76",
+"unit": 6,
+"label": "نشاط 8",
+"stem": "نظم تخطيط موارد المؤسسة التي يتم نشرها من قبل شركات مختصة هي:",
+"opts": [
+"ERP مفتوحة المصدر",
+"ERP مملوكة",
+"ERP عام",
+"ERP خاص"
+],
+"ans": 1,
+"show": "",
+"src": "نشاط · لقطة 48",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "qd11d13be",
+"unit": 6,
+"label": "نشاط 9",
+"stem": "توجيه الفرق والموظفين في أداء مهامهم اليومية يعتبر من مهام:",
+"opts": [
+"الإدارة الوسطى",
+"الإدارة العليا",
+"الإدارة التنفيذية"
+],
+"ans": 2,
+"show": "",
+"src": "نشاط · لقطة 49",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q38ca85c4",
+"unit": 7,
+"label": "ميد 1",
+"stem": "يمكن تقسيم نظم ERP من حيث حجم المؤسسة إلى:",
+"opts": [
+"مستويين اثنين",
+"ثلاثة مستويات",
+"أربعة مستويات",
+"خمسة مستويات"
+],
+"ans": 1,
+"show": "",
+"src": "الميد · سؤال 1",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "qf51c1cfd",
+"unit": 7,
+"label": "ميد 2",
+"stem": "من بين التكاليف غير المباشرة لنظم تخطيط الموارد نجد:",
+"opts": [
+"تكاليف الدمج والاختبار",
+"تكاليف التدريب",
+"تكلفة الرخصة",
+"تكاليف مكاتب الدراسة"
+],
+"ans": 3,
+"show": "",
+"src": "الميد · سؤال 2",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q3912a345",
+"unit": 7,
+"label": "ميد 3",
+"stem": "من وظائف محرري نظم ERP:",
+"opts": [
+"دعم الشركة في التعرف على الأداة",
+"تطوير وصيانة حزمة البرامج",
+"كل الاجابات صحيحة",
+"تزويد المؤسسة بحزمة البرامج"
+],
+"ans": 2,
+"show": "",
+"src": "الميد · سؤال 3",
+"mark": "",
+"opt": false,
+"note": "ما لقيت شريحة هذا السؤال في اللقطات."
+},
+{
+"id": "q0ac52e5a",
+"unit": 7,
+"label": "ميد 4",
+"stem": "من الأطراف المتداخلة في أسواق ERP نجد متكاملي النظم، ومن بين مهامهم:",
+"opts": [
+"تزويد المؤسسة بحزمة البرامج",
+"ضمان التنفيذ الشامل للمشروع",
+"تطوير وصيانة البرامج",
+"مساعدة الشركة في اختيار نظام ERP المناسب"
+],
+"ans": 1,
+"show": "",
+"src": "الميد · سؤال 4",
+"mark": "",
+"opt": false,
+"note": "ما لقيت شريحة هذا السؤال في اللقطات."
+},
+{
+"id": "q0b0d43b4",
+"unit": 7,
+"label": "ميد 5",
+"stem": "تندرج تكلفة تدريب الموظفين في نظم تخطيط الموارد ضمن:",
+"opts": [
+"التكاليف غير المباشرة",
+"التكاليف العامة",
+"التكاليف الخاصة",
+"التكاليف المباشرة"
+],
+"ans": 3,
+"show": "",
+"src": "الميد · سؤال 5",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5b17d885",
+"unit": 7,
+"label": "ميد 7",
+"stem": "ما هو الوصف الذي يعبّر عن نظام ERP:",
+"opts": [
+"برنامج لوظيفة واحدة فقط ولا يتبادل البيانات",
+"أداة مخصصة للمراسلات فقط",
+"مجموعة برامج جاهزة وقابلة للتطويع وفقا لخصوصيات المنشأة",
+"نظام لا يقبل التهيئة وفق احتياجات المؤسسة"
+],
+"ans": 2,
+"show": "",
+"src": "الميد · سؤال 7",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "qa7556a22",
+"unit": 7,
+"label": "ميد 8",
+"stem": "من مزايا نظم تخطيط المؤسسة:",
+"opts": [
+"زيادة المخاطر",
+"تقليل الانتاج",
+"كل الاجابات خاطئة",
+"تسريع إعداد التقرير"
+],
+"ans": 3,
+"show": "",
+"src": "الميد · سؤال 8",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q09b64002",
+"unit": 7,
+"label": "ميد 9",
+"stem": "أي مما يلي يعد من أبعاد التكامل في نظم ERP:",
+"opts": [
+"وجود مراجع مختلفة لتسمية البيانات",
+"صعوبة مشاركة المعلومات بين الاقسام",
+"بيانات مخزنة ومحفوظة في مكان واحد",
+"ازدواجية البيانات"
+],
+"ans": 2,
+"show": "",
+"src": "الميد · سؤال 9",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q2befbec1",
+"unit": 7,
+"label": "ميد 10",
+"stem": "من خصائص التخطيط الفعال:",
+"opts": [
+"الواقعية",
+"كل الاجابات صحيحة",
+"المرونة",
+"البساطة"
+],
+"ans": 1,
+"show": "",
+"src": "الميد · سؤال 10",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "qdc52bdad",
+"unit": 7,
+"label": "ميد 11",
+"stem": "الوحدات التي تكون مشتركة بين جميع الشركات (كالمالية والموارد البشرية...) تسمى:",
+"opts": [
+"الوحدات الافقية",
+"الوحدات الراسية أو القطاعية",
+"الوحدات القطرية",
+"الوحدات المركزية"
+],
+"ans": 0,
+"show": "",
+"src": "الميد · سؤال 11",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q1f3a8b79",
+"unit": 7,
+"label": "ميد 12",
+"stem": "يكون مزود البرامج هو المسؤول بشكل عام عن الأمان والتحديثات والمعالجة في هذا النوع من طرق نشر ERP:",
+"opts": [
+"انظمة ERP المثبتة في الموقع",
+"انظمة ERP الهجينة",
+"انظمة ERP السحابية",
+"كل الاجابات خاطئة"
+],
+"ans": 2,
+"show": "",
+"src": "الميد · سؤال 12",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "qbb464c40",
+"unit": 7,
+"label": "ميد 13",
+"stem": "أبعاد التكامل في نظام ERP:",
+"opts": [
+"2 ابعاد",
+"4 ابعاد",
+"7 ابعاد",
+"3 ابعاد"
+],
+"ans": 1,
+"show": "",
+"src": "الميد · سؤال 13",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q0bc38da4",
+"unit": 7,
+"label": "ميد 14",
+"stem": "أيٌّ مما يلي يُعد من معوقات التخطيط الفعال؟",
+"opts": [
+"شعور الموظفين بالامان",
+"نقص المعلومات الدقيقة",
+"وضوح الأهداف",
+"كل الاجابات خاطئة"
+],
+"ans": 1,
+"show": "",
+"src": "الميد · سؤال 14",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "qe0df7439",
+"unit": 7,
+"label": "ميد 15",
+"stem": "التخطيط الذي يركز على الأهداف الرئيسية للمنظمة على المدى الطويل هو:",
+"opts": [
+"التخطيط اليومي",
+"التخطيط الاستراتيجي",
+"التخطيط التكتيكي",
+"التخطيط العملي"
+],
+"ans": 1,
+"show": "",
+"src": "الميد · سؤال 15",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "qe09be362",
+"unit": 7,
+"label": "ميد 16",
+"stem": "تبرز أهمية التخطيط في:",
+"opts": [
+"زيادة تكرار الأخطاء",
+"إلغاء الحاجة إلى الموارد",
+"كل الاجابات صحيحة",
+"توجيه القرارات"
+],
+"ans": 3,
+"show": "",
+"src": "الميد · سؤال 16",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q20cdda54",
+"unit": 7,
+"label": "ميد 18",
+"stem": "أيٌّ مما يلي من مهام الإدارة الوسطى؟",
+"opts": [
+"تحديد الرؤية العامة للمنظمة وأهدافها",
+"توجيه وإشراف الإدارات الفرعية والمدراء العاملين",
+"تخطيط وتنظيم العمل في الأقسام والوحدات التابعة لهم",
+"إدارة الفرق والموظفين وتوجيههم في أداء مهامهم اليومية"
+],
+"ans": 2,
+"show": "",
+"src": "الميد · سؤال 18",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5c545c36",
+"unit": 7,
+"label": "ميد 20",
+"stem": "ما المقصود بالإدارة:",
+"opts": [
+"تنفيذ الأعمال دون تحديد أهداف",
+"زيادة عدد الموظفين فقط",
+"إلغاء الحاجة إلى اتخاذ القرارات",
+"تحقيق الأهداف باستخدام الموارد المتاحة بكفاءة"
+],
+"ans": 3,
+"show": "",
+"src": "الميد · سؤال 20",
+"mark": "",
+"opt": false,
+"note": "الخيار (د) مقطوع في ملف الاختبار، كتبته حسب الجزء الظاهر منه."
 }
-function hit(s){return s.some(function(k){return S.sel.indexOf(k)>-1;});}
-function dispOpts(key){var q=ent(key);return S.ord[key].map(function(i){return {t:q.o[i],ok:i===q.a};});}
-function stateOf(key){
-  var a=S.ans[key];if(a===undefined)return "none";
-  var q=ent(key);
-  return (isMc(key)?S.ord[key][a]===q.a:a===q.a)?"ok":"bad";
+];
+const LET = ["أ", "ب", "ج", "د", "هـ"];
+const BY_ID = Object.fromEntries(DATA.map(q => [q.id, q]));
+const ansOf = q => q.show || q.opts[q.ans];
+const app = document.getElementById("app");
+
+const fresh = () => ({
+  screen: "start", units: ALL_UNITS.slice(), count: 0, shuffleQ: true, batch: 10,
+  list: [], answers: {}, i: 0, t0: 0, t1: 0, warn: false, filter: "all", recorded: false,
+  learn: null, confirmReset: false, rev: {}, sheetHide: true, sheetOnlyOpen: false
+});
+let S = fresh();
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pool = () => DATA.filter(q => S.units.includes(q.unit));
+
+/* ---------- progress (per question), saved in this browser only ----------
+   s = times answered, w = wrong answers, c = correct answers in a row on a fresh encounter, t = last time.
+   A question counts as memorised when c >= 2. */
+const KEY = "erp-quiz-progress-v1";
+let P = {};
+let canLS = true;
+
+function loadLocal() {
+  try { const r = localStorage.getItem(KEY); if (r) { const o = JSON.parse(r); if (o && typeof o === "object") return o; } }
+  catch (e) { canLS = false; }
+  return {};
+}
+function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { canLS = false; } }
+function rec(id, ok, retry) {
+  const p = P[id] || (P[id] = { s: 0, w: 0, c: 0, t: 0 });
+  p.s++; p.t = Date.now();
+  if (ok) { if (!retry) p.c++; } else { p.w++; p.c = 0; }
+  saveLocal();
+}
+const st = id => { const p = P[id]; if (!p) return "new"; if (p.c >= 2) return "mastered"; if (p.c === 0 && p.w > 0) return "weak"; return "learning"; };
+function tally(ids) { const t = { mastered: 0, learning: 0, weak: 0, new: 0 }; ids.forEach(id => t[st(id)]++); return t; }
+function resetProgress() { P = {}; saveLocal(); }
+
+/* option order: shuffled every time, but «كل الاجابات ...» always stays last */
+function makeOrder(q) {
+  const idx = q.opts.map((_, k) => k);
+  const pinned = idx.filter(k => q.opts[k].indexOf("كل الاجابات") === 0);
+  const free = idx.filter(k => !pinned.includes(k));
+  return shuffle(free).concat(pinned);
 }
 
-/* عدد الأسئلة المتاحة حسب الشكل المختار: في المزيج يظهر كل سؤال مرة واحدة فقط بأحد الشكلين */
-function countFor(sec){
-  var sel=sec?[sec]:S.sel;
-  var f=function(s){return s.some(function(k){return sel.indexOf(k)>-1;});};
-  return (S.mode==="tf"?T:M).filter(function(x){return f(x.s);}).length;
+const tagsOf = (q, extra) => `<div class="tags"><span class="tag">${LBL[q.unit]}</span>${q.mark === "star" ? `<span class="tag star">★ نجمة</span>` : q.mark === "line" ? `<span class="tag">عليها خط أو دائرة</span>` : ""}${q.opt ? `<span class="tag">اختياري</span>` : ""}${extra || ""}</div>`;
+
+/* ---------- quiz (grading at the end) ---------- */
+function begin(ids) {
+  if (!ids.length) return;
+  let chosen = ids.slice();
+  if (S.shuffleQ) chosen = shuffle(chosen);
+  S.list = chosen.map(id => ({ id, order: makeOrder(BY_ID[id]) }));
+  S.answers = {}; S.i = 0; S.t0 = Date.now(); S.t1 = 0; S.warn = false; S.filter = "all"; S.recorded = false; S.screen = "quiz";
+  render(true);
 }
-function buildPool(){
-  if(S.mode==="tf")return T.filter(function(t){return hit(t.s);}).map(function(t){return {key:"t:"+t.id,s:t.s};});
-  return M.filter(function(q){return hit(q.s);}).map(function(q){
-    var v=TBY[q.id]||[];
-    if(S.mode==="mcq"||!v.length||Math.random()<0.5)return {key:"m:"+q.id,s:q.s};
-    var c=v.filter(function(t){return hit(t.s);});if(!c.length)c=v;
-    return {key:"t:"+c[Math.floor(Math.random()*c.length)].id,s:q.s};
+function startFromSettings() {
+  let ids = pool().map(q => q.id);
+  if (S.count && S.count < ids.length) ids = shuffle(ids).slice(0, S.count);
+  begin(ids);
+}
+function grade() {
+  return S.list.map((it, n) => {
+    const q = BY_ID[it.id];
+    const shown = S.answers[it.id];
+    const answered = shown !== undefined;
+    const ok = answered && it.order[shown] === q.ans;
+    return { n: n + 1, it, q, shown, answered, ok };
   });
 }
 
-function begin(keys){
-  S.ids=shuffle(keys);S.ord={};S.flip={};
-  S.ids.forEach(function(k){if(isMc(k))S.ord[k]=shuffle([0,1,2,3]);else S.flip[k]=Math.random()<0.5?1:0;});
-  S.ans={};S.cur=0;S.confirm=false;S.filter="all";S.stage="exam";
+/* ---------- learn mode (instant feedback, wrong ones come back) ---------- */
+function nextBatchIds(size) {
+  const rank = id => { const s = st(id); return s === "weak" ? 0 : s === "learning" ? 1 : s === "new" ? 2 : 9; };
+  const ids = shuffle(pool().map(q => q.id)).sort((a, b) => rank(a) - rank(b) || ((P[b] && P[b].w) || 0) - ((P[a] && P[a].w) || 0));
+  return ids.slice(0, size);
+}
+function startLearn(ids) {
+  if (!ids.length) return;
+  ids = shuffle(ids);
+  S.learn = { ids, queue: ids.slice(), total: ids.length, first: {}, order: {}, picked: null };
+  S.screen = "learn"; render(true);
+}
+function learnPick(k) {
+  const L = S.learn;
+  if (!L || L.picked !== null) return;
+  const id = L.queue[0], q = BY_ID[id], ord = L.order[id];
+  if (!ord || k >= ord.length) return;
+  const ok = ord[k] === q.ans;
+  const retry = id in L.first;
+  if (!retry) L.first[id] = ok;
+  rec(id, ok, retry);
+  L.picked = k; L.wasRetry = retry;
   render();
+  const nb = app.querySelector('[data-act="learnNext"]'); if (nb) nb.focus({ preventScroll: true });
+}
+function learnNext() {
+  const L = S.learn;
+  if (!L || L.picked === null) return;
+  const id = L.queue.shift();
+  const ok = L.order[id][L.picked] === BY_ID[id].ans;
+  delete L.order[id];
+  if (!ok) L.queue.splice(Math.min(3, L.queue.length), 0, id);
+  L.picked = null;
+  S.screen = L.queue.length ? "learn" : "learnDone";
+  render(true);
 }
 
-/* ---------- الإعداد ---------- */
-function renderSetup(){
-  var kinds='<fieldset class="grp"><legend>شكل الأسئلة</legend><div class="chips">'+KINDS.map(function(k){
-    return '<label class="chip"><input type="radio" name="kind" id="kind-'+k[0]+'" value="'+k[0]+'"'+(S.mode===k[0]?" checked":"")+'><span class="chip-l">'+k[1]+'</span></label>';
-  }).join("")+'</div><p class="foot" id="kind-note" style="margin-top:8px"></p></fieldset>';
-  var groups=GROUPS.map(function(g){
-    return '<fieldset class="grp"><legend>'+g[0]+'</legend><div class="chips">'+g[1].map(function(k){
-      return '<label class="chip"><input type="checkbox" id="sec-'+k+'" data-sec="'+k+'"'+(S.sel.indexOf(k)>-1?" checked":"")+'><span class="chip-l">'+LABEL[k]+'</span><span class="chip-n" data-cn="'+k+'">'+countFor(k)+'</span></label>';
-    }).join("")+'</div></fieldset>';
-  }).join("");
-  app.innerHTML=
-    '<header class="hero"><h1>اختبار المراجعة الداخلية</h1>'+
-    '<p class="lede">أسئلة ملف المراجعة بشكلين: اختيار من متعدد ('+M.length+' سؤالًا) وصح أو خطأ ('+T.length+' عبارة). اختر أحد الشكلين أو مزيجًا منهما، ثم الأقسام. في كل محاولة يتغير ترتيب الأسئلة ومكان الاختيارات، ويظهر التصحيح بعد التسليم. الميد غير مضمّن.</p></header>'+
-    '<section class="card"><div class="card-head"><h2>اختر محتوى الاختبار</h2><div class="row"><button type="button" class="btn small" data-act="all">تحديد الكل</button><button type="button" class="btn small" data-act="none">إلغاء التحديد</button></div></div>'+
-    kinds+groups+'<div class="sum" id="sum"></div></section>'+
-    '<p class="foot">السؤال الذي يتكرر في أكثر من قسم يظهر مرة واحدة في الاختبار، ويُحتسب في كل قسم ورد فيه.</p>';
-  renderSum();
-}
-function renderSum(){
-  var el=document.getElementById("sum");if(!el)return;
-  var n=countFor();
-  if(S.limit>=n)S.limit=0;
-  var note={mcq:"أربعة اختيارات لكل سؤال، وتختار الإجابة الصحيحة.",tf:"عبارات الملف الأصلية، وتحكم على كل عبارة بصح أو خطأ.",mix:"كل سؤال يظهر مرة واحدة فقط، إما اختيارات أو صح وخطأ بشكل عشوائي، فلا يتكرر في نفس الاختبار."}[S.mode];
-  var kn=document.getElementById("kind-note");if(kn)kn.textContent=note;
-  Array.prototype.forEach.call(app.querySelectorAll("[data-cn]"),function(c){c.textContent=countFor(c.getAttribute("data-cn"));});
-  var opts=[0,20,40,60].filter(function(v){return v===0||v<n;});
-  var radios=opts.map(function(v){
-    return '<label class="chip"><input type="radio" name="limit" id="lim-'+v+'" value="'+v+'"'+(S.limit===v?" checked":"")+'><span class="chip-l">'+(v===0?"الكل ("+n+")":v+" سؤالًا عشوائيًا")+'</span></label>';
-  }).join("");
-  el.innerHTML=
-    '<div class="sum-line"><b>'+n+'</b><span>سؤال في الأقسام المحددة</span></div>'+
-    (n?'<fieldset class="grp" style="margin:0"><legend>عدد أسئلة الاختبار</legend><div class="chips">'+radios+'</div></fieldset>':'<p class="muted">حدد قسمًا واحدًا على الأقل.</p>')+
-    '<div><button type="button" class="btn primary" data-act="start"'+(n?"":" disabled")+'>ابدأ الاختبار</button></div>';
+/* ---------- screens ---------- */
+function renderStart() {
+  const p = pool();
+  if (S.count > p.length) S.count = 0;
+  const unitQs = u => DATA.filter(q => q.unit === u);
+  const total = S.count ? Math.min(S.count, p.length) : p.length;
+  const counts = [50, 30, 20, 10].filter(c => c < p.length);
+  const all = tally(DATA.map(q => q.id));
+  const pt = tally(p.map(q => q.id));
+  const remaining = p.length - pt.mastered;
+  const batchN = Math.min(S.batch, p.length);
+  const pc = n => (n / DATA.length) * 100;
+  const syncMsg = canLS ? "تقدّمك محفوظ في هذا المتصفح فقط." : "ما أقدر أحفظ تقدّمك هنا، يبقى فقط طول ما الصفحة مفتوحة.";
+  app.innerHTML = `
+  <div class="stack">
+    <header class="hero">
+      <h1>اختبار تخطيط موارد المنشأة (ERP)</h1>
+      <p class="meta"><span class="num">${DATA.length}</span> سؤال اختيار من متعدد. أسئلة النشاط والميد من الدكتورة، وأسئلة المحاضرات متوقعة مكتوبة من الشرائح. ذاكرها في وضع الحفظ، وبعدين اختبر نفسك.</p>
+    </header>
+
+    <section class="card prog" aria-label="تقدّم الحفظ">
+      <span class="label">تقدّم الحفظ</span>
+      <div class="big num">${all.mastered}<small> من ${DATA.length} محفوظ</small></div>
+      <div class="stackbar" role="img" aria-label="محفوظ ${all.mastered}، قيد الحفظ ${all.learning}، ضعيف ${all.weak}، جديد ${all.new}">
+        <i class="s-good" style="width:${pc(all.mastered)}%"></i><i class="s-mid" style="width:${pc(all.learning)}%"></i><i class="s-bad" style="width:${pc(all.weak)}%"></i>
+      </div>
+      <div class="pl">
+        <span><i class="s-good"></i>محفوظ <b class="num">${all.mastered}</b></span>
+        <span><i class="s-mid"></i>قيد الحفظ <b class="num">${all.learning}</b></span>
+        <span><i class="s-bad"></i>ضعيف <b class="num">${all.weak}</b></span>
+        <span><i></i>جديد <b class="num">${all.new}</b></span>
+      </div>
+      <p class="syncnote">${syncMsg}</p>
+    </section>
+
+    <section class="card">
+      <span class="label">الأقسام <button class="link" data-act="allUnits">${S.units.length === ALL_UNITS.length ? "إلغاء الكل" : "تحديد الكل"}</button></span>
+      <div class="chips" role="group" aria-label="الأقسام">
+        ${ALL_UNITS.map(u => {
+          const qs = unitQs(u), m = qs.filter(q => st(q.id) === "mastered").length;
+          return `
+          <button class="chip" data-act="unit" data-u="${u}" aria-pressed="${S.units.includes(u)}">
+            <b>${LBL[u]}</b><small>${esc(UNITS[u])} · محفوظ <span class="num">${m}</span> من <span class="num">${qs.length}</span></small>
+          </button>`;
+        }).join("")}
+      </div>
+    </section>
+
+    <section class="card stack">
+      <div class="sechead"><h2>وضع الحفظ</h2></div>
+      <p class="note" style="margin:0">تجاوب ويطلع لك التصحيح فوراً. السؤال الغلط يرجع لك بعد 3 أسئلة لين تجاوبه صح. يصير السؤال «محفوظ» لما تجاوبه صح في مرتين مختلفتين، و«ضعيف» لما تغلط فيه. الدفعة الجديدة تبدأ بالضعيفة.</p>
+      <div>
+        <span class="label">حجم الدفعة</span>
+        <div class="seg" role="group" aria-label="حجم الدفعة">
+          ${[5, 10, 20].map(n => `<button data-act="batch" data-n="${n}" aria-pressed="${S.batch === n}"><span class="num">${n}</span> أسئلة</button>`).join("")}
+        </div>
+      </div>
+      <button class="btn primary block" data-act="learnStart" ${p.length ? "" : "disabled"}>${!p.length ? "اختر قسم على الأقل" : remaining ? `ابدأ الحفظ (<span class="num">${batchN}</span> أسئلة)` : `كل أسئلة هذه الأقسام محفوظة، راجعها (<span class="num">${batchN}</span>)`}</button>
+      ${pt.weak ? `<button class="btn block" data-act="learnWeak">ذاكر الأسئلة الضعيفة فقط (<span class="num">${pt.weak}</span>)</button>` : ""}
+      <button class="btn block" data-act="sheet">ورقة الحفظ: الأسئلة مع أجوبتها</button>
+    </section>
+
+    <section class="card stack">
+      <div class="sechead"><h2>اختبار تجريبي</h2><p>التصحيح يظهر في النهاية</p></div>
+      <div>
+        <span class="label">عدد الأسئلة</span>
+        <div class="seg" role="group" aria-label="عدد الأسئلة">
+          <button data-act="count" data-c="0" aria-pressed="${S.count === 0}">الكل (<span class="num">${p.length}</span>)</button>
+          ${counts.map(c => `<button data-act="count" data-c="${c}" aria-pressed="${S.count === c}"><span class="num">${c}</span> عشوائي</button>`).join("")}
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="shuffleQ" data-act="shuffleQ" ${S.shuffleQ ? "checked" : ""}> ترتيب الأسئلة عشوائي</label>
+      <button class="btn primary block" data-act="start" ${p.length ? "" : "disabled"}>${p.length ? `ابدأ الاختبار (<span class="num">${total}</span> سؤال)` : "اختر قسم على الأقل"}</button>
+      <p class="note" style="margin:0">أماكن الاختيارات تتغير كل مرة، وخيار «كل الاجابات ...» يبقى في آخر القائمة. تقدر تعيد الاختبار كم ما تبي. نتيجة الاختبار تنحسب في تقدّم الحفظ.</p>
+    </section>
+
+    ${S.confirmReset ? `
+    <div class="warnbox" role="alert">
+      <p>تمسح كل تقدّم الحفظ وترجع من الصفر؟</p>
+      <div class="row">
+        <button class="btn" data-act="cancelReset">لا، خله</button>
+        <button class="btn primary" data-act="doReset">امسح التقدّم</button>
+      </div>
+    </div>` : `<div style="text-align:center"><button class="link" data-act="askReset">مسح تقدّمي</button></div>`}
+    <p class="foot">أسئلة المحاضرات كُتبت بمساعدة الذكاء الاصطناعي من الشرائح وما اتراجعت على الكتاب. لو تعارض أي جواب مع الشريحة، صدّق الشريحة.</p>
+  </div>`;
 }
 
-/* ---------- الاختبار ---------- */
-function renderExam(){
-  var n=S.ids.length,key=S.ids[S.cur],q=ent(key),mc=isMc(key);
-  var done=S.ids.filter(function(i){return i in S.ans;}).length;
-  var cur=S.ans[key];
-  var opts;
-  if(mc){
-    opts=dispOpts(key).map(function(o,k){
-      var on=(cur===k);
-      return '<button type="button" class="opt mc-o'+(on?" on":"")+'" role="radio" aria-checked="'+on+'" data-act="ans" data-v="'+k+'"><span class="dot"></span><span class="lt">'+LET[k]+'</span><span class="ot">'+esc(o.t)+'</span></button>';
-    }).join("");
-  }else{
-    opts=(S.flip[key]?[false,true]:[true,false]).map(function(v){
-      var on=(cur===v);
-      return '<button type="button" class="opt'+(on?" on":"")+'" role="radio" aria-checked="'+on+'" data-act="ans" data-v="'+(v?1:0)+'"><span class="dot"></span>'+ansTxt(v)+'</button>';
-    }).join("");
-  }
-  var nav=S.ids.map(function(i,k){
-    var d=i in S.ans;
-    return '<button type="button" class="nv'+(k===S.cur?" cur":"")+(d?" done":"")+'" data-act="go" data-k="'+k+'" aria-label="السؤال '+(k+1)+(d?"، تمت الإجابة":"")+'">'+(k+1)+'</button>';
-  }).join("");
-  var dlg="";
-  if(S.confirm){
-    var left=n-done;
-    dlg='<div class="scrim"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dt"><h2 id="dt">تسليم الاختبار</h2><p>أجبت على '+done+' من '+n+' سؤالًا.'+(left?' الأسئلة التي لم تجب عنها ('+left+') تُحسب خاطئة.':' ')+'</p><div class="row"><button type="button" class="btn primary" data-act="submit" id="dlg-ok">سلّم الآن</button><button type="button" class="btn" data-act="cancel">العودة للاختبار</button></div></div></div>';
-  }
-  app.innerHTML=
-    '<div class="bar"><div class="bar-top"><strong>أجبت على '+done+' من '+n+'</strong><button type="button" class="btn small primary" data-act="ask">تسليم الاختبار</button></div><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+done+'"><i style="width:'+(done/n*100)+'%"></i></div></div>'+
-    '<section class="card q"><div class="qnum">السؤال '+(S.cur+1)+' من '+n+'</div><div class="tags">'+tagsHtml(key)+'</div><p class="qt">'+esc(mc?q.q:q.t)+'</p><div class="opts'+(mc?" mc":"")+'" role="radiogroup" aria-label="اختر الإجابة">'+opts+'</div></section>'+
-    '<div class="pager"><button type="button" class="btn" data-act="prev"'+(S.cur===0?" disabled":"")+'>السابق</button><button type="button" class="btn'+(cur!==undefined?" primary":"")+'" data-act="next"'+(S.cur===n-1?" disabled":"")+'>التالي</button></div>'+
-    '<section class="card"><h2 style="font-size:17px;margin-bottom:10px">قائمة الأسئلة</h2><div class="nav">'+nav+'</div></section>'+dlg;
-  if(S.confirm){var ok=document.getElementById("dlg-ok");if(ok)ok.focus();}
+function renderLearn() {
+  const L = S.learn, id = L.queue[0], q = BY_ID[id];
+  if (!L.order[id]) L.order[id] = makeOrder(q);
+  const ord = L.order[id], answered = L.picked !== null, pk = L.picked;
+  const ok = answered && ord[pk] === q.ans;
+  const retry = answered ? !!L.wasRetry : id in L.first;
+  const doneN = L.total - L.queue.length;
+  const m = Math.min(3, L.queue.length - 1);
+  const again = m === 0 ? "يرجع لك مباشرة" : m === 1 ? "يرجع لك بعد سؤال واحد" : `يرجع لك بعد ${m} أسئلة`;
+  const correctK = ord.indexOf(q.ans);
+  app.innerHTML = `
+  <div class="topbar">
+    <div class="row"><span>وضع الحفظ · باقي <strong class="num">${L.queue.length}</strong></span><button class="link" data-act="leave">اترك الدفعة</button></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${L.total}" aria-valuenow="${doneN}"><i style="width:${(doneN / L.total) * 100}%"></i></div>
+  </div>
+  <div class="stack">
+    <section class="card qcard">
+      ${tagsOf(q, retry ? `<span class="tag retry">إعادة، غلطت فيه قبل</span>` : "")}
+      <div class="stem">${esc(q.stem)}</div>
+      <div class="opts" role="group" aria-label="الخيارات">
+        ${ord.map((orig, k) => {
+          let cls = "", mark = "";
+          if (answered) {
+            if (orig === q.ans) { cls = "is-right"; mark = k === pk ? "✓ إجابتك صحيحة" : "✓ الجواب الصحيح"; }
+            else if (k === pk) { cls = "is-wrong"; mark = "✗ إجابتك"; }
+          }
+          return `<button class="opt ${cls}" data-act="learnPick" data-k="${k}" aria-disabled="${answered}"><span class="let">${LET[k]}</span><span class="txt">${esc(q.opts[orig])}</span>${mark ? `<span class="mark">${mark}</span>` : ""}</button>`;
+        }).join("")}
+      </div>
+      ${answered ? `
+      <div class="fb ${ok ? "ok" : "no"}" role="status">
+        <strong>${ok ? "✓ صح" : "✗ غلط"}</strong>
+        ${ok ? (retry ? `<p>تمام، ثبّتّه. بيجيك مرة ثانية في دفعة جديدة عشان يصير محفوظ.</p>` : "")
+             : `<p>الجواب الصحيح: <b>${LET[correctK]}) ${esc(ansOf(q))}</b></p><p>${again}.</p>`}
+        <p class="src">${esc(q.src)}</p>
+        ${q.note ? `<p class="src">${esc(q.note)}</p>` : ""}
+      </div>
+      <div class="nav"><button class="btn primary" data-act="learnNext">${L.queue.length === 1 && ok ? "إنهاء الدفعة" : "التالي"}</button></div>` : ""}
+    </section>
+  </div>`;
 }
 
-/* ---------- النتيجة ---------- */
-function reviewMc(x,q,a,label){
-  var o=dispOpts(x.key).map(function(op,k){
-    var right=op.ok,mine=(a===k);
-    var tag=right?'<span class="pill ok">الإجابة الصحيحة</span>':(mine?'<span class="pill bad">اختيارك</span>':"");
-    return '<div class="mo'+(right?" right":(mine?" wrong":""))+'"><span class="lt">'+LET[k]+'</span><div class="mt"><p>'+esc(op.t)+'</p>'+(tag?'<div>'+tag+'</div>':"")+'</div></div>';
-  }).join("");
-  return '<article class="rv '+x.st+'"><div class="rv-h"><span class="n">'+(x.k+1)+'</span><span class="pill '+x.st+'">'+label[x.st]+'</span><span class="tags">'+tagsHtml(x.key)+'</span></div>'+
-    '<p class="qt">'+esc(q.q)+'</p><div class="mos">'+o+'</div>'+
-    (a===undefined?'<p class="ans"><span>إجابتك: <b>لم تجب</b></span></p>':"")+
-    (q.e?'<p class="fix"><b>توضيح:</b> '+esc(q.e)+'</p>':"")+'</article>';
-}
-function reviewTf(x,q,a,label){
-  var fix=!q.a&&q.f?'<p class="fix"><b>الصحيح:</b> '+esc(q.f)+'</p>':(q.a&&x.st!=="ok"?'<p class="fix">العبارة صحيحة كما وردت في الملف.</p>':"");
-  return '<article class="rv '+x.st+'"><div class="rv-h"><span class="n">'+(x.k+1)+'</span><span class="pill '+x.st+'">'+label[x.st]+'</span><span class="tags">'+tagsHtml(x.key)+'</span></div>'+
-    '<p class="qt">'+esc(q.t)+'</p>'+
-    '<div class="ans"><span>إجابتك: <b>'+(a===undefined?"لم تجب":ansTxt(a))+'</b></span><span>الإجابة الصحيحة: <b>'+ansTxt(q.a)+'</b></span></div>'+
-    fix+(q.n?'<p class="note">'+esc(q.n)+'</p>':"")+'</article>';
-}
-function renderResult(){
-  var n=S.ids.length,c={ok:0,bad:0,none:0},by={},kb={mc:{t:0,c:0},tf:{t:0,c:0}};
-  S.ids.forEach(function(key){
-    var st=stateOf(key);c[st]++;
-    var kk=kb[isMc(key)?"mc":"tf"];kk.t++;if(st==="ok")kk.c++;
-    secsOf(key).forEach(function(k){var b=by[k]||(by[k]={t:0,c:0});b.t++;if(st==="ok")b.c++;});
-  });
-  var pct=n?Math.round(c.ok/n*100):0;
-  var grade=pct>=90?"ممتاز":pct>=80?"جيد جدًا":pct>=70?"جيد":pct>=60?"مقبول":"تحتاج إلى مراجعة";
-  var brk=SEC.filter(function(s){return by[s[0]];}).map(function(s){
-    var b=by[s[0]],p=Math.round(b.c/b.t*100);
-    return '<div class="brk-r"><span class="nm">'+s[1]+'</span><div class="bar2" aria-hidden="true"><i style="width:'+p+'%"></i></div><span class="fr">'+b.c+' / '+b.t+'</span></div>';
-  }).join("");
-  var kindRows=(kb.mc.t&&kb.tf.t)?'<div class="stats" style="margin-top:10px"><span class="pill none">اختيارات '+kb.mc.c+' / '+kb.mc.t+'</span><span class="pill none">صح وخطأ '+kb.tf.c+' / '+kb.tf.t+'</span></div>':"";
-  var fl=[["all","الكل",n],["bad","الخاطئة",c.bad],["none","بدون إجابة",c.none],["ok","الصحيحة",c.ok]].map(function(f){
-    return '<button type="button" class="fl'+(S.filter===f[0]?" on":"")+'" data-act="filter" data-f="'+f[0]+'">'+f[1]+' ('+f[2]+')</button>';
-  }).join("");
-  var items=S.ids.map(function(key,k){return {key:key,k:k,st:stateOf(key)};}).filter(function(x){return S.filter==="all"||x.st===S.filter;});
-  var label={ok:"إجابة صحيحة",bad:"إجابة خاطئة",none:"بدون إجابة"};
-  var rv=items.map(function(x){
-    var q=ent(x.key),a=S.ans[x.key];
-    return isMc(x.key)?reviewMc(x,q,a,label):reviewTf(x,q,a,label);
-  }).join("")||'<div class="card empty">لا توجد أسئلة في هذا التصنيف.</div>';
-  var redo=c.bad+c.none;
-  app.innerHTML=
-    '<header class="hero"><h1>نتيجة الاختبار</h1></header>'+
-    '<section class="card"><div class="score"><div class="big">'+c.ok+'<small> / '+n+'</small></div><div><div class="grade">'+pct+'٪ — '+grade+'</div></div></div>'+
-    '<div class="stats"><span class="pill ok">صحيحة '+c.ok+'</span><span class="pill bad">خاطئة '+c.bad+'</span><span class="pill none">بدون إجابة '+c.none+'</span></div>'+kindRows+'</section>'+
-    '<section class="card"><h2>النتيجة حسب القسم</h2><div class="brk">'+brk+'</div></section>'+
-    '<div class="row"><button type="button" class="btn primary" data-act="retake">إعادة الاختبار</button><button type="button" class="btn" data-act="redo"'+(redo?"":" disabled")+'>أعد الأخطاء فقط ('+redo+')</button><button type="button" class="btn" data-act="again">اختيار أقسام أخرى</button></div>'+
-    '<p class="foot">إعادة الاختبار تعيد نفس الأسئلة بترتيب جديد وأماكن جديدة للاختيارات، ويمكنك تكرارها كم مرة تشاء. وإذا أردت شكلًا آخر للأسئلة فاختر «اختيار أقسام أخرى».</p>'+
-    '<section class="filters" aria-label="تصفية التصحيح">'+fl+'</section>'+rv;
+function renderLearnDone() {
+  const L = S.learn;
+  const firstOk = L.ids.filter(id => L.first[id]).length;
+  const missed = L.ids.filter(id => L.first[id] === false);
+  const all = tally(DATA.map(q => q.id));
+  app.innerHTML = `
+  <div class="stack">
+    <section class="card score ${firstOk === L.total ? "pass" : firstOk / L.total >= 0.5 ? "mid" : "low"}">
+      <h2>خلصت الدفعة</h2>
+      <div class="big num">${firstOk}<small> / ${L.total}</small></div>
+      <p class="pct">صح من أول مرة</p>
+      <p class="msg">${missed.length ? `غلطت في ${missed.length} ${missed.length === 1 ? "سؤال" : "أسئلة"} وجاوبتها صح بعد الإعادة. راجعها تحت.` : "ما غلطت ولا سؤال. كمّل بدفعة جديدة."}</p>
+      <p class="note">المحفوظ الحين: <span class="num">${all.mastered}</span> من <span class="num">${DATA.length}</span></p>
+    </section>
+    <section class="card stack">
+      <div class="row">
+        <button class="btn primary" data-act="learnStart">دفعة جديدة</button>
+        <button class="btn" data-act="home">القائمة الرئيسية</button>
+      </div>
+    </section>
+    ${missed.length ? `
+    <h2>الأسئلة اللي غلطت فيها</h2>
+    ${missed.map(id => { const q = BY_ID[id]; return `
+      <article class="rv no">
+        <div class="head"><span class="status">للمراجعة</span><span class="src">${esc(q.label)} · ${esc(q.src)}</span></div>
+        <div class="stem">${esc(q.stem)}</div>
+        <div class="ro right"><span class="let">✓</span><span class="txt">${esc(ansOf(q))}</span></div>
+        ${q.note ? `<p class="note">${esc(q.note)}</p>` : ""}
+      </article>`; }).join("")}` : ""}
+  </div>`;
 }
 
-function render(){
-  if(S.stage==="exam")renderExam();else if(S.stage==="result")renderResult();else renderSetup();
-  top();
+function renderSheet() {
+  const list = pool().filter(q => !S.sheetOnlyOpen || st(q.id) !== "mastered");
+  const units = [...new Set(list.map(q => q.unit))].sort((a, b) => a - b);
+  app.innerHTML = `
+  <div class="stack">
+    <div class="sechead"><h1>ورقة الحفظ</h1><button class="btn" data-act="home">رجوع</button></div>
+    <p class="note" style="margin:0">اقرأ السؤال، جاوب في بالك، وبعدين اضغط لكشف الجواب. الترقيم هو نفس ترقيم ملف الـPDF.</p>
+    <div class="row">
+      <div class="seg" role="group" aria-label="الأجوبة">
+        <button data-act="sheetHide" data-v="1" aria-pressed="${S.sheetHide}">الأجوبة مخفية</button>
+        <button data-act="sheetHide" data-v="0" aria-pressed="${!S.sheetHide}">أظهر كل الأجوبة</button>
+      </div>
+      <label class="check"><input type="checkbox" id="sheetOpen" data-act="sheetOpen" ${S.sheetOnlyOpen ? "checked" : ""}> بدون المحفوظة</label>
+    </div>
+    ${list.length ? units.map(u => `
+      <h2 class="unithead">${esc(uTitle(u))}</h2>
+      ${list.filter(q => q.unit === u).map(q => {
+        const shown = !S.sheetHide || S.rev[q.id];
+        return `
+        <article class="sr">
+          <div class="qn">${esc(q.label)} · ${esc(q.src)}</div>
+          <div class="stem">${esc(q.stem)}</div>
+          ${shown
+            ? `<button class="reveal" data-act="rev" data-id="${q.id}"><b>✓</b>${esc(ansOf(q))}</button>${q.note ? `<p class="note">${esc(q.note)}</p>` : ""}`
+            : `<button class="cover" data-act="rev" data-id="${q.id}">اضغط لكشف الجواب</button>`}
+        </article>`; }).join("")}`).join("")
+      : `<div class="empty">كل الأسئلة في هذه الأقسام محفوظة.</div>`}
+  </div>`;
 }
 
-/* ---------- الأحداث ---------- */
-app.addEventListener("change",function(e){
-  var t=e.target;
-  if(t.dataset&&t.dataset.sec){
-    S.sel=SEC.map(function(s){return s[0];}).filter(function(k){return k===t.dataset.sec?t.checked:S.sel.indexOf(k)>-1;});
-    renderSum();
-  }else if(t.name==="limit"){S.limit=+t.value;}
-  else if(t.name==="kind"){S.mode=t.value;renderSum();}
-});
-app.addEventListener("click",function(e){
-  var b=e.target.closest("[data-act]");if(!b)return;
-  var a=b.dataset.act;
-  if(a==="all"){S.sel=SEC.map(function(s){return s[0];});renderSetup();}
-  else if(a==="none"){S.sel=[];renderSetup();}
-  else if(a==="start"){
-    var list=shuffle(buildPool());
-    if(S.limit>0&&S.limit<list.length)list=list.slice(0,S.limit);
-    S.sx={};list.forEach(function(x){S.sx[x.key]=x.s;});
-    begin(list.map(function(x){return x.key;}));
-  }
-  else if(a==="ans"){
-    var ck=S.ids[S.cur];
-    S.ans[ck]=isMc(ck)?+b.dataset.v:b.dataset.v==="1";
-    renderExam();
-    var on=app.querySelector(".opt.on");if(on)on.focus({preventScroll:true});
-  }
-  else if(a==="next"){if(S.cur<S.ids.length-1){S.cur++;render();}}
-  else if(a==="prev"){if(S.cur>0){S.cur--;render();}}
-  else if(a==="go"){S.cur=+b.dataset.k;render();}
-  else if(a==="ask"){S.confirm=true;renderExam();}
-  else if(a==="cancel"){S.confirm=false;renderExam();}
-  else if(a==="submit"){S.confirm=false;S.stage="result";S.filter="all";render();}
-  else if(a==="filter"){S.filter=b.dataset.f;renderResult();}
-  else if(a==="again"){S.stage="setup";render();}
-  else if(a==="retake"){begin(S.ids.slice());}
-  else if(a==="redo"){
-    var wrong=S.ids.filter(function(k){return stateOf(k)!=="ok";});
-    if(wrong.length)begin(wrong);
-  }
-});
+function minutesText(ms) {
+  const m = Math.round(ms / 60000);
+  return m < 1 ? "أقل من دقيقة" : m === 1 ? "دقيقة" : `${m} دقيقة`;
+}
 
-/* ---------- استعادة الحالة عند تحديث الصفحة ---------- */
-try{if(window.claude&&window.claude.hot&&window.claude.hot.snapshot){window.claude.hot.snapshot(function(){return JSON.parse(JSON.stringify(S));});}}catch(e){}
-function start(d){
-  if(d&&d.stage&&Array.isArray(d.ids)&&Array.isArray(d.sel)&&d.ord&&d.flip&&d.sx){
-    Object.assign(S,d);
-    S.ids=S.ids.filter(function(k){return ent(k)&&(S.ord[k]||S.flip[k]!==undefined);});
-    if(!KINDS.some(function(k){return k[0]===S.mode;}))S.mode="mcq";
-    if(S.cur>=S.ids.length)S.cur=0;
-    if(!S.ids.length&&S.stage!=="setup")S.stage="setup";
-  }
+function renderQuiz() {
+  const total = S.list.length;
+  const it = S.list[S.i];
+  const q = BY_ID[it.id];
+  const done = Object.keys(S.answers).length;
+  const cur = S.answers[it.id];
+  const last = S.i === total - 1;
+  const left = total - done;
+  app.innerHTML = `
+  <div class="topbar">
+    <div class="row"><span>السؤال <strong class="num">${S.i + 1}</strong> من <span class="num">${total}</span></span><span>أجبت على <strong class="num">${done}</strong></span></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><i style="width:${(done / total) * 100}%"></i></div>
+  </div>
+  <div class="stack">
+    <section class="card qcard">
+      ${tagsOf(q)}
+      <div class="stem">${esc(q.stem)}</div>
+      <div class="opts" role="radiogroup" aria-label="الخيارات">
+        ${it.order.map((orig, k) => `
+          <button class="opt" role="radio" aria-checked="${cur === k}" data-act="pick" data-k="${k}">
+            <span class="let">${LET[k]}</span><span class="txt">${esc(q.opts[orig])}</span>
+          </button>`).join("")}
+      </div>
+      <div class="nav">
+        <button class="btn" data-act="prev" ${S.i === 0 ? "disabled" : ""}>السابق</button>
+        ${last
+          ? `<button class="btn primary" data-act="finish">إنهاء وتصحيح</button>`
+          : `<button class="btn primary" data-act="next">التالي</button>`}
+      </div>
+    </section>
+
+    ${S.warn ? `
+    <div class="warnbox" role="alert">
+      <p>باقي <span class="num">${left}</span> ${left === 1 ? "سؤال" : "أسئلة"} بدون إجابة. الأسئلة الفاضية تُحسب غلط.</p>
+      <div class="row">
+        <button class="btn" data-act="cancelFinish">أكمل الاختبار</button>
+        <button class="btn primary" data-act="confirmFinish">أنهِ وصحّح</button>
+      </div>
+    </div>` : ""}
+
+    <section class="card">
+      <span class="label">كل الأسئلة</span>
+      <div class="grid">
+        ${S.list.map((x, n) => `<button class="dot num ${S.answers[x.id] !== undefined ? "done" : ""} ${n === S.i ? "cur" : ""}" data-act="go" data-n="${n}" aria-label="السؤال ${n + 1}${S.answers[x.id] !== undefined ? "، مجاب" : ""}">${n + 1}</button>`).join("")}
+      </div>
+      <div class="legend"><span><i class="d"></i>مجاب</span><span><i></i>ما أجبت عليه</span></div>
+      ${last ? "" : `<div class="row" style="margin-top:14px"><button class="btn block" data-act="finish">إنهاء الاختبار والتصحيح</button></div>`}
+    </section>
+  </div>`;
+}
+
+function renderResult() {
+  const g = grade();
+  const total = g.length;
+  const right = g.filter(x => x.ok).length;
+  const skipped = g.filter(x => !x.answered).length;
+  const wrong = total - right - skipped;
+  const pct = Math.round((right / total) * 100);
+  const tier = pct >= 85 ? ["pass", "ممتاز، مستواك قوي."] : pct >= 70 ? ["pass", "جيد جداً، راجع الأخطاء وتثبّت."] : pct >= 50 ? ["mid", "مقبول، ذاكر الأخطاء في وضع الحفظ."] : ["low", "تحتاج مراجعة، ابدأ بوضع الحفظ."];
+
+  const byUnit = {};
+  g.forEach(x => { const u = x.q.unit; (byUnit[u] = byUnit[u] || { r: 0, t: 0 }); byUnit[u].t++; if (x.ok) byUnit[u].r++; });
+  const unitIds = Object.keys(byUnit).map(Number).sort((a, b) => a - b);
+  const weakest = unitIds.length > 1 ? unitIds.slice().sort((a, b) => byUnit[a].r / byUnit[a].t - byUnit[b].r / byUnit[b].t)[0] : null;
+
+  const counts = { all: total, no: wrong, ok: right, skip: skipped };
+  const shown = g.filter(x => S.filter === "all" || (S.filter === "ok" && x.ok) || (S.filter === "no" && x.answered && !x.ok) || (S.filter === "skip" && !x.answered));
+  const tabs = [["all", "الكل"], ["no", "الغلط"], ["ok", "الصح"], ["skip", "بدون إجابة"]].filter(([k]) => k === "all" || counts[k] > 0);
+
+  app.innerHTML = `
+  <div class="stack">
+    <section class="card score ${tier[0]}">
+      <h2>نتيجتك</h2>
+      <div class="big num">${right}<small> / ${total}</small></div>
+      <div class="pct num">${pct}%</div>
+      <p class="msg">${tier[1]}</p>
+      <div class="stats">
+        <div class="g"><b class="num">${right}</b><span>صح</span></div>
+        <div class="r"><b class="num">${wrong}</b><span>غلط</span></div>
+        <div class="w"><b class="num">${skipped}</b><span>بدون إجابة</span></div>
+      </div>
+      <p class="note">المدة: ${minutesText((S.t1 || Date.now()) - S.t0)} · أجوبتك انحسبت في تقدّم الحفظ</p>
+    </section>
+
+    <section class="card stack">
+      <div class="row">
+        ${wrong + skipped > 0 ? `<button class="btn primary" data-act="learnWrong">ذاكر أخطائي (<span class="num">${wrong + skipped}</span>)</button>` : ""}
+        <button class="btn ${wrong + skipped > 0 ? "" : "primary"}" data-act="retake">أعد الاختبار</button>
+        <button class="btn" data-act="home">القائمة الرئيسية</button>
+      </div>
+    </section>
+
+    ${unitIds.length > 1 ? `
+    <section class="card stack">
+      <h3>النتيجة حسب القسم</h3>
+      <div class="units">
+        ${unitIds.map(u => `
+          <div class="urow">
+            <div class="top"><span>${esc(uTitle(u))}${u === weakest && byUnit[u].r < byUnit[u].t ? " ← الأضعف" : ""}</span><span class="num">${byUnit[u].r} / ${byUnit[u].t}</span></div>
+            <div class="meter"><i style="width:${(byUnit[u].r / byUnit[u].t) * 100}%"></i></div>
+          </div>`).join("")}
+      </div>
+    </section>` : ""}
+
+    <h2>مراجعة الأسئلة</h2>
+    <div class="tabs" role="group" aria-label="تصفية">
+      ${tabs.map(([k, l]) => `<button data-act="filter" data-f="${k}" aria-pressed="${S.filter === k}">${l} <span class="num">(${counts[k]})</span></button>`).join("")}
+    </div>
+    ${shown.length ? shown.map(x => {
+      const cls = !x.answered ? "skip" : x.ok ? "ok" : "no";
+      const stt = !x.answered ? "بدون إجابة" : x.ok ? "✓ إجابتك صحيحة" : "✗ إجابتك غلط";
+      return `
+      <article class="rv ${cls}">
+        <div class="head"><span class="status">${stt}</span><span class="src">السؤال <span class="num">${x.n}</span> · ${esc(x.q.label)} · ${esc(x.q.src)}</span></div>
+        <div class="stem">${esc(x.q.stem)}</div>
+        ${x.it.order.map((orig, k) => {
+          const right = orig === x.q.ans, mine = x.shown === k;
+          const c = right ? "right" : mine ? "wrong" : "";
+          const mark = right ? (mine ? "✓ إجابتك والجواب الصحيح" : "✓ الجواب الصحيح") : mine ? "✗ إجابتك" : "";
+          return `<div class="ro ${c}"><span class="let">${LET[k]}</span><span class="txt">${esc(x.q.opts[orig])}</span>${mark ? `<span class="mark">${mark}</span>` : ""}</div>`;
+        }).join("")}
+        ${x.q.note ? `<p class="note">${esc(x.q.note)}</p>` : ""}
+      </article>`;
+    }).join("") : `<div class="empty">ما فيه أسئلة في هذا التصنيف.</div>`}
+    <p class="foot">الترقيم (س / نشاط / ميد) هو نفس ترقيم ملف الـPDF.</p>
+  </div>`;
+}
+
+function render(top) {
+  const sc = S.screen;
+  if (sc === "start") renderStart();
+  else if (sc === "quiz") renderQuiz();
+  else if (sc === "learn") renderLearn();
+  else if (sc === "learnDone") renderLearnDone();
+  else if (sc === "sheet") renderSheet();
+  else renderResult();
+  if (top) window.scrollTo(0, 0);
+}
+
+/* ---------- actions ---------- */
+function pick(k) {
+  const it = S.list[S.i];
+  if (!it || k >= it.order.length) return;
+  S.answers[it.id] = k; S.warn = false;
   render();
+  const el = app.querySelector('.opt[aria-checked="true"]'); if (el) el.focus({ preventScroll: true });
 }
-var h=window.claude&&window.claude.hot;
-if(h&&h.ready)h.ready(start);else start((h&&h.data)||{});
-})();
+function go(n) { if (n >= 0 && n < S.list.length) { S.i = n; S.warn = false; render(true); } }
+function finish() {
+  const left = S.list.length - Object.keys(S.answers).length;
+  if (left > 0) { S.warn = true; render(); const w = app.querySelector(".warnbox"); if (w) w.scrollIntoView({ block: "center" }); return; }
+  confirmFinish();
+}
+function confirmFinish() {
+  if (!S.recorded) { grade().forEach(x => { if (x.answered) rec(x.q.id, x.ok, false); }); S.recorded = true; }
+  S.t1 = Date.now(); S.screen = "result"; S.filter = "all"; S.warn = false; render(true);
+}
+function home() { S.screen = "start"; S.confirmReset = false; render(true); }
+
+app.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if (!b || b.disabled) return;
+  const a = b.dataset.act;
+  if (a === "unit") { const u = +b.dataset.u; S.units = S.units.includes(u) ? S.units.filter(x => x !== u) : S.units.concat(u).sort((x, y) => x - y); render(); }
+  else if (a === "allUnits") { S.units = S.units.length === ALL_UNITS.length ? [] : ALL_UNITS.slice(); render(); }
+  else if (a === "count") { S.count = +b.dataset.c; render(); }
+  else if (a === "batch") { S.batch = +b.dataset.n; render(); }
+  else if (a === "shuffleQ") { S.shuffleQ = b.checked; }
+  else if (a === "start") startFromSettings();
+  else if (a === "learnStart") startLearn(nextBatchIds(S.batch));
+  else if (a === "learnWeak") startLearn(pool().map(q => q.id).filter(id => st(id) === "weak"));
+  else if (a === "learnWrong") startLearn(grade().filter(x => !x.ok).map(x => x.q.id));
+  else if (a === "learnPick") learnPick(+b.dataset.k);
+  else if (a === "learnNext") learnNext();
+  else if (a === "leave" || a === "home") home();
+  else if (a === "sheet") { S.screen = "sheet"; render(true); }
+  else if (a === "sheetHide") { S.sheetHide = b.dataset.v === "1"; if (S.sheetHide) S.rev = {}; render(); }
+  else if (a === "sheetOpen") { S.sheetOnlyOpen = b.checked; render(); }
+  else if (a === "rev") { const id = b.dataset.id; if (S.sheetHide) { S.rev[id] = !S.rev[id]; render(); } }
+  else if (a === "askReset") { S.confirmReset = true; render(); }
+  else if (a === "cancelReset") { S.confirmReset = false; render(); }
+  else if (a === "doReset") { resetProgress(); S.confirmReset = false; render(); }
+  else if (a === "pick") pick(+b.dataset.k);
+  else if (a === "prev") go(S.i - 1);
+  else if (a === "next") go(S.i + 1);
+  else if (a === "go") go(+b.dataset.n);
+  else if (a === "finish") finish();
+  else if (a === "cancelFinish") { S.warn = false; render(); }
+  else if (a === "confirmFinish") confirmFinish();
+  else if (a === "filter") { S.filter = b.dataset.f; render(); }
+  else if (a === "retake") begin(S.list.map(x => x.id));
+});
+
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const d = "٠١٢٣٤٥٦٧٨٩".indexOf(e.key);
+  const n = d > 0 ? d : /^[1-5]$/.test(e.key) ? +e.key : 0;
+  if (S.screen === "quiz") {
+    if (n) pick(n - 1);
+    else if (e.key === "ArrowLeft") go(S.i + 1);
+    else if (e.key === "ArrowRight") go(S.i - 1);
+  } else if (S.screen === "learn" && n) learnPick(n - 1);
+});
+
+P = loadLocal();
+render();
 </script>
 </body>
 </html>
