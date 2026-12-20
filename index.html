@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار تخطيط موارد المنشأة ERP</title>
+<style>
+:root {
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --ink: #14213a;
+  --muted: #566277;
+  --line: #d6deea;
+  --accent: #0b5f73;
+  --accent-soft: #e0f1f5;
+  --accent-ink: #ffffff;
+  --good: #14693d;
+  --good-soft: #e1f3e8;
+  --bad: #a8261d;
+  --bad-soft: #fbe8e5;
+  --warn: #7c5200;
+  --warn-soft: #fff3d1;
+  --font: "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1520;
+    --surface: #152131;
+    --ink: #e8eef8;
+    --muted: #9eadc2;
+    --line: #27374c;
+    --accent: #52c4da;
+    --accent-soft: #123340;
+    --accent-ink: #052028;
+    --good: #66d493;
+    --good-soft: #12331f;
+    --bad: #ff9088;
+    --bad-soft: #3a1a18;
+    --warn: #f0c46c;
+    --warn-soft: #3a2e0f;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 56px; }
+h1, h2, h3 { font-family: var(--font); margin: 0; text-wrap: balance; line-height: 1.4; }
+h1 { font-size: 28px; font-weight: 700; }
+h2 { font-size: 20px; font-weight: 600; }
+h3 { font-size: 17px; font-weight: 600; }
+p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+.btn {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  border-radius: 10px; padding: 11px 18px; font-weight: 600; min-height: 46px;
+  transition: background .15s, border-color .15s;
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn.block { width: 100%; }
+
+.hero { padding: 6px 2px 4px; display: flex; flex-direction: column; gap: 8px; }
+.hero .meta { color: var(--muted); font-size: 15px; }
+.label { font-weight: 600; font-size: 15px; color: var(--muted); margin-bottom: 8px; display: block; }
+.chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.chip {
+  text-align: right; border: 1.5px solid var(--line); background: var(--surface); border-radius: 12px;
+  padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0;
+}
+.chip b { font-weight: 600; font-size: 15px; }
+.chip small { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.chip[aria-pressed="true"] b::before { content: "✓ "; color: var(--accent); }
+.seg { display: flex; gap: 8px; flex-wrap: wrap; }
+.seg button { border: 1.5px solid var(--line); background: var(--surface); border-radius: 10px; padding: 8px 16px; min-height: 42px; font-weight: 600; }
+.seg button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.check { display: flex; gap: 10px; align-items: center; font-weight: 500; }
+.check input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+.link { background: none; border: 0; color: var(--accent); font-weight: 600; padding: 4px 2px; text-decoration: underline; }
+.sechead { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.sechead p { color: var(--muted); font-size: 15px; }
+
+.topbar { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 12px; }
+.topbar .row { justify-content: space-between; margin-bottom: 8px; font-size: 15px; color: var(--muted); }
+.topbar .row strong { color: var(--ink); font-size: 17px; }
+.bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .25s; }
+.qcard { padding: 20px 18px; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.tag { display: inline-block; font-size: 13px; color: var(--accent); background: var(--accent-soft); border-radius: 99px; padding: 2px 12px; font-weight: 600; }
+.tag.star { color: var(--warn); background: var(--warn-soft); }
+.stem { font-weight: 600; font-size: 20px; line-height: 1.75; margin-bottom: 16px; text-wrap: pretty; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt {
+  display: flex; gap: 12px; align-items: flex-start; text-align: right; width: 100%;
+  border: 1.5px solid var(--line); background: var(--surface); border-radius: 12px; padding: 12px 14px; min-height: 54px;
+  transition: border-color .12s, background .12s;
+}
+.opt:hover { border-color: var(--accent); }
+.opt .let {
+  flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid var(--line); font-weight: 700; font-size: 15px; color: var(--muted); margin-top: 1px;
+}
+.opt .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.opt[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.opt[aria-checked="true"] .let { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.nav { display: flex; gap: 10px; margin-top: 14px; }
+.nav .btn { flex: 1; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; }
+.dot { border: 1.5px solid var(--line); background: var(--surface); border-radius: 8px; min-height: 40px; font-weight: 600; font-size: 14px; }
+.dot.done { background: var(--accent-soft); border-color: var(--accent); }
+.dot.cur { outline: 3px solid var(--accent); outline-offset: 1px; }
+.legend { display: flex; gap: 14px; font-size: 13px; color: var(--muted); margin-top: 10px; flex-wrap: wrap; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid var(--line); vertical-align: -1px; margin-inline-end: 5px; background: var(--surface); }
+.legend i.d { background: var(--accent-soft); border-color: var(--accent); }
+.warnbox { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn); border-radius: 12px; padding: 14px; }
+.warnbox p { margin-bottom: 10px; font-weight: 600; }
+
+.score { text-align: center; padding: 22px 16px; }
+.score .big { font-size: 56px; font-weight: 700; line-height: 1.2; }
+.score .big small { font-size: 24px; color: var(--muted); font-weight: 500; }
+.score .pct { font-size: 20px; font-weight: 600; margin-top: 2px; }
+.score .msg { color: var(--muted); margin-top: 6px; }
+.score.pass { border-color: var(--good); }
+.score.mid { border-color: var(--warn); }
+.score.low { border-color: var(--bad); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.stats div { background: var(--bg); border-radius: 10px; padding: 8px 4px; }
+.stats b { display: block; font-size: 22px; }
+.stats span { font-size: 13px; color: var(--muted); }
+.stats .g b { color: var(--good); } .stats .r b { color: var(--bad); } .stats .w b { color: var(--warn); }
+.units { display: flex; flex-direction: column; gap: 12px; }
+.urow .top { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; margin-bottom: 4px; }
+.urow .top span:last-child { font-weight: 700; white-space: nowrap; }
+.urow .meter { height: 8px; background: var(--bad-soft); border-radius: 99px; overflow: hidden; }
+.urow .meter i { display: block; height: 100%; background: var(--good); }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tabs button { border: 1.5px solid var(--line); background: var(--surface); border-radius: 99px; padding: 6px 14px; font-weight: 600; font-size: 15px; min-height: 40px; }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.rv { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 16px; border-inline-start: 6px solid var(--line); }
+.rv.ok { border-inline-start-color: var(--good); }
+.rv.no { border-inline-start-color: var(--bad); }
+.rv.skip { border-inline-start-color: var(--warn); }
+.rv .head { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+.rv .status { font-weight: 700; font-size: 14px; }
+.rv.ok .status { color: var(--good); } .rv.no .status { color: var(--bad); } .rv.skip .status { color: var(--warn); }
+.rv .src { font-size: 13px; color: var(--muted); }
+.rv .stem { font-size: 18px; margin-bottom: 10px; }
+.ro { display: flex; gap: 10px; align-items: flex-start; border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 12px; margin-bottom: 6px; }
+.ro .let { flex: none; font-weight: 700; color: var(--muted); width: 22px; }
+.ro .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ro .mark { flex: none; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.ro.right { border-color: var(--good); background: var(--good-soft); }
+.ro.right .mark { color: var(--good); }
+.ro.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.ro.wrong .mark { color: var(--bad); }
+.note { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.empty { text-align: center; color: var(--muted); padding: 24px 8px; }
+.foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 20px; }
+
+@media (min-width: 640px) {
+  body { font-size: 18px; }
+  .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .qcard { padding: 26px 26px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+const LBL = { 1: "المحاضرة 1", 2: "المحاضرة 2", 3: "المحاضرة 3", 4: "المحاضرة 4", 5: "المحاضرة 5", 6: "أسئلة النشاط", 7: "أسئلة الميد" };
+const UNITS = {
+  1: "مفهوم التخطيط كوظيفة إدارية",
+  2: "مفهوم تخطيط موارد المنشأة",
+  3: "خصائص نظم تخطيط الموارد",
+  4: "وظائف نظم تخطيط الموارد",
+  5: "إدارة مشروع تنفيذ ERP",
+  6: "من تمارين المحاضرات (إجابة الدكتورة)",
+  7: "من الاختبار النصفي، بدون المكرر"
+};
+const ALL_UNITS = [1, 2, 3, 4, 5, 6, 7];
+const uTitle = u => u <= 5 ? LBL[u] + ": " + UNITS[u] : LBL[u];
+const DATA = [
+{
+"id": "qedd14244",
+"unit": 1,
+"label": "س 1",
+"stem": "من الأسباب التي أدت إلى الحاجة الملحة للتخطيط:",
+"opts": [
+"زيادة التعقيد والتنوع في العمليات والمهام",
+"انخفاض حجم المنظمات",
+"قلة المنافسة",
+"تقليل الشفافية والمساءلة"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 7/37 (لقطة 26)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q401a5ffc",
+"unit": 1,
+"label": "س 2",
+"stem": "من الأسباب التي أدت إلى الحاجة الملحة للتخطيط:",
+"opts": [
+"التغيرات التكنولوجية",
+"زيادة حجم المنظمات",
+"التنافسية الشديدة",
+"كل الاجابات صحيحة"
+],
+"ans": 3,
+"show": "كل الاجابات صحيحة: التغيرات التكنولوجية · زيادة حجم المنظمات · التنافسية الشديدة",
+"src": "م1 · شريحة 7/37 (لقطة 26)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q19f38b12",
+"unit": 1,
+"label": "س 3",
+"stem": "علم الإدارة هو:",
+"opts": [
+"مجموعة القواعد والمبادئ العلمية التي تهتم بالاستخدام الأنسب للموارد لتحقيق هدف المؤسسة بأقل وقت وجهد وكلفة ممكنة",
+"القدرة الشخصية على تطبيق الأفكار والنظريات بطريقة ذكية ولبقة",
+"مهارات ومعرفة متخصصة وخبرة في مجال إدارة الأعمال",
+"تنفيذ الأعمال دون تحديد أهداف"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 8/37 (لقطة 27)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q155c460b",
+"unit": 1,
+"label": "س 4",
+"stem": "تعتبر الإدارة:",
+"opts": [
+"علماً وفناً ومهنة",
+"علماً فقط",
+"فناً فقط",
+"مهنة فقط"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 8/37 (لقطة 27)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qc51cb173",
+"unit": 1,
+"label": "س 5",
+"stem": "المستويات الإدارية المختلفة هي:",
+"opts": [
+"الإدارة العليا والإدارة الوسطى والإدارة التنفيذية",
+"الإدارة العليا والإدارة المالية والإدارة التنفيذية",
+"الإدارة الوسطى والإدارة الفرعية فقط",
+"الإدارة العليا والإدارة التشغيلية والإدارة المساندة"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة الهرم (لقطة 28)",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q72d1ae76",
+"unit": 1,
+"label": "س 6",
+"stem": "أي مما يلي يعد من مهام الإدارة العليا؟",
+"opts": [
+"اتخاذ القرارات الاستراتيجية الهامة التي تؤثر على المنظمة في المدى البعيد",
+"إدارة الفرق والموظفين وتوجيههم في أداء مهامهم اليومية",
+"تخطيط وتنظيم العمل في الأقسام والوحدات التابعة لهم",
+"حل المشكلات واتخاذ القرارات اليومية التي تتطلب إجراءات فورية"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 10/37 (لقطة 29)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "qba541d83",
+"unit": 1,
+"label": "س 7",
+"stem": "ليس من مهام الإدارة العليا:",
+"opts": [
+"حل المشكلات واتخاذ القرارات اليومية التي تتطلب إجراءات فورية",
+"وضع الرؤية والأهداف",
+"التخطيط للمستقبل",
+"التواصل مع الأطراف الخارجية"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 10/37 (لقطة 29)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q0c68234c",
+"unit": 1,
+"label": "س 8",
+"stem": "أي مما يلي من مهام الإدارة الوسطى؟",
+"opts": [
+"تجميع المعلومات وإعداد التقارير",
+"وضع الرؤية والأهداف",
+"حل المشكلات واتخاذ القرارات اليومية التي تتطلب إجراءات فورية",
+"التخطيط للمستقبل والتنبؤ بالتحديات المستقبلية"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 11/37 (لقطة 30)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q77a019e4",
+"unit": 1,
+"label": "س 9",
+"stem": "ليس من مهام الإدارة الوسطى:",
+"opts": [
+"اتخاذ القرارات الاستراتيجية الهامة التي تؤثر على المنظمة في المدى البعيد",
+"تقديم تقارير ومعلومات",
+"مراقبة أداء الفرق والوحدات التابعة",
+"التواصل الداخلي"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 11/37 (لقطة 30)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q446cf448",
+"unit": 1,
+"label": "س 10",
+"stem": "أي مما يلي من مهام الإدارة التنفيذية؟",
+"opts": [
+"حل المشكلات المستجدة واتخاذ القرارات اليومية التي تتطلب إجراءات فورية",
+"اتخاذ القرارات الاستراتيجية الهامة التي تؤثر على المنظمة في المدى البعيد",
+"تخطيط وتنظيم العمل في الأقسام والوحدات التابعة لهم",
+"توجيه وإشراف الإدارات الفرعية والمدراء العاملين"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 12/37 (لقطة 31)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5c89dd7c",
+"unit": 1,
+"label": "س 11",
+"stem": "ليس من مهام الإدارة التنفيذية:",
+"opts": [
+"وضع الرؤية والأهداف",
+"مراقبة أداء الفرق والموظفين",
+"التواصل الداخلي",
+"حل المشكلات واتخاذ القرارات اليومية"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 12/37 (لقطة 31)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q29b849b4",
+"unit": 1,
+"label": "س 12",
+"stem": "التخطيط هو عملية:",
+"opts": [
+"تحديد الأهداف وتحديد الإجراءات والاستراتيجيات التي يجب اتباعها لتحقيق تلك الأهداف",
+"مراقبة أداء الموظفين وتقييمهم فقط",
+"تنفيذ الأعمال دون تحديد أهداف",
+"توزيع المهام على الموظفين فقط"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 14/37 (لقطة 32)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q11a5a6a5",
+"unit": 1,
+"label": "س 13",
+"stem": "ما هي الخطوة الأولى من خطوات التخطيط؟",
+"opts": [
+"تحديد الأهداف والمهام المطلوبة",
+"إنشاء الخطة",
+"تنفيذ الخطة",
+"التقييم"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 15/37 (لقطة 33)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q86dc3557",
+"unit": 1,
+"label": "س 14",
+"stem": "عدد خطوات التخطيط:",
+"opts": [
+"6 خطوات",
+"3 خطوات",
+"4 خطوات",
+"7 خطوات"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 15/37 (لقطة 33)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "qe9c9cef1",
+"unit": 1,
+"label": "س 15",
+"stem": "ليس من خطوات التخطيط:",
+"opts": [
+"التنبؤ والاستعداد",
+"تحديد الموارد",
+"إنشاء الخطة",
+"التقييم"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 15/37 (لقطة 33)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "qca150aea",
+"unit": 1,
+"label": "س 16",
+"stem": "من أهمية التخطيط:",
+"opts": [
+"تركيز الانتباه على الأهداف والنتائج",
+"التنبؤ والاستعداد",
+"تعزيز التنسيق والتعاون",
+"كل الاجابات صحيحة"
+],
+"ans": 3,
+"show": "كل الاجابات صحيحة: تركيز الانتباه على الأهداف والنتائج · التنبؤ والاستعداد · تعزيز التنسيق والتعاون",
+"src": "م1 · شريحة 16/37 (لقطة 34)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q7c099065",
+"unit": 1,
+"label": "س 17",
+"stem": "ليس من أهمية التخطيط:",
+"opts": [
+"مقاومة التغيير",
+"توجيه القرارات",
+"تنظيم الموارد",
+"تقليل المخاطر والأخطاء"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 16/37 (لقطة 34)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q9d75dcf8",
+"unit": 1,
+"label": "س 18",
+"stem": "التخطيط الذي يركز على تحديد الأهداف وتحليل الوضع الحالي ووضع خطة محكمة لتحقيق الأهداف على المدى القصير هو:",
+"opts": [
+"التخطيط العملي",
+"التخطيط الاستراتيجي",
+"التخطيط التكتيكي",
+"التخطيط للطوارئ"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 17/37 (لقطة 35)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qac83ea5e",
+"unit": 1,
+"label": "س 19",
+"stem": "التخطيط الذي يركز على تنفيذ الخطط الاستراتيجية العامة المحددة للمنظمة على المدى المتوسط هو:",
+"opts": [
+"التخطيط التكتيكي",
+"التخطيط الاستراتيجي",
+"التخطيط العملي",
+"التخطيط للطوارئ"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 17/37 (لقطة 35)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qffe8be9b",
+"unit": 1,
+"label": "س 20",
+"stem": "التخطيط الذي يتعامل مع حالات الطوارئ والكوارث المحتملة هو:",
+"opts": [
+"التخطيط للطوارئ",
+"التخطيط الاستراتيجي",
+"التخطيط التكتيكي",
+"التخطيط العملي"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 17/37 (لقطة 35)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qf262ffbb",
+"unit": 1,
+"label": "س 21",
+"stem": "ليس من أنواع التخطيط:",
+"opts": [
+"التخطيط اليومي",
+"التخطيط العملي",
+"التخطيط التكتيكي",
+"التخطيط للطوارئ"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 17/37 (لقطة 35)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q2e3bd48b",
+"unit": 1,
+"label": "س 22",
+"stem": "أي مما يلي من خصائص التخطيط الفعال؟",
+"opts": [
+"وضوح الأهداف",
+"التعقيد",
+"الجمود وعدم المرونة",
+"غياب المتابعة والتقويم"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 18/37 (لقطة 37)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q02ac11cf",
+"unit": 1,
+"label": "س 23",
+"stem": "ليس من خصائص التخطيط الفعال:",
+"opts": [
+"نقص المعلومات الدقيقة",
+"البساطة",
+"الواقعية",
+"المرونة"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 18/37 (لقطة 37)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "qd5d7ebf4",
+"unit": 1,
+"label": "س 24",
+"stem": "في خطوات التخطيط العملي، تأتي خطوة جمع المعلومات بعد:",
+"opts": [
+"تحديد الأهداف",
+"وضع خطة",
+"رصد التقدم",
+"تنفيذ الخطة"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 23/37 (لقطة 38)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q03b6daf4",
+"unit": 1,
+"label": "س 25",
+"stem": "عدد خطوات التخطيط العملي:",
+"opts": [
+"7 خطوات",
+"5 خطوات",
+"6 خطوات",
+"8 خطوات"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 23/37 (لقطة 38)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q610df1bb",
+"unit": 1,
+"label": "س 26",
+"stem": "الاستراتيجية مصطلح:",
+"opts": [
+"عسكري بالأساس",
+"طبي",
+"قانوني",
+"محاسبي"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 28/37 (لقطة 39)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q275028b7",
+"unit": 1,
+"label": "س 27",
+"stem": "تهتم الاستراتيجية بشكل عام بـ:",
+"opts": [
+"السنوات الثلاث إلى الخمس القادمة من عمر الشركة",
+"السنة المالية الحالية فقط",
+"الشهر القادم فقط",
+"السنتين الماضيتين"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 28/37 (لقطة 39)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q11fcb55e",
+"unit": 1,
+"label": "س 28",
+"stem": "الاستراتيجية هي:",
+"opts": [
+"مجموعة السياسات والأساليب والخطط والمناهج المتبعة لتحقيق الأهداف المسطرة في أقل وقت ممكن وبأقل جهد مبذول",
+"تنفيذ الأعمال اليومية فقط",
+"خطط تحدد بعد تحقيق الهدف",
+"مراقبة أداء الموظفين فقط"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 28/37 (لقطة 39)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "qa953bf12",
+"unit": 1,
+"label": "س 29",
+"stem": "من معوقات التخطيط الفعال:",
+"opts": [
+"مقاومة التغيير",
+"وضوح الأهداف",
+"المشاركة في إعداد الخطة",
+"المتابعة والتقويم"
+],
+"ans": 0,
+"show": "",
+"src": "م1 · شريحة 19/37 (لقطة 40)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q2ecee553",
+"unit": 2,
+"label": "س 30",
+"stem": "ظهرت نظم تخطيط موارد المؤسسة ERP لأول مرة في:",
+"opts": [
+"عام 1990",
+"عام 1960",
+"عام 1970",
+"عام 1980"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 10/36 (لقطة 1)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5acdaaa2",
+"unit": 2,
+"label": "س 31",
+"stem": "ظهور نظم تخطيط موارد المؤسسة عبر السحابة (Cloud ERP) مع انتشار الإنترنت يسمى:",
+"opts": [
+"Extended ERP",
+"MRP II",
+"MRP",
+"ERP processes"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 10/36 (لقطة 1)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q29edf71d",
+"unit": 2,
+"label": "س 32",
+"stem": "الترتيب الزمني الصحيح لتطور نظم تخطيط الموارد هو:",
+"opts": [
+"حزمة مراقبة المخزون ثم MRP ثم MRP II ثم ERP ثم Extended ERP",
+"MRP ثم حزمة مراقبة المخزون ثم ERP ثم MRP II ثم Extended ERP",
+"MRP II ثم MRP ثم ERP ثم Extended ERP ثم حزمة مراقبة المخزون",
+"ERP ثم MRP ثم MRP II ثم حزمة مراقبة المخزون ثم Extended ERP"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 10/36 (لقطة 1)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q55cb95ff",
+"unit": 2,
+"label": "س 33",
+"stem": "تكامل البيانات يعني:",
+"opts": [
+"بيانات مخزنة ومحفوظة في مكان واحد",
+"إمكانية التواصل بالشبكة الموصلة بالحواسيب",
+"سهولة مشاركة المعلومات بين مختلف الأقسام",
+"وجود مرجع واحد لتسمية البيانات في مختلف الأقسام"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 15/36 (لقطة 2)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5cac464d",
+"unit": 2,
+"label": "س 34",
+"stem": "إمكانية التواصل بالشبكة الموصلة بالحواسيب تمثل تكامل:",
+"opts": [
+"الأجهزة والبرامج",
+"البيانات",
+"المعلومات",
+"مرجع التسميات"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 15/36 (لقطة 2)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q62007cb1",
+"unit": 2,
+"label": "س 35",
+"stem": "سهولة مشاركة المعلومات بين مختلف الأقسام تمثل تكامل:",
+"opts": [
+"المعلومات",
+"البيانات",
+"الأجهزة والبرامج",
+"مرجع التسميات"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 15/36 (لقطة 2)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q9ee0204d",
+"unit": 2,
+"label": "س 36",
+"stem": "ليس من أبعاد التكامل في نظم ERP:",
+"opts": [
+"تكامل الموظفين",
+"تكامل البيانات",
+"تكامل المعلومات",
+"تكامل مرجع التسميات"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 15/36 (لقطة 2)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qc3bf7d0f",
+"unit": 2,
+"label": "س 37",
+"stem": "من الدوافع التشغيلية لتطبيق نظم تخطيط موارد المؤسسة:",
+"opts": [
+"تخفيض تكاليف الاحتفاظ بالمخزون",
+"زيادة النفقات التشغيلية",
+"زيادة التأخير وأخطاء تنفيذ أوامر العمل",
+"تعقيد التواصل بين العاملين بالمؤسسة"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 16/36 (لقطة 3)",
+"mark": "star",
+"opt": false,
+"note": "الدوافع التشغيلية (6): تحسين كفاءة العمليات · تخفيض النفقات التشغيلية · تخفيض تكاليف الاحتفاظ بالمخزون · تحسين التواصل بين مختلف العاملين بالمؤسسة · التخلص من التأخير وأخطاء تنفيذ أوامر العمل · تمكين المؤسسة من التوسع وتحقيق نمو النشاط"
+},
+{
+"id": "qcabf52b4",
+"unit": 2,
+"label": "س 38",
+"stem": "من الدوافع الفنية لتطبيق نظم تخطيط موارد المؤسسة:",
+"opts": [
+"التخلص من الإدخال المتكرر للبيانات",
+"زيادة أخطاء البيانات",
+"رفع تكاليف صيانة النظم",
+"إبقاء النظم المتقادمة داخل الشركة"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 16/36 (لقطة 3)",
+"mark": "star",
+"opt": false,
+"note": "الدوافع الفنية (6): إحداث تكامل بين تطبيقات الوظائف المختلفة · التخلص من الإدخال المتكرر للبيانات · تخفيض أخطاء البيانات · تخفيض تكاليف صيانة النظم · إحلال نظام متكامل محل النظم المتقادمة · حل مشكل تعطل بعض الحواسيب"
+},
+{
+"id": "qe995709b",
+"unit": 2,
+"label": "س 39",
+"stem": "من الدوافع التشغيلية لتطبيق نظم تخطيط موارد المؤسسة:",
+"opts": [
+"تحسين كفاءة العمليات",
+"تخفيض النفقات التشغيلية",
+"تحسين التواصل بين مختلف العاملين بالمؤسسة",
+"كل الاجابات صحيحة"
+],
+"ans": 3,
+"show": "كل الاجابات صحيحة: تحسين كفاءة العمليات · تخفيض النفقات التشغيلية · تحسين التواصل بين مختلف العاملين بالمؤسسة",
+"src": "م2 · شريحة 16/36 (لقطة 3)",
+"mark": "star",
+"opt": false,
+"note": "الدوافع التشغيلية (6): تحسين كفاءة العمليات · تخفيض النفقات التشغيلية · تخفيض تكاليف الاحتفاظ بالمخزون · تحسين التواصل بين مختلف العاملين بالمؤسسة · التخلص من التأخير وأخطاء تنفيذ أوامر العمل · تمكين المؤسسة من التوسع وتحقيق نمو النشاط"
+},
+{
+"id": "q397e0451",
+"unit": 2,
+"label": "س 40",
+"stem": "تنقسم دوافع تطبيق نظم ERP إلى:",
+"opts": [
+"دوافع تشغيلية ودوافع فنية",
+"دوافع مالية ودوافع إدارية",
+"دوافع داخلية ودوافع خارجية",
+"دوافع قصيرة المدى ودوافع طويلة المدى"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 16/36 (لقطة 3)",
+"mark": "star",
+"opt": false,
+"note": "الدوافع التشغيلية (6): تحسين كفاءة العمليات · تخفيض النفقات التشغيلية · تخفيض تكاليف الاحتفاظ بالمخزون · تحسين التواصل بين مختلف العاملين بالمؤسسة · التخلص من التأخير وأخطاء تنفيذ أوامر العمل · تمكين المؤسسة من التوسع وتحقيق نمو النشاط ┃ الدوافع الفنية (6): إحداث تكامل بين تطبيقات الوظائف المختلفة · التخلص من الإدخال المتكرر للبيانات · تخفيض أخطاء البيانات · تخفيض تكاليف صيانة النظم · إحلال نظام متكامل محل النظم المتقادمة · حل مشكل تعطل بعض الحواسيب"
+},
+{
+"id": "qa83cf38a",
+"unit": 2,
+"label": "س 41",
+"stem": "من مزايا نظم تخطيط موارد المؤسسة:",
+"opts": [
+"زيادة الإنتاج",
+"تحسين مستوى المرونة",
+"تبسيط وتسهيل التقنية",
+"كل الاجابات صحيحة"
+],
+"ans": 3,
+"show": "كل الاجابات صحيحة: زيادة الإنتاج · تحسين مستوى المرونة · تبسيط وتسهيل التقنية",
+"src": "م2 · شريحة 17/36 (لقطة 4)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qad31d87a",
+"unit": 2,
+"label": "س 42",
+"stem": "ليس من مزايا نظم تخطيط المؤسسة:",
+"opts": [
+"زيادة المخاطر",
+"زيادة الإنتاج",
+"رؤية أعمق",
+"تحسين مستوى المرونة"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 17/36 (لقطة 4)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5ca12350",
+"unit": 2,
+"label": "س 43",
+"stem": "من أهمية نظم تخطيط موارد المؤسسة:",
+"opts": [
+"تحسين التفاعل مع العملاء",
+"تقليل دقة المعلومات المالية",
+"إبطاء العمليات",
+"الاعتماد على الأوراق وبرامج الإكسل"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 23/36 (لقطة 5)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q6fe8b152",
+"unit": 2,
+"label": "س 44",
+"stem": "يساهم نظام ERP في دقة المعلومات المالية ومعلومات سير العمل من خلال:",
+"opts": [
+"تقليل الأخطاء المحتملة مقارنة بالأدوات البسيطة مثل الأوراق وبرامج الإكسل",
+"الاعتماد على الأوراق وبرامج الإكسل",
+"زيادة الإدخال اليدوي للبيانات",
+"تقليل سرعة العمليات"
+],
+"ans": 0,
+"show": "",
+"src": "م2 · شريحة 23/36 (لقطة 5)",
+"mark": "line",
+"opt": false,
+"note": ""
+},
+{
+"id": "q3a13ce17",
+"unit": 3,
+"label": "س 45",
+"stem": "المشكلة في النظام العام لتخطيط موارد المؤسسة أنه:",
+"opts": [
+"لا يمكن تكييفه لجميع حالات العمل الخاصة للمؤسسة",
+"يقدم من الناشرين الصغار فقط",
+"لا يشمل الوظائف العامة كالمشتريات والمبيعات",
+"لا يسمح بتوحيد العمليات"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 6/34 (لقطة 6)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q763c8bdc",
+"unit": 3,
+"label": "س 46",
+"stem": "من حلول مشكلة النظام العام تنفيذ تطورات محددة، وتتميز هذه التطورات بأنها:",
+"opts": [
+"مكلفة ومحفوفة بالمخاطر من الناحية الفنية",
+"رخيصة وآمنة فنياً",
+"تبسط صيانة النظام",
+"تستخدم لكل احتياجات العمل"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 6/34 (لقطة 6)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qb67d7519",
+"unit": 3,
+"label": "س 47",
+"stem": "الحل الثاني لمشكلة النظام العام هو:",
+"opts": [
+"مراجعة قواعد الإدارة المحددة لتكييفها مع نظام ERP المستعمل",
+"تنفيذ تطورات محددة",
+"الاستغناء عن النظام",
+"إلغاء قواعد الإدارة"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 6/34 (لقطة 6)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qf364ed5c",
+"unit": 3,
+"label": "س 48",
+"stem": "يسمح نظام ERP العام بـ:",
+"opts": [
+"تطبيع وتوحيد العمليات",
+"إضفاء الابتكار على مستوى العمليات",
+"تخصيص واجهات وعمليات النظام وتكييفها",
+"تنفيذ النظام من قبل الناشرين الصغار فقط"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 7/34 (لقطة 7)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q98b50b14",
+"unit": 3,
+"label": "س 49",
+"stem": "نظام ERP الخاص:",
+"opts": [
+"يسمح بإضفاء الابتكار على مستوى العمليات",
+"يسمح بتطبيع وتوحيد العمليات",
+"مقدم من كبار الناشرين",
+"تحتاج المنشأة معه إلى التكيف مع عملياته"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 7/34 (لقطة 7)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5cf7fe3d",
+"unit": 3,
+"label": "س 50",
+"stem": "يقدم نظام ERP العام:",
+"opts": [
+"كبار الناشرين",
+"الناشرون الصغار",
+"المنشأة نفسها فقط",
+"كل الاجابات خاطئة"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 7/34 (لقطة 7)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q7d7f7772",
+"unit": 3,
+"label": "س 51",
+"stem": "تنقسم نظم تخطيط موارد المؤسسة (ERP) من حيث التخصيص والتكيّف مع المنشأة إلى نوعين هما:",
+"opts": [
+"النظام العام والنظام الخاص",
+"النظام المحلي والنظام الدولي",
+"النظام المركزي والنظام اللامركزي",
+"النظام اليدوي والنظام الآلي"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 7/34 (لقطة 7)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qf169f883",
+"unit": 3,
+"label": "س 52",
+"stem": "من مزايا ERP المملوك:",
+"opts": [
+"المساعدة والدعم",
+"التبعية للمحرر",
+"صعوبة التطبيق",
+"الكلفة"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 9/34 (لقطة 8)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q6aabee20",
+"unit": 3,
+"label": "س 53",
+"stem": "من عيوب ERP المملوك:",
+"opts": [
+"التبعية للمحرر",
+"المصداقية",
+"الاستدامة",
+"التوحيد القياسي"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 9/34 (لقطة 8)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q884881e6",
+"unit": 3,
+"label": "س 54",
+"stem": "من مزايا ERP مفتوحة المصدر:",
+"opts": [
+"الاستقلالية",
+"المساعدة والدعم غير متوفرة",
+"التبعية للمحرر",
+"صعوبة التطبيق"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 11/34 (لقطة 9)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q6d41dd77",
+"unit": 3,
+"label": "س 55",
+"stem": "تنفيذ ERP مفتوحة المصدر يكون بتكلفة:",
+"opts": [
+"أقل (بدون ترخيص)",
+"أعلى بسبب الترخيص",
+"مساوية لـ ERP المملوك",
+"كل الاجابات خاطئة"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 11/34 (لقطة 9)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q445389ca",
+"unit": 3,
+"label": "س 56",
+"stem": "من عيوب ERP مفتوحة المصدر:",
+"opts": [
+"المساعدة والدعم غير متوفرة",
+"الليونة والمرونة",
+"الاستقلالية",
+"النوعية"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 11/34 (لقطة 9)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qdff482ca",
+"unit": 3,
+"label": "س 57",
+"stem": "تنقسم تكاليف تطبيق نظم ERP إلى:",
+"opts": [
+"تكاليف مباشرة وتكاليف غير مباشرة",
+"تكاليف ثابتة وتكاليف متغيرة",
+"تكاليف تشغيلية وتكاليف تسويقية",
+"تكاليف مالية وتكاليف بشرية"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 19/34 (لقطة 10)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q71545ba9",
+"unit": 3,
+"label": "س 58",
+"stem": "تساهم الرخصة في التكاليف المباشرة لنظم ERP بنسبة:",
+"opts": [
+"15% فقط",
+"50%",
+"30%",
+"75%"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 19/34 (لقطة 10)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q7c59c382",
+"unit": 3,
+"label": "س 59",
+"stem": "من التكاليف المباشرة لنظم تخطيط الموارد:",
+"opts": [
+"الدمج والاختبار",
+"مكاتب الدراسة",
+"التوظيف",
+"عدم وجود نتائج"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 19/34 (لقطة 10)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q0ab008a1",
+"unit": 3,
+"label": "س 60",
+"stem": "ليس من التكاليف المباشرة لنظم ERP:",
+"opts": [
+"مكاتب الدراسة",
+"الرخصة",
+"الدمج والاختبار",
+"تحويل البيانات"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 19/34 (لقطة 10)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q00bb83e2",
+"unit": 3,
+"label": "س 61",
+"stem": "من التكاليف غير المباشرة لنظم تخطيط الموارد:",
+"opts": [
+"توظيف المهارات الفنية الداخلية لتنفيذ حزمة البرامج",
+"الرخصة",
+"التدريب",
+"تحويل البيانات"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 20/34 (لقطة 12)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qd31139a4",
+"unit": 3,
+"label": "س 62",
+"stem": "تساعد مكاتب الدراسة في:",
+"opts": [
+"اتخاذ القرار",
+"تدريب الموظفين",
+"تحويل البيانات",
+"دمج الأنظمة واختبارها"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 20/34 (لقطة 12)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q59262722",
+"unit": 3,
+"label": "س 63",
+"stem": "ليس من التكاليف غير المباشرة لنظم ERP:",
+"opts": [
+"الرخصة",
+"مكاتب الدراسة",
+"التوظيف",
+"عدم وجود نتائج"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · شريحة 20/34 (لقطة 12)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qf50fe238",
+"unit": 3,
+"label": "س 64",
+"stem": "تنقسم نظم ERP حسب المصدر إلى نوعين هما:",
+"opts": [
+"ERP مملوكة وERP مفتوحة المصدر",
+"ERP عامة وERP خاصة",
+"ERP محلية وERP أجنبية",
+"ERP قديمة وERP حديثة"
+],
+"ans": 0,
+"show": "",
+"src": "م3 · تصنيف",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q4f5a01ef",
+"unit": 4,
+"label": "س 65",
+"stem": "من الوظائف الرئيسية لنظام ERP:",
+"opts": [
+"إدارة الإنتاج",
+"المحاسبة والإدارة المالية",
+"إدارة الموارد البشرية",
+"كل الاجابات صحيحة"
+],
+"ans": 3,
+"show": "كل الاجابات صحيحة: إدارة الإنتاج · المحاسبة والإدارة المالية · إدارة الموارد البشرية",
+"src": "م4 · شريحة 6/34 (لقطة 13)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5511ef9e",
+"unit": 4,
+"label": "س 66",
+"stem": "تشمل إدارة سلسلة الإمدادات:",
+"opts": [
+"العرض والمخزون والمشتريات والمستودعات",
+"العرض والمبيعات والتسويق فقط",
+"المحاسبة والإدارة المالية",
+"إدارة الموظفين ومراقبة التدريب"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 6/34 (لقطة 13)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qf3cc625e",
+"unit": 4,
+"label": "س 67",
+"stem": "ليس من الوظائف الرئيسية لنظام ERP:",
+"opts": [
+"إدارة الحراسة والأمن",
+"إدارة الإنتاج",
+"الإدارة التجارية",
+"المحاسبة والإدارة المالية"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 6/34 (لقطة 13)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qa59fb96e",
+"unit": 4,
+"label": "س 68",
+"stem": "الوحدة الرئيسية CRM تعني:",
+"opts": [
+"إدارة علاقات العملاء",
+"إدارة الموارد البشرية",
+"إدارة الموردين",
+"إدارة الموارد المالية"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 8/34 (لقطة 14)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q84f3f25f",
+"unit": 4,
+"label": "س 69",
+"stem": "الوحدة MRP في نظام ERP تعني:",
+"opts": [
+"تخطيط موارد التصنيع",
+"إدارة الموارد المالية",
+"إدارة علاقات العملاء",
+"إدارة الموارد البشرية"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 8/34 (لقطة 14)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q3004a262",
+"unit": 4,
+"label": "س 70",
+"stem": "ليس من الوحدات الرئيسية لنظام ERP:",
+"opts": [
+"ERM",
+"MRP",
+"HRM",
+"CRM"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 8/34 (لقطة 14)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q3aa4d29d",
+"unit": 4,
+"label": "س 71",
+"stem": "البيانات الأساسية في نظام ERP هي:",
+"opts": [
+"البيانات المشتركة لجميع وظائف المنشأة",
+"بيانات خاصة بقسم المحاسبة فقط",
+"بيانات العملاء فقط",
+"بيانات مؤقتة لا تحفظ"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 9/34 (لقطة 15)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q7b59d043",
+"unit": 4,
+"label": "س 72",
+"stem": "تسمح قاعدة البيانات المشتركة بـ:",
+"opts": [
+"تجنب الإدخال والتعديل المزدوج للبيانات",
+"تكرار إدخال البيانات في كل قسم",
+"إخفاء المعلومات عن أصحاب المصلحة",
+"تأخير مشاركة المعلومات"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 9/34 (لقطة 15)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qb5ee1ead",
+"unit": 4,
+"label": "س 73",
+"stem": "من العمليات التي يسمح ERP بأتمتتها في إدارة المشتريات والتموين:",
+"opts": [
+"مراقبة فواتير الموردين",
+"إدارة علاقات العملاء",
+"عروض البيع للعملاء",
+"استقطاب الموظفين"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 14/34 (لقطة 16)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5dbe4cdb",
+"unit": 4,
+"label": "س 74",
+"stem": "يحتسب نظام ERP عروض الشراء بناء على:",
+"opts": [
+"طلبات العملاء واحتياجات تجديد المخزون",
+"رواتب الموظفين",
+"أسعار المنافسين فقط",
+"ميزانية الإعلانات"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 14/34 (لقطة 16)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q11ec12d3",
+"unit": 4,
+"label": "س 75",
+"stem": "يمر الطلب في الإدارة التجارية بعدة مراحل هي:",
+"opts": [
+"فرصة عمل (CRM) ثم التسعير ثم الطلب ثم الفاتورة",
+"الفاتورة ثم الطلب ثم التسعير ثم فرصة عمل",
+"التسعير ثم فرصة عمل ثم الفاتورة ثم الطلب",
+"الطلب ثم فرصة عمل ثم الفاتورة ثم التسعير"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 16/34 (لقطة 17)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qa1705051",
+"unit": 4,
+"label": "س 76",
+"stem": "المرحلة التي تأتي بعد التسعير في الإدارة التجارية هي:",
+"opts": [
+"الطلب",
+"فرصة عمل",
+"الفاتورة",
+"كل الاجابات خاطئة"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 16/34 (لقطة 17)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q3d100f6b",
+"unit": 4,
+"label": "س 77",
+"stem": "الأعمال التجارية للمستهلك B2C تحدد:",
+"opts": [
+"جميع البنى التقنية وبرامج الكمبيوتر التي تسمح للشركات بالاتصال مباشرة بالأفراد",
+"جميع أنشطة الشركة التي تستهدف عملاء الأعمال",
+"تبادل البيانات بين الأقسام الداخلية",
+"الاتصال بين الموردين فقط"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 25/34 (لقطة 18)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q458167ce",
+"unit": 4,
+"label": "س 78",
+"stem": "الأعمال التجارية B2B هي:",
+"opts": [
+"جميع أنشطة الشركة التي تستهدف عملاء الأعمال",
+"البنى التقنية التي تسمح للشركات بالاتصال مباشرة بالأفراد",
+"نظام لإدارة الموارد البشرية",
+"تبادل المعلومات بين أقسام الشركة فقط"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · شريحة 25/34 (لقطة 18)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q65f0adc1",
+"unit": 4,
+"label": "س 79",
+"stem": "تنقسم وحدات نظم تخطيط موارد المؤسسة إلى نوعين هما:",
+"opts": [
+"وحدات أفقية ووحدات رأسية (قطاعية)",
+"وحدات محلية ووحدات دولية",
+"وحدات مركزية ووحدات لا مركزية",
+"وحدات مالية ووحدات إدارية"
+],
+"ans": 0,
+"show": "",
+"src": "م4 · تصنيف",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "qd76a11e5",
+"unit": 5,
+"label": "س 80",
+"stem": "يسمح التحليل الاستراتيجي بـ:",
+"opts": [
+"فهم المخاطر والفرص",
+"تعداد نقاط القوة والضعف",
+"تحديد أهداف تحسين الأداء فيما يتعلق بتنفيذ نظام ERP",
+"كل الاجابات صحيحة"
+],
+"ans": 3,
+"show": "كل الاجابات صحيحة: فهم المخاطر والفرص · تعداد نقاط القوة والضعف · تحديد أهداف تحسين الأداء فيما يتعلق بتنفيذ نظام ERP",
+"src": "م5 · شريحة 17/54 (لقطة 20)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qc54f78cf",
+"unit": 5,
+"label": "س 81",
+"stem": "يحدد نطاق المشروع:",
+"opts": [
+"وظائف الشركة المعنية بتنفيذ نظام ERP ومستوى وأقسام الشركة التي ستتأثر بالنظام الجديد",
+"ميزانية الشركة السنوية فقط",
+"عدد الموظفين الجدد فقط",
+"اسم المورد فقط"
+],
+"ans": 0,
+"show": "",
+"src": "م5 · شريحة 25/54 (لقطة 21)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q074e2a4a",
+"unit": 5,
+"label": "س 82",
+"stem": "يسمح تحديد نطاق المشروع بـ:",
+"opts": [
+"بناء فريق المشروع وتأطير احتياجات المستخدمين وتحديد الميزانية المتوقعة",
+"إلغاء الحاجة إلى فريق المشروع",
+"زيادة تنوع الاحتياجات",
+"تأجيل تحديد الميزانية"
+],
+"ans": 0,
+"show": "",
+"src": "م5 · شريحة 25/54 (لقطة 21)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q4057c6e8",
+"unit": 5,
+"label": "س 83",
+"stem": "من القواعد الهامة التي يجب أن تحددها استراتيجية المشروع:",
+"opts": [
+"الأدوار والمهام (الشركة، الناشر، المستشارون)",
+"الحماية",
+"الميزانية",
+"كل الاجابات صحيحة"
+],
+"ans": 3,
+"show": "كل الاجابات صحيحة: الأدوار والمهام (الشركة، الناشر، المستشارون) · الحماية · الميزانية",
+"src": "م5 · شريحة 26/54 (لقطة 22)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5b3f7f35",
+"unit": 5,
+"label": "س 84",
+"stem": "تحدد استراتيجية المشروع:",
+"opts": [
+"المحاور التجريبية ومحاور الإدارة",
+"الراعي والمستشارين",
+"الهيكل التنظيمي للشركة",
+"المحاور التسويقية"
+],
+"ans": 0,
+"show": "",
+"src": "م5 · شريحة 26/54 (لقطة 22)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qf660de7e",
+"unit": 5,
+"label": "س 85",
+"stem": "الشخص الذي يوضح أهمية مشروع تخطيط موارد المؤسسة ومستوى التزام الشركة، وهو زعيم العمل الجماعي هو:",
+"opts": [
+"الراعي",
+"فريق المشروع",
+"اللجنة التوجيهية",
+"المستشار الخارجي"
+],
+"ans": 0,
+"show": "",
+"src": "م5 · شريحة 27/54 (لقطة 23)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q06f73401",
+"unit": 5,
+"label": "س 86",
+"stem": "الهيئة التمثيلية لأصحاب النظام والتنظيم وإدارة المشروع هي:",
+"opts": [
+"اللجنة التوجيهية",
+"الراعي",
+"فريق المشروع",
+"مكتب الدراسة"
+],
+"ans": 0,
+"show": "",
+"src": "م5 · شريحة 27/54 (لقطة 23)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q24cb5e21",
+"unit": 5,
+"label": "س 87",
+"stem": "من مهام اللجنة التوجيهية:",
+"opts": [
+"اتخاذ القرارات الاستراتيجية والتنظيمية والمالية والوظيفية المتعلقة بنظام المعلومات",
+"تنفيذ الأعمال اليومية للمشروع",
+"توضيح مستوى التزام الشركة فقط",
+"إدخال البيانات في النظام"
+],
+"ans": 0,
+"show": "",
+"src": "م5 · شريحة 27/54 (لقطة 23)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q62dc068d",
+"unit": 5,
+"label": "س 88",
+"stem": "السؤال الذي تقرره اللجنة التوجيهية هو:",
+"opts": [
+"ماذا ينفذ؟",
+"من ينفذ؟",
+"متى يتم التنفيذ؟",
+"كم تبلغ تكلفة التنفيذ؟"
+],
+"ans": 0,
+"show": "",
+"src": "م5 · شريحة 27/54 (لقطة 23)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qae579f75",
+"unit": 5,
+"label": "س 89",
+"stem": "عند دمج نظام ERP مع تطبيقات أخرى، من المهم اختبار:",
+"opts": [
+"قدرة الاتصال الخاصة بالنظام المنشأ مع تطبيقات الطرف الثالث",
+"سرعة الطابعات",
+"عدد المستخدمين فقط",
+"تصميم الواجهة"
+],
+"ans": 0,
+"show": "",
+"src": "م5 · شريحة 40/54 (لقطة 25)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "q80e20789",
+"unit": 5,
+"label": "س 90",
+"stem": "تتحقق اختبارات الدمج مع الأنظمة الأخرى من:",
+"opts": [
+"جودة البيانات المتبادلة",
+"عدد التراخيص",
+"رضا العملاء فقط",
+"ميزانية المشروع"
+],
+"ans": 0,
+"show": "",
+"src": "م5 · شريحة 40/54 (لقطة 25)",
+"mark": "star",
+"opt": false,
+"note": ""
+},
+{
+"id": "qdb0be1e3",
+"unit": 6,
+"label": "نشاط 1",
+"stem": "الوحدات الرئيسية لنظام تخطيط موارد المؤسسة هي:",
+"opts": [
+"3 وحدات",
+"4 وحدات",
+"5 وحدات",
+"6 وحدات"
+],
+"ans": 2,
+"show": "",
+"src": "نشاط · لقطة 41",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q61179e3d",
+"unit": 6,
+"label": "نشاط 2",
+"stem": "نظام تخطيط موارد المؤسسة Odoo له:",
+"opts": [
+"إصدارين",
+"3 إصدارات",
+"4 إصدارات",
+"5 إصدارات"
+],
+"ans": 1,
+"show": "",
+"src": "نشاط · لقطة 42",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q0bd524ba",
+"unit": 6,
+"label": "نشاط 3",
+"stem": "وضع الرؤية والأهداف يعتبر من مهام:",
+"opts": [
+"الإدارة الوسطى",
+"الإدارة العليا",
+"الإدارة التنفيذية"
+],
+"ans": 1,
+"show": "",
+"src": "نشاط · لقطة 43",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "qa70d0b1f",
+"unit": 6,
+"label": "نشاط 4",
+"stem": "أنواع الوحدات في نظم تخطيط موارد المؤسسة تنقسم إلى:",
+"opts": [
+"نوعين",
+"3 أنواع",
+"4 أنواع",
+"5 أنواع"
+],
+"ans": 0,
+"show": "",
+"src": "نشاط · لقطة 44",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q61f3ab21",
+"unit": 6,
+"label": "نشاط 5",
+"stem": "نظم تخطيط موارد المؤسسة تنقسم إلى:",
+"opts": [
+"نوعين",
+"3 أنواع",
+"4 أنواع",
+"5 أنواع"
+],
+"ans": 1,
+"show": "",
+"src": "نشاط · لقطة 45",
+"mark": "",
+"opt": false,
+"note": "الجواب 3 حسب دائرة الدكتورة. السؤال ما يحدد المعيار: تقسيم ERP حسب النشر ثلاثة (داخل الموقع، سحابي، هجين)، وحسب حجم المؤسسة ثلاثة مستويات، وحسب التخصيص أو المصدر نوعين."
+},
+{
+"id": "qaf9ef863",
+"unit": 6,
+"label": "نشاط 6",
+"stem": "إحدى الاقتراحات التالية ليست من خصائص العملية:",
+"opts": [
+"لها بداية ونهاية",
+"لديها مدخلات ومخرجات غير قابلة للقياس",
+"تستخدم منتجات أو خدمات",
+"يمكن إعادة استخدامه"
+],
+"ans": 1,
+"show": "",
+"src": "نشاط · لقطة 46",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q03cb248b",
+"unit": 6,
+"label": "نشاط 7",
+"stem": "يعتبر تطوير المشروع المرحلة ... من دورة حياة مشروع تنفيذ نظام تخطيط موارد المؤسسة:",
+"opts": [
+"الأولى",
+"الثانية",
+"الثالثة",
+"الرابعة"
+],
+"ans": 2,
+"show": "",
+"src": "نشاط · لقطة 47",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q6b83cf76",
+"unit": 6,
+"label": "نشاط 8",
+"stem": "نظم تخطيط موارد المؤسسة التي يتم نشرها من قبل شركات مختصة هي:",
+"opts": [
+"ERP مفتوحة المصدر",
+"ERP مملوكة",
+"ERP عام",
+"ERP خاص"
+],
+"ans": 1,
+"show": "",
+"src": "نشاط · لقطة 48",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "qd11d13be",
+"unit": 6,
+"label": "نشاط 9",
+"stem": "توجيه الفرق والموظفين في أداء مهامهم اليومية يعتبر من مهام:",
+"opts": [
+"الإدارة الوسطى",
+"الإدارة العليا",
+"الإدارة التنفيذية"
+],
+"ans": 2,
+"show": "",
+"src": "نشاط · لقطة 49",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q38ca85c4",
+"unit": 7,
+"label": "ميد 1",
+"stem": "يمكن تقسيم نظم ERP من حيث حجم المؤسسة إلى:",
+"opts": [
+"مستويين اثنين",
+"ثلاثة مستويات",
+"أربعة مستويات",
+"خمسة مستويات"
+],
+"ans": 1,
+"show": "",
+"src": "الميد · سؤال 1",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "qf51c1cfd",
+"unit": 7,
+"label": "ميد 2",
+"stem": "من بين التكاليف غير المباشرة لنظم تخطيط الموارد نجد:",
+"opts": [
+"تكاليف الدمج والاختبار",
+"تكاليف التدريب",
+"تكلفة الرخصة",
+"تكاليف مكاتب الدراسة"
+],
+"ans": 3,
+"show": "",
+"src": "الميد · سؤال 2",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q3912a345",
+"unit": 7,
+"label": "ميد 3",
+"stem": "من وظائف محرري نظم ERP:",
+"opts": [
+"دعم الشركة في التعرف على الأداة",
+"تطوير وصيانة حزمة البرامج",
+"كل الاجابات صحيحة",
+"تزويد المؤسسة بحزمة البرامج"
+],
+"ans": 2,
+"show": "",
+"src": "الميد · سؤال 3",
+"mark": "",
+"opt": false,
+"note": "ما لقيت شريحة هذا السؤال في اللقطات."
+},
+{
+"id": "q0ac52e5a",
+"unit": 7,
+"label": "ميد 4",
+"stem": "من الأطراف المتداخلة في أسواق ERP نجد متكاملي النظم، ومن بين مهامهم:",
+"opts": [
+"تزويد المؤسسة بحزمة البرامج",
+"ضمان التنفيذ الشامل للمشروع",
+"تطوير وصيانة البرامج",
+"مساعدة الشركة في اختيار نظام ERP المناسب"
+],
+"ans": 1,
+"show": "",
+"src": "الميد · سؤال 4",
+"mark": "",
+"opt": false,
+"note": "ما لقيت شريحة هذا السؤال في اللقطات."
+},
+{
+"id": "q0b0d43b4",
+"unit": 7,
+"label": "ميد 5",
+"stem": "تندرج تكلفة تدريب الموظفين في نظم تخطيط الموارد ضمن:",
+"opts": [
+"التكاليف غير المباشرة",
+"التكاليف العامة",
+"التكاليف الخاصة",
+"التكاليف المباشرة"
+],
+"ans": 3,
+"show": "",
+"src": "الميد · سؤال 5",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5b17d885",
+"unit": 7,
+"label": "ميد 7",
+"stem": "ما هو الوصف الذي يعبّر عن نظام ERP:",
+"opts": [
+"برنامج لوظيفة واحدة فقط ولا يتبادل البيانات",
+"أداة مخصصة للمراسلات فقط",
+"مجموعة برامج جاهزة وقابلة للتطويع وفقا لخصوصيات المنشأة",
+"نظام لا يقبل التهيئة وفق احتياجات المؤسسة"
+],
+"ans": 2,
+"show": "",
+"src": "الميد · سؤال 7",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "qa7556a22",
+"unit": 7,
+"label": "ميد 8",
+"stem": "من مزايا نظم تخطيط المؤسسة:",
+"opts": [
+"زيادة المخاطر",
+"تقليل الانتاج",
+"كل الاجابات خاطئة",
+"تسريع إعداد التقرير"
+],
+"ans": 3,
+"show": "",
+"src": "الميد · سؤال 8",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q09b64002",
+"unit": 7,
+"label": "ميد 9",
+"stem": "أي مما يلي يعد من أبعاد التكامل في نظم ERP:",
+"opts": [
+"وجود مراجع مختلفة لتسمية البيانات",
+"صعوبة مشاركة المعلومات بين الاقسام",
+"بيانات مخزنة ومحفوظة في مكان واحد",
+"ازدواجية البيانات"
+],
+"ans": 2,
+"show": "",
+"src": "الميد · سؤال 9",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q2befbec1",
+"unit": 7,
+"label": "ميد 10",
+"stem": "من خصائص التخطيط الفعال:",
+"opts": [
+"الواقعية",
+"كل الاجابات صحيحة",
+"المرونة",
+"البساطة"
+],
+"ans": 1,
+"show": "",
+"src": "الميد · سؤال 10",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "qdc52bdad",
+"unit": 7,
+"label": "ميد 11",
+"stem": "الوحدات التي تكون مشتركة بين جميع الشركات (كالمالية والموارد البشرية...) تسمى:",
+"opts": [
+"الوحدات الافقية",
+"الوحدات الراسية أو القطاعية",
+"الوحدات القطرية",
+"الوحدات المركزية"
+],
+"ans": 0,
+"show": "",
+"src": "الميد · سؤال 11",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q1f3a8b79",
+"unit": 7,
+"label": "ميد 12",
+"stem": "يكون مزود البرامج هو المسؤول بشكل عام عن الأمان والتحديثات والمعالجة في هذا النوع من طرق نشر ERP:",
+"opts": [
+"انظمة ERP المثبتة في الموقع",
+"انظمة ERP الهجينة",
+"انظمة ERP السحابية",
+"كل الاجابات خاطئة"
+],
+"ans": 2,
+"show": "",
+"src": "الميد · سؤال 12",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "qbb464c40",
+"unit": 7,
+"label": "ميد 13",
+"stem": "أبعاد التكامل في نظام ERP:",
+"opts": [
+"2 ابعاد",
+"4 ابعاد",
+"7 ابعاد",
+"3 ابعاد"
+],
+"ans": 1,
+"show": "",
+"src": "الميد · سؤال 13",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q0bc38da4",
+"unit": 7,
+"label": "ميد 14",
+"stem": "أيٌّ مما يلي يُعد من معوقات التخطيط الفعال؟",
+"opts": [
+"شعور الموظفين بالامان",
+"نقص المعلومات الدقيقة",
+"وضوح الأهداف",
+"كل الاجابات خاطئة"
+],
+"ans": 1,
+"show": "",
+"src": "الميد · سؤال 14",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "qe0df7439",
+"unit": 7,
+"label": "ميد 15",
+"stem": "التخطيط الذي يركز على الأهداف الرئيسية للمنظمة على المدى الطويل هو:",
+"opts": [
+"التخطيط اليومي",
+"التخطيط الاستراتيجي",
+"التخطيط التكتيكي",
+"التخطيط العملي"
+],
+"ans": 1,
+"show": "",
+"src": "الميد · سؤال 15",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "qe09be362",
+"unit": 7,
+"label": "ميد 16",
+"stem": "تبرز أهمية التخطيط في:",
+"opts": [
+"زيادة تكرار الأخطاء",
+"إلغاء الحاجة إلى الموارد",
+"كل الاجابات صحيحة",
+"توجيه القرارات"
+],
+"ans": 3,
+"show": "",
+"src": "الميد · سؤال 16",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q20cdda54",
+"unit": 7,
+"label": "ميد 18",
+"stem": "أيٌّ مما يلي من مهام الإدارة الوسطى؟",
+"opts": [
+"تحديد الرؤية العامة للمنظمة وأهدافها",
+"توجيه وإشراف الإدارات الفرعية والمدراء العاملين",
+"تخطيط وتنظيم العمل في الأقسام والوحدات التابعة لهم",
+"إدارة الفرق والموظفين وتوجيههم في أداء مهامهم اليومية"
+],
+"ans": 2,
+"show": "",
+"src": "الميد · سؤال 18",
+"mark": "",
+"opt": false,
+"note": ""
+},
+{
+"id": "q5c545c36",
+"unit": 7,
+"label": "ميد 20",
+"stem": "ما المقصود بالإدارة:",
+"opts": [
+"تنفيذ الأعمال دون تحديد أهداف",
+"زيادة عدد الموظفين فقط",
+"إلغاء الحاجة إلى اتخاذ القرارات",
+"تحقيق الأهداف باستخدام الموارد المتاحة بكفاءة"
+],
+"ans": 3,
+"show": "",
+"src": "الميد · سؤال 20",
+"mark": "",
+"opt": false,
+"note": "الخيار (د) مقطوع في ملف الاختبار، كتبته حسب الجزء الظاهر منه."
+}
+];
+const LET = ["أ", "ب", "ج", "د", "هـ"];
+const BY_ID = Object.fromEntries(DATA.map(q => [q.id, q]));
+const app = document.getElementById("app");
+
+const fresh = () => ({
+  screen: "start", units: ALL_UNITS.slice(), count: 0, shuffleQ: true,
+  list: [], answers: {}, i: 0, t0: 0, t1: 0, warn: false, filter: "all"
+});
+let S = fresh();
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pool = () => DATA.filter(q => S.units.includes(q.unit));
+
+/* option order: shuffled every time, but «كل الاجابات ...» always stays last */
+function makeOrder(q) {
+  const idx = q.opts.map((_, k) => k);
+  const pinned = idx.filter(k => q.opts[k].indexOf("كل الاجابات") === 0);
+  const free = idx.filter(k => !pinned.includes(k));
+  return shuffle(free).concat(pinned);
+}
+
+const tagsOf = q => `<div class="tags"><span class="tag">${LBL[q.unit]}</span>${q.mark === "star" ? `<span class="tag star">★ نجمة</span>` : q.mark === "line" ? `<span class="tag">عليها خط أو دائرة</span>` : ""}${q.opt ? `<span class="tag">اختياري</span>` : ""}</div>`;
+
+/* ---------- quiz (grading at the end) ---------- */
+function begin(ids) {
+  if (!ids.length) return;
+  let chosen = ids.slice();
+  if (S.shuffleQ) chosen = shuffle(chosen);
+  S.list = chosen.map(id => ({ id, order: makeOrder(BY_ID[id]) }));
+  S.answers = {}; S.i = 0; S.t0 = Date.now(); S.t1 = 0; S.warn = false; S.filter = "all"; S.screen = "quiz";
+  render(true);
+}
+function startFromSettings() {
+  let ids = pool().map(q => q.id);
+  if (S.count && S.count < ids.length) ids = shuffle(ids).slice(0, S.count);
+  begin(ids);
+}
+function grade() {
+  return S.list.map((it, n) => {
+    const q = BY_ID[it.id];
+    const shown = S.answers[it.id];
+    const answered = shown !== undefined;
+    const ok = answered && it.order[shown] === q.ans;
+    return { n: n + 1, it, q, shown, answered, ok };
+  });
+}
+
+/* ---------- screens ---------- */
+function renderStart() {
+  const p = pool();
+  if (S.count > p.length) S.count = 0;
+  const total = S.count ? Math.min(S.count, p.length) : p.length;
+  const counts = [50, 30, 20, 10].filter(c => c < p.length);
+  app.innerHTML = `
+  <div class="stack">
+    <header class="hero">
+      <h1>اختبار تخطيط موارد المنشأة (ERP)</h1>
+      <p class="meta"><span class="num">${DATA.length}</span> سؤال اختيار من متعدد. أسئلة النشاط والميد من الدكتورة، وأسئلة المحاضرات متوقعة مكتوبة من الشرائح. التصحيح يظهر في النهاية، وتقدر تعيد الاختبار كم ما تبي.</p>
+    </header>
+
+    <section class="card">
+      <span class="label">الأقسام <button class="link" data-act="allUnits">${S.units.length === ALL_UNITS.length ? "إلغاء الكل" : "تحديد الكل"}</button></span>
+      <div class="chips" role="group" aria-label="الأقسام">
+        ${ALL_UNITS.map(u => {
+          const n = DATA.filter(q => q.unit === u).length;
+          return `
+          <button class="chip" data-act="unit" data-u="${u}" aria-pressed="${S.units.includes(u)}">
+            <b>${LBL[u]}</b><small>${esc(UNITS[u])} · <span class="num">${n}</span> سؤال</small>
+          </button>`;
+        }).join("")}
+      </div>
+    </section>
+
+    <section class="card stack">
+      <div>
+        <span class="label">عدد الأسئلة</span>
+        <div class="seg" role="group" aria-label="عدد الأسئلة">
+          <button data-act="count" data-c="0" aria-pressed="${S.count === 0}">الكل (<span class="num">${p.length}</span>)</button>
+          ${counts.map(c => `<button data-act="count" data-c="${c}" aria-pressed="${S.count === c}"><span class="num">${c}</span> عشوائي</button>`).join("")}
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="shuffleQ" data-act="shuffleQ" ${S.shuffleQ ? "checked" : ""}> ترتيب الأسئلة عشوائي</label>
+      <button class="btn primary block" data-act="start" ${p.length ? "" : "disabled"}>${p.length ? `ابدأ الاختبار (<span class="num">${total}</span> سؤال)` : "اختر قسم على الأقل"}</button>
+      <p class="note" style="margin:0">أماكن الاختيارات تتغير كل مرة، وخيار «كل الاجابات ...» يبقى في آخر القائمة. التصحيح والدرجة يظهرون بعد ما تنهي الاختبار.</p>
+    </section>
+
+    <p class="foot">أسئلة المحاضرات كُتبت بمساعدة الذكاء الاصطناعي من الشرائح، وتمت مراجعتها على نص الكتاب. لو تعارض أي جواب مع الشريحة، صدّق الشريحة.</p>
+  </div>`;
+}
+
+function minutesText(ms) {
+  const m = Math.round(ms / 60000);
+  return m < 1 ? "أقل من دقيقة" : m === 1 ? "دقيقة" : `${m} دقيقة`;
+}
+
+function renderQuiz() {
+  const total = S.list.length;
+  const it = S.list[S.i];
+  const q = BY_ID[it.id];
+  const done = Object.keys(S.answers).length;
+  const cur = S.answers[it.id];
+  const last = S.i === total - 1;
+  const left = total - done;
+  app.innerHTML = `
+  <div class="topbar">
+    <div class="row"><span>السؤال <strong class="num">${S.i + 1}</strong> من <span class="num">${total}</span></span><span>أجبت على <strong class="num">${done}</strong></span></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><i style="width:${(done / total) * 100}%"></i></div>
+  </div>
+  <div class="stack">
+    <section class="card qcard">
+      ${tagsOf(q)}
+      <div class="stem">${esc(q.stem)}</div>
+      <div class="opts" role="radiogroup" aria-label="الخيارات">
+        ${it.order.map((orig, k) => `
+          <button class="opt" role="radio" aria-checked="${cur === k}" data-act="pick" data-k="${k}">
+            <span class="let">${LET[k]}</span><span class="txt">${esc(q.opts[orig])}</span>
+          </button>`).join("")}
+      </div>
+      <div class="nav">
+        <button class="btn" data-act="prev" ${S.i === 0 ? "disabled" : ""}>السابق</button>
+        ${last
+          ? `<button class="btn primary" data-act="finish">إنهاء وتصحيح</button>`
+          : `<button class="btn primary" data-act="next">التالي</button>`}
+      </div>
+    </section>
+
+    ${S.warn ? `
+    <div class="warnbox" role="alert">
+      <p>باقي <span class="num">${left}</span> ${left === 1 ? "سؤال" : "أسئلة"} بدون إجابة. الأسئلة الفاضية تُحسب غلط.</p>
+      <div class="row">
+        <button class="btn" data-act="cancelFinish">أكمل الاختبار</button>
+        <button class="btn primary" data-act="confirmFinish">أنهِ وصحّح</button>
+      </div>
+    </div>` : ""}
+
+    <section class="card">
+      <span class="label">كل الأسئلة</span>
+      <div class="grid">
+        ${S.list.map((x, n) => `<button class="dot num ${S.answers[x.id] !== undefined ? "done" : ""} ${n === S.i ? "cur" : ""}" data-act="go" data-n="${n}" aria-label="السؤال ${n + 1}${S.answers[x.id] !== undefined ? "، مجاب" : ""}">${n + 1}</button>`).join("")}
+      </div>
+      <div class="legend"><span><i class="d"></i>مجاب</span><span><i></i>ما أجبت عليه</span></div>
+      ${last ? "" : `<div class="row" style="margin-top:14px"><button class="btn block" data-act="finish">إنهاء الاختبار والتصحيح</button></div>`}
+    </section>
+  </div>`;
+}
+
+function renderResult() {
+  const g = grade();
+  const total = g.length;
+  const right = g.filter(x => x.ok).length;
+  const skipped = g.filter(x => !x.answered).length;
+  const wrong = total - right - skipped;
+  const pct = Math.round((right / total) * 100);
+  const tier = pct >= 85 ? ["pass", "ممتاز، مستواك قوي."] : pct >= 70 ? ["pass", "جيد جداً، راجع الأخطاء وتثبّت."] : pct >= 50 ? ["mid", "مقبول، راجع الأخطاء وأعد الاختبار."] : ["low", "تحتاج مراجعة، راجع الأخطاء وأعد المحاولة."];
+
+  const byUnit = {};
+  g.forEach(x => { const u = x.q.unit; (byUnit[u] = byUnit[u] || { r: 0, t: 0 }); byUnit[u].t++; if (x.ok) byUnit[u].r++; });
+  const unitIds = Object.keys(byUnit).map(Number).sort((a, b) => a - b);
+  const weakest = unitIds.length > 1 ? unitIds.slice().sort((a, b) => byUnit[a].r / byUnit[a].t - byUnit[b].r / byUnit[b].t)[0] : null;
+
+  const counts = { all: total, no: wrong, ok: right, skip: skipped };
+  const shown = g.filter(x => S.filter === "all" || (S.filter === "ok" && x.ok) || (S.filter === "no" && x.answered && !x.ok) || (S.filter === "skip" && !x.answered));
+  const tabs = [["all", "الكل"], ["no", "الغلط"], ["ok", "الصح"], ["skip", "بدون إجابة"]].filter(([k]) => k === "all" || counts[k] > 0);
+
+  app.innerHTML = `
+  <div class="stack">
+    <section class="card score ${tier[0]}">
+      <h2>نتيجتك</h2>
+      <div class="big num">${right}<small> / ${total}</small></div>
+      <div class="pct num">${pct}%</div>
+      <p class="msg">${tier[1]}</p>
+      <div class="stats">
+        <div class="g"><b class="num">${right}</b><span>صح</span></div>
+        <div class="r"><b class="num">${wrong}</b><span>غلط</span></div>
+        <div class="w"><b class="num">${skipped}</b><span>بدون إجابة</span></div>
+      </div>
+      <p class="note">المدة: ${minutesText((S.t1 || Date.now()) - S.t0)}</p>
+    </section>
+
+    <section class="card stack">
+      <div class="row">
+        <button class="btn primary" data-act="retake">أعد الاختبار</button>
+        ${wrong + skipped > 0 ? `<button class="btn" data-act="retakeWrong">أعد الأسئلة اللي غلطت فيها (<span class="num">${wrong + skipped}</span>)</button>` : ""}
+        <button class="btn" data-act="home">القائمة الرئيسية</button>
+      </div>
+    </section>
+
+    ${unitIds.length > 1 ? `
+    <section class="card stack">
+      <h3>النتيجة حسب القسم</h3>
+      <div class="units">
+        ${unitIds.map(u => `
+          <div class="urow">
+            <div class="top"><span>${esc(uTitle(u))}${u === weakest && byUnit[u].r < byUnit[u].t ? " ← الأضعف" : ""}</span><span class="num">${byUnit[u].r} / ${byUnit[u].t}</span></div>
+            <div class="meter"><i style="width:${(byUnit[u].r / byUnit[u].t) * 100}%"></i></div>
+          </div>`).join("")}
+      </div>
+    </section>` : ""}
+
+    <h2>مراجعة الأسئلة</h2>
+    <div class="tabs" role="group" aria-label="تصفية">
+      ${tabs.map(([k, l]) => `<button data-act="filter" data-f="${k}" aria-pressed="${S.filter === k}">${l} <span class="num">(${counts[k]})</span></button>`).join("")}
+    </div>
+    ${shown.length ? shown.map(x => {
+      const cls = !x.answered ? "skip" : x.ok ? "ok" : "no";
+      const stt = !x.answered ? "بدون إجابة" : x.ok ? "✓ إجابتك صحيحة" : "✗ إجابتك غلط";
+      return `
+      <article class="rv ${cls}">
+        <div class="head"><span class="status">${stt}</span><span class="src">السؤال <span class="num">${x.n}</span> · ${esc(x.q.label)} · ${esc(x.q.src)}</span></div>
+        <div class="stem">${esc(x.q.stem)}</div>
+        ${x.it.order.map((orig, k) => {
+          const right = orig === x.q.ans, mine = x.shown === k;
+          const c = right ? "right" : mine ? "wrong" : "";
+          const mark = right ? (mine ? "✓ إجابتك والجواب الصحيح" : "✓ الجواب الصحيح") : mine ? "✗ إجابتك" : "";
+          return `<div class="ro ${c}"><span class="let">${LET[k]}</span><span class="txt">${esc(x.q.opts[orig])}</span>${mark ? `<span class="mark">${mark}</span>` : ""}</div>`;
+        }).join("")}
+        ${x.q.note ? `<p class="note">${esc(x.q.note)}</p>` : ""}
+      </article>`;
+    }).join("") : `<div class="empty">ما فيه أسئلة في هذا التصنيف.</div>`}
+    <p class="foot">الترقيم (س / نشاط / ميد) هو نفس ترقيم ملف الـPDF.</p>
+  </div>`;
+}
+
+function render(top) {
+  const sc = S.screen;
+  if (sc === "start") renderStart();
+  else if (sc === "quiz") renderQuiz();
+  else renderResult();
+  if (top) window.scrollTo(0, 0);
+}
+
+/* ---------- actions ---------- */
+function pick(k) {
+  const it = S.list[S.i];
+  if (!it || k >= it.order.length) return;
+  S.answers[it.id] = k; S.warn = false;
+  render();
+  const el = app.querySelector('.opt[aria-checked="true"]'); if (el) el.focus({ preventScroll: true });
+}
+function go(n) { if (n >= 0 && n < S.list.length) { S.i = n; S.warn = false; render(true); } }
+function finish() {
+  const left = S.list.length - Object.keys(S.answers).length;
+  if (left > 0) { S.warn = true; render(); const w = app.querySelector(".warnbox"); if (w) w.scrollIntoView({ block: "center" }); return; }
+  confirmFinish();
+}
+function confirmFinish() { S.t1 = Date.now(); S.screen = "result"; S.filter = "all"; S.warn = false; render(true); }
+function home() { S.screen = "start"; render(true); }
+
+app.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if (!b || b.disabled) return;
+  const a = b.dataset.act;
+  if (a === "unit") { const u = +b.dataset.u; S.units = S.units.includes(u) ? S.units.filter(x => x !== u) : S.units.concat(u).sort((x, y) => x - y); render(); }
+  else if (a === "allUnits") { S.units = S.units.length === ALL_UNITS.length ? [] : ALL_UNITS.slice(); render(); }
+  else if (a === "count") { S.count = +b.dataset.c; render(); }
+  else if (a === "shuffleQ") { S.shuffleQ = b.checked; }
+  else if (a === "start") startFromSettings();
+  else if (a === "home") home();
+  else if (a === "pick") pick(+b.dataset.k);
+  else if (a === "prev") go(S.i - 1);
+  else if (a === "next") go(S.i + 1);
+  else if (a === "go") go(+b.dataset.n);
+  else if (a === "finish") finish();
+  else if (a === "cancelFinish") { S.warn = false; render(); }
+  else if (a === "confirmFinish") confirmFinish();
+  else if (a === "filter") { S.filter = b.dataset.f; render(); }
+  else if (a === "retake") begin(S.list.map(x => x.id));
+  else if (a === "retakeWrong") begin(grade().filter(x => !x.ok).map(x => x.q.id));
+});
+
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (S.screen !== "quiz") return;
+  const d = "٠١٢٣٤٥٦٧٨٩".indexOf(e.key);
+  const n = d > 0 ? d : /^[1-5]$/.test(e.key) ? +e.key : 0;
+  if (n) pick(n - 1);
+  else if (e.key === "ArrowLeft") go(S.i + 1);
+  else if (e.key === "ArrowRight") go(S.i - 1);
+});
+
+render();
+</script>
+</body>
+</html>
